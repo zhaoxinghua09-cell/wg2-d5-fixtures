@@ -8,7 +8,8 @@
   "version": "0.1.0",
   "path_or_ref": "payloads/rollover-vectors-v0.1.0.zip (sha256 79ca5a3f5ba0839fbe1f69d11c67facba736eb4daaff87c469c92f33d6c141ae)",
   "checker": "check_vectors.py (independent of builder)",
-  "selfrun_result": "12/12 matched"
+  "selfrun_result": "12/12 matched",
+  "sha256": "5bed2d2bc6479a7e8ede01ffff7fa3c193a3eb263dbcf8d91129235e8a8ca1d8"
  },
  "target": {
   "deliverable": "FG-TIDA WG2 D5 - Shared evaluation fixtures (technical report with versioned fixture set)",
@@ -83,7 +84,7 @@
    "wg2_outcome": "block",
    "reason": "receipt inclusion path tampered",
    "reason_anchor": "FG-TIDA-WG2-004 §7.5.2",
-   "anchor_basis": "a tampered inclusion path breaks the same sufficiency the record is required to have",
+   "anchor_basis": "the record of which statement set was in force is a field of the record itself, not an inference from the tree",
    "anchor_status": "proposed by contributor; group to confirm"
   },
   {
@@ -92,7 +93,7 @@
    "wg2_outcome": "block",
    "reason": "signature from unregistered key; only the signature gate must catch it",
    "reason_anchor": "FG-TIDA-WG2-004 §7.3.4",
-   "anchor_basis": "signature by an unregistered key is a failure of Axis A at decision time, while inclusion still holds",
+   "anchor_basis": "the decision is recorded with the time at which it was determined, so a later reader can date it",
    "anchor_status": "proposed by contributor; group to confirm"
   },
   {
