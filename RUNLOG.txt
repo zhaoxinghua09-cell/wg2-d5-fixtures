@@ -1,14 +1,14 @@
-=== d5-fixtures 0.1.23 — published run log ===
+=== d5-fixtures 0.1.24 — published run log ===
 This file is not a member of the package. It carries the package digest, the digest of
 manifest.json itself (which cannot list its own digest), and the A-L readings.
 
-package: d5-fixtures-0.1.23.zip 53020 bytes
-package sha256: 41e19688e9ab06b4657806e4efae94824538f3be20ed4d4678aa1f84b3e134c0
-manifest.json sha256: b588af2efeefd46c30fe0ec0e21e6aa7e3fc80cdb791b6ec806073bf0734421e
+package: d5-fixtures-0.1.24.zip 53264 bytes
+package sha256: 28df1f3a9f0610623402f89802e792802cc8ceef62a0dd5b433dbe487b6c5f9d
+manifest.json sha256: a3548369488174956d6832ca3d2cba0d14b1b5650bbed50826727850d1abfb44
 
-=== 0.1.23 runlog 2026-12-06T06:08:08+08:00 ===
-package: d5-fixtures-0.1.23.zip 53020 B
-41e19688e9ab06b4657806e4efae94824538f3be20ed4d4678aa1f84b3e134c0
+=== 0.1.24 runlog 2026-12-06T06:13:04+08:00 ===
+package: d5-fixtures-0.1.24.zip 53264 B
+28df1f3a9f0610623402f89802e792802cc8ceef62a0dd5b433dbe487b6c5f9d
 
 --- A validate_manifest (twenty numbered blocks) ---
 manifest files: 20 | vectors: 12 | mapping entries: 12
@@ -45,11 +45,11 @@ rcI=3
 RESULT: PASS
 rcJ=0
 --- K build_vectors in place (byte-identical rebuild) ---
-wrote D:\Workbuddy\00-总控台\发布前审查\20261205_ITU_WG2_门禁\_x032\_work\pkg\vectors\rollover_vector_set.json 22972 bytes
+wrote D:\Workbuddy\00-总控台\发布前审查\20261205_ITU_WG2_门禁\_x033\_work\pkg\vectors\rollover_vector_set.json 22323 bytes
 rcK=0
 --- L check_claims ---
 RESULT: PASS (10 claims, 10 matched)
 rcL=0
 
-manifest.json sha256: b588af2efeefd46c30fe0ec0e21e6aa7e3fc80cdb791b6ec806073bf0734421e
+manifest.json sha256: a3548369488174956d6832ca3d2cba0d14b1b5650bbed50826727850d1abfb44
 package files (manifest): 20
