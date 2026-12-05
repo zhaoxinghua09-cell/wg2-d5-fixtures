@@ -48,11 +48,39 @@ OUTSIDE = {e["path"]: e.get("why", "") for e in man.get("not_part_of_package", [
 for rel, why in OUTSIDE.items():
     if not why or len(why) < 30:
         problems.append("not_part_of_package entry %s has no reason" % rel)
+_where = {e["path"]: e.get("where", "package") for e in man.get("not_part_of_package", []) if isinstance(e, dict)}
+for rel in list(OUTSIDE):
+    if _where.get(rel) == "package" and not os.path.exists(os.path.join(HERE, rel)):
+        problems.append("not_part_of_package declares %s as living in the package, and it is not present here: "
+                        "an exception for a file that is not there hides the next one that is" % rel)
+for e in man.get("not_part_of_package", []):
+    if e.get("where", "package") != "package":
+        if not str(e.get("url", "")).startswith("https://"):
+            problems.append("not_part_of_package %s says it lives elsewhere (%r) and gives no https url for it"
+                            % (e["path"], e.get("where")))
+        if man["external_record"]["locator"].rstrip("/") not in str(e.get("url", "")):
+            problems.append("not_part_of_package %s points outside the declared external record" % e["path"])
 for dirpath, _, names in os.walk(HERE):
     for n in names:
         rel = os.path.relpath(os.path.join(dirpath, n), HERE).replace(os.sep, "/")
         if rel not in GENERATED and rel not in listed and rel not in OUTSIDE:
             problems.append("unlisted file present: %s" % rel)
+
+# 2b. every anchor names a clause that the shipped clause index contains
+_ci_path = os.path.join(HERE, "clause_index.json")
+if not os.path.exists(_ci_path):
+    problems.append("clause_index.json is missing: anchors cannot be checked against the requirements chapter")
+else:
+    _ci = json.load(open(_ci_path, encoding="utf-8"))
+    _known = {c["clause"] for c in _ci["clauses"]}
+    for e in mp["mapping"]:
+        _m = re.search(r"§(\d\.\d+(?:\.\d+)?[a-z]?)", e.get("reason_anchor", ""))
+        _cid = "R-" + _m.group(1) if _m else None
+        if not _cid:
+            problems.append("%s: reason_anchor names no section number (%r)" % (e["vector_id"], e.get("reason_anchor")))
+        elif _cid not in _known:
+            problems.append("%s: anchor §%s is not a clause in clause_index.json (%d clauses indexed)"
+                            % (e["vector_id"], _m.group(1), len(_known)))
 if OUTSIDE:
     print("declared outside the package: " + ", ".join(sorted(OUTSIDE)))
 
@@ -177,6 +205,12 @@ else:
                         "everything would score the same as one that is right")
     if len(_clean) > 1:
         problems.append("the defect catalogue has more than one clean control (%d)" % len(_clean))
+    _cc = [d for d in _cat.get("defects", []) if d.get("expect") == "PASS"]
+    if len(_cc) != 1:
+        problems.append("the defect catalogue must carry exactly one entry expecting PASS (found %d); a catalogue "
+                        "whose only pass-expectation can be relabelled proves nothing" % len(_cc))
+    elif not str(_cc[0].get("mutation", "")).lower().startswith("none"):
+        problems.append("the entry expecting PASS must be an unmutated control (mutation starts 'none')")
 
 
 # 11. a claim report, if present, must hold the fields a reader needs and must not
