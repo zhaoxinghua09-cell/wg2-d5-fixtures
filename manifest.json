@@ -1,7 +1,7 @@
 {
  "artifact": "uibc-rollover-vectors / WG2 D5 fixture subset",
- "version": "0.1.13",
- "generated_at": "2026-12-06T00:55:00+08:00",
+ "version": "0.1.14",
+ "generated_at": "2026-12-06T01:10:00+08:00",
  "spec_ref": {
   "contribution": "FG-TIDA-WG2-004",
   "contribution_version": "0.5",
@@ -11,8 +11,8 @@
  "files": [
   {
    "path": "README.md",
-   "bytes": 7774,
-   "sha256": "6d9250df2fa123ff5c7d463c56c66655013ce7477e073c6bcabef69f53b9dfdd"
+   "bytes": 8361,
+   "sha256": "ad80cd58eaccee09a2a1d3b4774540e15f2d66ff4d8fe36302e0ac32d7a2a043"
   },
   {
    "path": "audit_defects.py",
@@ -71,8 +71,8 @@
   },
   {
    "path": "validate_manifest.py",
-   "bytes": 9476,
-   "sha256": "3b99947460ca2a2c70723d3225ae98eba7b39e161ee3b07076dd505c9df7bfaa"
+   "bytes": 10020,
+   "sha256": "88c06a91937dbdb1a0e2e46b73c9cecbe2cf5f19ca0077ed744b4e160d795e7a"
   },
   {
    "path": "vectors/rollover_vector_set.json",
@@ -133,5 +133,11 @@
   "what": "manifest.json is not listed in its own files array; its digest is printed by the run log shipped as RUNLOG.txt at the root of the public mirror, and recorded in the mirror's commit history, both fetchable by a third party",
   "not_used": "the internal bridge is not named as the external record: it is a private channel and a third party cannot fetch from it",
   "runlog": "https://github.com/zhaoxinghua09-cell/wg2-d5-fixtures/blob/main/RUNLOG.txt"
- }
+ },
+ "not_part_of_package": [
+  {
+   "path": "RUNLOG.txt",
+   "why": "the published run log that carries this manifest's own digest; it sits beside the package in the public mirror and is deliberately not a member, because a log inside the package could not describe the package that contains it"
+  }
+ ]
 }
