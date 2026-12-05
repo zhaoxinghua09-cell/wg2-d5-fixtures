@@ -198,6 +198,15 @@
    "needle": "clauses_sha256",
    "observed": "caught",
    "expect": "FAIL"
+  },
+  {
+   "id": "D22",
+   "file": "README.md",
+   "mutation": "change '22 entries plus a clean control' in the README to '15 entries plus a clean control', leaving every digest correct",
+   "must": "check_claims.py exits 3 and names the claim whose text is missing",
+   "needle": "prose and the package disagree",
+   "observed": "caught",
+   "expect": "FAIL"
   }
  ]
 }
