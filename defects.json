@@ -1,6 +1,14 @@
 {
-  "catalogue": "defects.json v5 — ten entries",
+  "catalogue": "defects.json v7 — one clean control + twelve defects",
   "defects": [
+    {
+      "id": "C1",
+      "file": "(none)",
+      "mutation": "none — the package exactly as shipped",
+      "must": "validate_manifest.py exits 0 and prints RESULT: PASS",
+      "needle": "RESULT: PASS",
+      "observed": "clean"
+    },
     {
       "id": "D1",
       "file": "wg2_d5_coverage_v0.1.json",
@@ -79,6 +87,22 @@
       "mutation": "remove the requires field from the check entry point",
       "must": "validate_manifest.py exits 3: entry point 'check' does not declare requires",
       "needle": "does not declare requires",
+      "observed": "caught"
+    },
+    {
+      "id": "D11",
+      "file": "defects.json",
+      "mutation": "delete the clean control entry",
+      "must": "validate_manifest.py exits 3: the defect catalogue has no clean control",
+      "needle": "no clean control",
+      "observed": "caught"
+    },
+    {
+      "id": "D12",
+      "file": "claim_report.json",
+      "mutation": "set independent_reproduction to true without any attestation",
+      "must": "validate_manifest.py exits 3: says independent_reproduction=true but no attestations/third_party_rerun.json",
+      "needle": "independent_reproduction=true",
       "observed": "caught"
     }
   ]
