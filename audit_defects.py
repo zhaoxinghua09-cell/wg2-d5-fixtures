@@ -5,7 +5,15 @@ A checker that catches nothing passes every package. This script exists so the c
 "two negative controls were run" is a command a reader can run, not a sentence.
 No network; standard library only.
 """
-import json, os, shutil, subprocess, sys, tempfile
+import hashlib, json, os, shutil, subprocess, sys, tempfile
+
+
+def _sha256(path):
+    h = hashlib.sha256()
+    with open(path, 'rb') as fh:
+        for c in iter(lambda: fh.read(1 << 20), b''):
+            h.update(c)
+    return h.hexdigest()
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 cat = json.load(open(os.path.join(HERE, "defects.json"), encoding="utf-8"))
@@ -15,7 +23,40 @@ for d in cat["defects"]:
         work = os.path.join(tmp, "pkg")
         shutil.copytree(HERE, work)
         try:
-            if d["id"] == "D1":
+            if d["id"] == "C1":
+                pass  # no mutation: this is the control that must PASS
+            elif d["id"] == "D12":
+                # build the report first, then flip the field and keep the manifest consistent,
+                # so only check 11 can fire
+                subprocess.run([sys.executable, os.path.join(work, "check_vectors.py"),
+                                os.path.join(work, "vectors", "rollover_vector_set.json"),
+                                "--json", os.path.join(work, "out.json")],
+                               capture_output=True, text=True, timeout=180, cwd=work)
+                subprocess.run([sys.executable, os.path.join(work, "make_report.py")],
+                               capture_output=True, text=True, timeout=180, cwd=work)
+                rp2 = os.path.join(work, "claim_report.json")
+                rr = json.load(open(rp2, encoding="utf-8"))
+                rr["independent_reproduction"] = True
+                json.dump(rr, open(rp2, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+                mp2 = os.path.join(work, "manifest.json")
+                m5 = json.load(open(mp2, encoding="utf-8"))
+                _row = {"path": "claim_report.json", "bytes": os.path.getsize(rp2), "sha256": _sha256(rp2)}
+                m5["files"] = [f for f in m5["files"] if f["path"] != "claim_report.json"] + [_row]
+                m5["files"].sort(key=lambda x: x["path"])
+                json.dump(m5, open(mp2, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+            elif d["id"] == "D11":
+                p = os.path.join(work, "defects.json")
+                c2 = json.load(open(p, encoding="utf-8"))
+                c2["defects"] = [x for x in c2["defects"] if x["id"] != "C1"]
+                json.dump(c2, open(p, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+                mp = os.path.join(work, "manifest.json")
+                m4 = json.load(open(mp, encoding="utf-8"))
+                for _f in m4["files"]:
+                    if _f["path"] == "defects.json":
+                        _f["bytes"] = os.path.getsize(p)
+                        _f["sha256"] = _sha256(p)
+                json.dump(m4, open(mp, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+            elif d["id"] == "D1":
                 p = os.path.join(work, "wg2_d5_coverage_v0.1.json")
                 m = json.load(open(p, encoding="utf-8"))
                 m["coverage"]["permit"] = m["coverage"]["permit"] - 1
@@ -61,6 +102,13 @@ for d in cat["defects"]:
                 json.dump(g, open(p, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
             elif d["id"] == "D5":
                 open(os.path.join(work, "notes.txt"), "w", encoding="utf-8").write("extra\n")
+            if d["id"] == "C1":
+                r = subprocess.run([sys.executable, os.path.join(work, "validate_manifest.py")],
+                                   capture_output=True, text=True, timeout=120)
+                ok = r.returncode == 0 and "RESULT: PASS" in r.stdout
+                rows.append((d["id"], "clean-ok" if ok else "CLEAN-FAILED",
+                             "package as shipped: rc=%d" % r.returncode))
+                continue
             if d["id"] == "D6":
                 subprocess.run([sys.executable, os.path.join(work, "check_vectors.py"),
                                 os.path.join(work, "vectors", "rollover_vector_set.json"),
@@ -91,6 +139,12 @@ for d in cat["defects"]:
 print("defect catalogue: %d entries" % len(cat["defects"]))
 for i, s, msg in rows:
     print("  %-3s %-11s %s" % (i, s, msg))
-missed = [r for r in rows if r[1] != "caught"]
-print("\nRESULT: %s (caught %d/%d)" % ("PASS" if not missed else "FAIL", len(rows) - len(missed), len(rows)))
+defects = [r for r in rows if r[0] != "C1"]
+clean = [r for r in rows if r[0] == "C1"]
+missed = [r for r in defects if r[1] not in ("caught", "caught-by-digest")]
+clean_bad = [r for r in clean if r[1] != "clean-ok"]
+print("\nRESULT: %s (caught %d/%d, clean control %s)"
+      % ("PASS" if not missed and not clean_bad else "FAIL",
+         len(defects) - len(missed), len(defects),
+         "PASS" if clean and not clean_bad else ("MISSING" if not clean else "FAILED")))
 sys.exit(0 if not missed else 3)
