@@ -1,0 +1,26 @@
+{
+  "artifact": "declared gaps of the WG2 D5 fixture subset",
+  "version": "0.1.7",
+  "vocabulary_source": "FG-TIDA WG2 charter §8 (permit / remediate / block / escalate / indeterminate) plus the sixth state, Stated absence of a decision",
+  "check": "validate_manifest.py check 8: a term with zero cases must appear here with every field non-empty; a term with cases must not appear here",
+  "gaps": [
+    {
+      "term": "remediate",
+      "cases": 0,
+      "why_no_case": "FG-TIDA-WG2-004 does not define when an outcome is remediate rather than block; there is no clause to anchor a case to, and the decision vocabulary lives in the charter, not in the requirements text",
+      "what_would_close": "an editorial statement of the remediate boundary (who may release a corrected action, within which declared bounds, and what happens when the correction exceeds them), then two cases: one released within bounds, one blocked for exceeding them",
+      "owner": "WG2 editors; no case can be authored by the contributor without that statement",
+      "boundary_source": "absent — charter §8 gives the term only",
+      "contributor_decision": "not authored: inventing the boundary would put a term in an ITU document that the group has not defined"
+    },
+    {
+      "term": "escalate",
+      "cases": 0,
+      "why_no_case": "escalate depends on the same undefined boundary and additionally on a delegation model (who receives the escalation, and when the act may proceed while escalated) that no WG2 text states",
+      "what_would_close": "a statement of the escalation path plus a delegation lifecycle, then cases for: escalated and released, escalated and the delegation revoked between authorisation and execution, and escalated past its declared bound",
+      "owner": "WG2 editors with the delegation workstream",
+      "boundary_source": "absent — charter §8 gives the term only",
+      "contributor_decision": "not authored, for the same reason"
+    }
+  ]
+}
