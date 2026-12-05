@@ -37,9 +37,20 @@ for d in cat["defects"]:
                 json.dump(m, open(p, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
             elif d["id"] == "D5":
                 open(os.path.join(work, "notes.txt"), "w", encoding="utf-8").write("extra\n")
-            r = subprocess.run([sys.executable, os.path.join(work, "validate_manifest.py")],
-                               capture_output=True, text=True, timeout=120)
-            caught = r.returncode == 3
+            if d["id"] == "D6":
+                subprocess.run([sys.executable, os.path.join(work, "check_vectors.py"),
+                                os.path.join(work, "vectors", "rollover_vector_set.json"),
+                                "--json", os.path.join(work, "out.json")],
+                               capture_output=True, text=True, timeout=120, cwd=work)
+                r = subprocess.run([sys.executable, os.path.join(work, "coverage_wg2.py"),
+                                    os.path.join(work, "out.json"),
+                                    os.path.join(work, "wg2_d5_coverage_v0.1.json"),
+                                    "--require", "remediat"], capture_output=True, text=True, timeout=120)
+                caught = r.returncode == 4
+            else:
+                r = subprocess.run([sys.executable, os.path.join(work, "validate_manifest.py")],
+                                   capture_output=True, text=True, timeout=120)
+                caught = r.returncode == 3
             needle = d.get("needle", "")
             semantic = needle and needle in r.stdout
             first = next((ln.strip() for ln in r.stdout.splitlines() if ln.strip().startswith("- ")), "")
