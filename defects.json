@@ -1,5 +1,5 @@
 {
-  "catalogue": "defects.json v3 — seven entries",
+  "catalogue": "defects.json v4 — eight entries",
   "defects": [
     {
       "id": "D1",
@@ -55,6 +55,14 @@
       "mutation": "remove the escalate entry from the gap register",
       "must": "validate_manifest.py exits 3: gap register 'escalate' has no case and no entry",
       "needle": "no case and no entry",
+      "observed": "caught"
+    },
+    {
+      "id": "D8",
+      "file": "gaps.json",
+      "mutation": "replace remediate's why_no_case with the word 'because'",
+      "must": "validate_manifest.py exits 3: field is 7 characters, needs 40",
+      "needle": "a short field is not a reason",
       "observed": "caught"
     }
   ]
