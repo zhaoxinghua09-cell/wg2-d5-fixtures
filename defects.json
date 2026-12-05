@@ -202,7 +202,7 @@
   {
    "id": "D22",
    "file": "README.md",
-   "mutation": "change '24 entries plus a clean control' in the README to '15 entries plus a clean control', leaving every digest correct",
+   "mutation": "change the defect count in the README to fifteen while every digest around it stays correct, so only a prose check can notice",
    "must": "check_claims.py exits 3 and names the claim whose text is missing",
    "needle": "prose and the package disagree",
    "observed": "caught",
@@ -225,6 +225,18 @@
    "expect": "FAIL",
    "mutation": "set V01 lookup_attempt to 'not attempted' while the outcome stays permit: a decision reported by a party that says it looked nothing up",
    "needle": "a decision with no lookup behind it"
+  },
+  {
+   "id": "D26",
+   "expect": "FAIL",
+   "mutation": "rewrite V05 lookup_note as forty x's so it names no source and carries no timestamp or code",
+   "needle": "cannot show what was consulted"
+  },
+  {
+   "id": "D27",
+   "expect": "FAIL",
+   "mutation": "keep V09 lookup_note's source but delete the status code, leaving a sentence that says what was asked and not what came back",
+   "needle": "neither an ISO-8601 timestamp nor a status/return code"
   }
  ]
 }
