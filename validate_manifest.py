@@ -3,7 +3,7 @@
 
 No network, no third-party packages. Exit 0 only if every check passes.
 """
-import hashlib, json, os, re, sys
+import collections, hashlib, json, os, re, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 
@@ -41,7 +41,7 @@ for f in man["files"]:
         problems.append("%s: sha256 %s on disk, %s in manifest" % (f["path"], d[:12], f["sha256"][:12]))
 
 # 2. no file present that the manifest does not list (manifest itself and run outputs excepted)
-GENERATED = {"manifest.json", "out.json"}
+GENERATED = {"manifest.json", "out.json", "claim_report.json"}
 for dirpath, _, names in os.walk(HERE):
     for n in names:
         rel = os.path.relpath(os.path.join(dirpath, n), HERE).replace(os.sep, "/")
@@ -81,6 +81,8 @@ if claim and claim != actual:
 print("manifest files: %d | vectors: %d | mapping entries: %d" % (len(man["files"]), len(ids), len(mids)))
 print("vector-set sha256: %s" % actual)
 print("distinct wg2 buckets used: %d of 6" % len([k for k, v in counts.items() if v]))
+_anch = collections.Counter(e["reason_anchor"] for e in mp["mapping"])
+print("anchor distribution: " + ", ".join("%s=%d" % (k.split(" ")[-1], v) for k, v in sorted(_anch.items(), key=lambda kv: -kv[1])))
 
 # 6. every mapping entry carries a stated reason anchor (B5)
 import re as _re
@@ -151,6 +153,44 @@ if "ai-seats-bridge" in _loc:
     problems.append("external_record points at the internal bridge, which a third party cannot fetch")
 if not (_ext.get("kind") or "").strip():
     problems.append("external_record.kind is empty")
+
+
+# 10. the defect catalogue must contain exactly one control that must PASS (R9)
+_dp = os.path.join(HERE, "defects.json")
+if not os.path.exists(_dp):
+    problems.append("defects.json is missing")
+else:
+    _cat = json.load(open(_dp, encoding="utf-8"))
+    _ent = _cat.get("defects") or []
+    _clean = [e for e in _ent if e.get("expected") == "pass" or e.get("id") == "C1"]
+    _mut = [e for e in _ent if e.get("expected") == "pass" or e.get("id") == "C1"]
+    if len(_clean) < 1:
+        problems.append("the defect catalogue has no clean control: an auditor that rejects "
+                        "everything would score the same as one that is right")
+    if len(_clean) > 1:
+        problems.append("the defect catalogue has more than one clean control (%d)" % len(_clean))
+
+
+# 11. a claim report, if present, must hold the fields a reader needs and must not
+#     claim independence it cannot show (eqr-conformance-03 section 18)
+_rp = os.path.join(HERE, "claim_report.json")
+if os.path.exists(_rp):
+    _r = json.load(open(_rp, encoding="utf-8"))
+    for _k in ("profile_id", "vector_corpus_sha256", "implementation_sha256", "runner",
+               "environment", "execution", "independent_reproduction"):
+        if _k not in _r:
+            problems.append("claim_report.json lacks %s" % _k)
+    _ex = _r.get("execution") or {}
+    for _k in ("timestamp_utc", "command", "attempted", "passed", "failed", "individual_results"):
+        if _k not in _ex:
+            problems.append("claim_report.execution lacks %s" % _k)
+    if _ex.get("passed", 0) + _ex.get("failed", 0) != _ex.get("attempted", -1):
+        problems.append("claim_report counts do not add up: passed+failed != attempted")
+    if _r.get("independent_reproduction") is True:
+        _att = os.path.join(HERE, "attestations", "third_party_rerun.json")
+        if not os.path.exists(_att):
+            problems.append("claim_report says independent_reproduction=true but no "
+                            "attestations/third_party_rerun.json names the third party")
 
 if problems:
     print("\nPROBLEMS (%d):" % len(problems))
