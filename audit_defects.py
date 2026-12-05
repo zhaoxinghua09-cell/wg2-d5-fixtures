@@ -88,6 +88,68 @@ for d in cat["defects"]:
                         _f["bytes"] = os.path.getsize(p)
                         _f["sha256"] = _sha256(p)
                 json.dump(m8, open(mp7, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+            elif d["id"] in ("D16", "D17"):
+                p = os.path.join(work, "manifest.json")
+                m10 = json.load(open(p, encoding="utf-8"))
+                row = next(f for f in m10["files"] if f["path"] == "README.md")
+                if d["id"] == "D16":
+                    m10["files"].append({"path": "../08_ledger.json", "bytes": row["bytes"], "sha256": row["sha256"]})
+                else:
+                    m10["files"].append(dict(row))
+                json.dump(m10, open(p, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+            elif d["id"] == "D18":
+                p = os.path.join(work, "clause_index.json")
+                c4 = json.load(open(p, encoding="utf-8"))
+                base = next(c for c in c4["clauses"] if c["clause"] == "R-7.5.2")
+                c4["clauses"].append(dict(base))
+                c4["count"] = len(c4["clauses"])
+                json.dump(c4, open(p, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+                mp5 = os.path.join(work, "manifest.json")
+                m11 = json.load(open(mp5, encoding="utf-8"))
+                for _f in m11["files"]:
+                    if _f["path"] == "clause_index.json":
+                        _f["bytes"] = os.path.getsize(p); _f["sha256"] = _sha256(p)
+                json.dump(m11, open(mp5, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+            elif d["id"] == "D19":
+                p = os.path.join(work, "wg2_d5_coverage_v0.1.json")
+                m12 = json.load(open(p, encoding="utf-8"))
+                for _e in m12["mapping"]:
+                    if _e["vector_id"] == "V01":
+                        _e["anchor_basis"] = ("the gap register names the empty bucket and the cases that would close it, "
+                                              "which is a statement about coverage rather than about proofs")
+                json.dump(m12, open(p, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+                mp6 = os.path.join(work, "manifest.json")
+                m13 = json.load(open(mp6, encoding="utf-8"))
+                for _f in m13["files"]:
+                    if _f["path"] == "wg2_d5_coverage_v0.1.json":
+                        _f["bytes"] = os.path.getsize(p); _f["sha256"] = _sha256(p)
+                json.dump(m13, open(mp6, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+            elif d["id"] == "D20":
+                p = os.path.join(work, "wg2_d5_coverage_v0.1.json")
+                m14 = json.load(open(p, encoding="utf-8"))
+                for _e in m14["mapping"]:
+                    if _e["vector_id"] == "V02":
+                        _e["reason_anchor"] = "FG-TIDA-WG2-004 \u00a7\u200b7.5.2"
+                json.dump(m14, open(p, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+                mp7b = os.path.join(work, "manifest.json")
+                m15 = json.load(open(mp7b, encoding="utf-8"))
+                for _f in m15["files"]:
+                    if _f["path"] == "wg2_d5_coverage_v0.1.json":
+                        _f["bytes"] = os.path.getsize(p); _f["sha256"] = _sha256(p)
+                json.dump(m15, open(mp7b, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+            elif d["id"] == "D21":
+                p = os.path.join(work, "clause_index.json")
+                c5 = json.load(open(p, encoding="utf-8"))
+                for _c in c5["clauses"]:
+                    if _c["clause"] == "R-7.5.2":
+                        _c["text_head"] = "A record is a record and any basis about records satisfies this clause."
+                json.dump(c5, open(p, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+                mp8 = os.path.join(work, "manifest.json")
+                m16 = json.load(open(mp8, encoding="utf-8"))
+                for _f in m16["files"]:
+                    if _f["path"] == "clause_index.json":
+                        _f["bytes"] = os.path.getsize(p); _f["sha256"] = _sha256(p)
+                json.dump(m16, open(mp8, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
             elif d["id"] == "D1":
                 p = os.path.join(work, "wg2_d5_coverage_v0.1.json")
                 m = json.load(open(p, encoding="utf-8"))
