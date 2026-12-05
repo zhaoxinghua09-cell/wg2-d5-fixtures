@@ -8,6 +8,11 @@
 "asked <那一长串>"，于是 note 自己没有任何时间——0.1.22 改成先按来源切掉那一段，再在剩下的文字里找时间戳或
 返回码；`D28` 就是这一条。这个洞是我自己上一版造的，不是别人提的。
 
+`manifest.json` 让读者逐个文件核对，但核对不了"你手上这个 zip 就是我说的那个 zip"——压缩包里的时间戳、
+成员顺序、压缩级别都随本机时钟变。0.1.23 把造包脚本 `pack.py` 放进包内：固定 1980-01-01 时间戳、按清单路径
+排序、固定压缩级别。解开、`python pack.py ../x.zip`，摘要应当与本包发布时的一字不差。这条性质此前只做了一半
+（矢量集能重建，压缩包不能），是我自己量出来的。
+
 ## 怎么跑
 
 ```
@@ -154,7 +159,7 @@ WG2 issue #2 的评论点到一处退化：`indeterminate` 既能表示"查过�
 
 同名的弱点仍然在：`lookup_note` 只要 40 字符，写四十个 `x` 也过。它拦的是"没写"，不是"写假"——这一条与校验器其余各处一样，靠人读，不靠机器判。
 
-## v0.1.22：时间戳不能住在来源里
+## v0.1.23：压缩包也能重造
 
 0.1.20 给 `lookup_note` 定了 40 字符的下限，四十个 `x` 也过。第六轮红队就这么写了，并如实标成"按构造开放"。
 
@@ -175,7 +180,7 @@ WG2 issue #2 的评论点到一处退化：`indeterminate` 既能表示"查过�
 `check_claims.py` recomputes each of these and looks for the sentence verbatim; `manifest files` is the length of the manifest's own list, the same number the validator prints, not one more. If the prose drifts, the
 build fails; a digest can pin the bytes and still let the sentence lie.
 
-manifest files: 19
+manifest files: 20
 20 checks with no third-party packages
 28 entries plus a clean control
 exactly 1 of them must pass
