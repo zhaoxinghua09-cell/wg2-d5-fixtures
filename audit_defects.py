@@ -35,6 +35,11 @@ for d in cat["defects"]:
                 m = json.load(open(p, encoding="utf-8"))
                 m["mapping"][0]["wg2_outcome"] = "allow"
                 json.dump(m, open(p, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+            elif d["id"] == "D7":
+                p = os.path.join(work, "gaps.json")
+                g = json.load(open(p, encoding="utf-8"))
+                g["gaps"] = [x for x in g["gaps"] if x.get("term") != "escalate"]
+                json.dump(g, open(p, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
             elif d["id"] == "D5":
                 open(os.path.join(work, "notes.txt"), "w", encoding="utf-8").write("extra\n")
             if d["id"] == "D6":
