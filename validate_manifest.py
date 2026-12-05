@@ -1,0 +1,90 @@
+#!/usr/bin/env python
+"""Check the package against itself: digests, coverage of files, mapping vs vector set.
+
+No network, no third-party packages. Exit 0 only if every check passes.
+"""
+import hashlib, json, os, re, sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+
+
+def sha(p):
+    h = hashlib.sha256()
+    with open(p, "rb") as f:
+        for c in iter(lambda: f.read(1 << 20), b""):
+            h.update(c)
+    return h.hexdigest()
+
+
+def load(p):
+    return json.load(open(os.path.join(HERE, p), encoding="utf-8"))
+
+
+problems = []
+man = load("manifest.json")
+vs = load("vectors/rollover_vector_set.json")
+mp = load("wg2_d5_coverage_v0.1.json")
+
+# 1. every listed file exists with the listed digest and size
+listed = set()
+for f in man["files"]:
+    p = os.path.join(HERE, f["path"])
+    if not os.path.exists(p):
+        problems.append("missing file: %s" % f["path"])
+        continue
+    listed.add(f["path"])
+    n = os.path.getsize(p)
+    if n != f["bytes"]:
+        problems.append("%s: %d bytes on disk, %d in manifest" % (f["path"], n, f["bytes"]))
+    d = sha(p)
+    if d != f["sha256"]:
+        problems.append("%s: sha256 %s on disk, %s in manifest" % (f["path"], d[:12], f["sha256"][:12]))
+
+# 2. no file present that the manifest does not list (manifest itself and run outputs excepted)
+GENERATED = {"manifest.json", "out.json"}
+for dirpath, _, names in os.walk(HERE):
+    for n in names:
+        rel = os.path.relpath(os.path.join(dirpath, n), HERE).replace(os.sep, "/")
+        if rel not in GENERATED and rel not in listed:
+            problems.append("unlisted file present: %s" % rel)
+
+# 3. mapping covers the vector set one-to-one, and declared counts match the entries
+ids = [v["vector_id"] for v in vs["vectors"]]
+mids = [m["vector_id"] for m in mp["mapping"]]
+if len(set(ids)) != len(ids):
+    problems.append("duplicate vector_id in vector set")
+if sorted(ids) != sorted(mids):
+    problems.append("mapping is not one-to-one with the vector set: %s vs %s" % (sorted(ids), sorted(mids)))
+counts = {}
+for m in mp["mapping"]:
+    counts[m["wg2_outcome"]] = counts.get(m["wg2_outcome"], 0) + 1
+for k, v in mp["coverage"].items():
+    if counts.get(k, 0) != v:
+        problems.append("coverage[%s]: declared %s, counted %d" % (k, v, counts.get(k, 0)))
+
+# 4. enum values are inside the declared vocabularies (hand-rolled: no jsonschema required)
+VOK = {"reproducible", "rejected", "not-reproducible", "untested", "malformed"}
+WOK = {"permit", "block", "indeterminate", "stated absence of a decision", "remediate", "escalate"}
+for v in vs["vectors"]:
+    if v["expected_verdict"] not in VOK:
+        problems.append("%s: expected_verdict outside vocabulary: %r" % (v["vector_id"], v["expected_verdict"]))
+for m in mp["mapping"]:
+    if m["wg2_outcome"] not in WOK:
+        problems.append("%s: wg2_outcome outside vocabulary: %r" % (m["vector_id"], m["wg2_outcome"]))
+
+# 5. the digest the mapping claims for the vector set matches the file on disk
+claim = (mp.get("source_vector_set") or {}).get("sha256") or ""
+actual = sha(os.path.join(HERE, "vectors", "rollover_vector_set.json"))
+if claim and claim != actual:
+    problems.append("mapping cites vector-set sha256 %s, file is %s" % (claim[:12], actual[:12]))
+
+print("manifest files: %d | vectors: %d | mapping entries: %d" % (len(man["files"]), len(ids), len(mids)))
+print("vector-set sha256: %s" % actual)
+print("distinct wg2 buckets used: %d of 6" % len([k for k, v in counts.items() if v]))
+if problems:
+    print("\nPROBLEMS (%d):" % len(problems))
+    for p in problems:
+        print("  - " + p)
+    print("\nRESULT: FAIL")
+    sys.exit(3)
+print("\nRESULT: PASS")
