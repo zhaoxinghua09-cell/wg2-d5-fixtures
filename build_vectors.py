@@ -202,6 +202,6 @@ doc = {
     "vectors": vectors,
 }
 p = os.path.join(OUT, "rollover_vector_set.json")
-json.dump(doc, open(p, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+json.dump(doc, open(p, "w", encoding="utf-8", newline="\n"), ensure_ascii=False, indent=1)
 print("wrote", p, os.path.getsize(p), "bytes")
 print("vectors", len(vectors), "root", ROOT[:16])
