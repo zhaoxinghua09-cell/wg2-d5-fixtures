@@ -42,6 +42,18 @@ for d in cat["defects"]:
                     if e.get("term") == "remediate":
                         e["why_no_case"] = "because"
                 json.dump(g2, open(p, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+            elif d["id"] == "D9":
+                p = os.path.join(work, "manifest.json")
+                m2 = json.load(open(p, encoding="utf-8"))
+                m2["external_record"]["locator"] = "https://github.com/zhaoxinghua09-cell/ai-seats-bridge"
+                json.dump(m2, open(p, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+            elif d["id"] == "D10":
+                p = os.path.join(work, "manifest.json")
+                m3 = json.load(open(p, encoding="utf-8"))
+                for _e in m3["entry_points"]:
+                    if _e.get("name") == "check":
+                        _e.pop("requires", None)
+                json.dump(m3, open(p, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
             elif d["id"] == "D7":
                 p = os.path.join(work, "gaps.json")
                 g = json.load(open(p, encoding="utf-8"))
