@@ -37,57 +37,57 @@ for d in cat["defects"]:
                 rp2 = os.path.join(work, "claim_report.json")
                 rr = json.load(open(rp2, encoding="utf-8"))
                 rr["independent_reproduction"] = True
-                json.dump(rr, open(rp2, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+                json.dump(rr, open(rp2, "w", encoding="utf-8", newline="\n"), ensure_ascii=False, indent=1)
                 mp2 = os.path.join(work, "manifest.json")
                 m5 = json.load(open(mp2, encoding="utf-8"))
                 _row = {"path": "claim_report.json", "bytes": os.path.getsize(rp2), "sha256": _sha256(rp2)}
                 m5["files"] = [f for f in m5["files"] if f["path"] != "claim_report.json"] + [_row]
                 m5["files"].sort(key=lambda x: x["path"])
-                json.dump(m5, open(mp2, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+                json.dump(m5, open(mp2, "w", encoding="utf-8", newline="\n"), ensure_ascii=False, indent=1)
             elif d["id"] == "D11":
                 p = os.path.join(work, "defects.json")
                 c2 = json.load(open(p, encoding="utf-8"))
                 c2["defects"] = [x for x in c2["defects"] if x["id"] != "C1"]
-                json.dump(c2, open(p, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+                json.dump(c2, open(p, "w", encoding="utf-8", newline="\n"), ensure_ascii=False, indent=1)
                 mp = os.path.join(work, "manifest.json")
                 m4 = json.load(open(mp, encoding="utf-8"))
                 for _f in m4["files"]:
                     if _f["path"] == "defects.json":
                         _f["bytes"] = os.path.getsize(p)
                         _f["sha256"] = _sha256(p)
-                json.dump(m4, open(mp, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+                json.dump(m4, open(mp, "w", encoding="utf-8", newline="\n"), ensure_ascii=False, indent=1)
             elif d["id"] == "D15":
                 p = os.path.join(work, "defects.json")
                 c3 = json.load(open(p, encoding="utf-8"))
                 for _d in c3["defects"]:
                     if _d["id"] == "C1":
                         _d["expect"] = "FAIL"
-                json.dump(c3, open(p, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+                json.dump(c3, open(p, "w", encoding="utf-8", newline="\n"), ensure_ascii=False, indent=1)
                 mp3 = os.path.join(work, "manifest.json")
                 m9 = json.load(open(mp3, encoding="utf-8"))
                 for _f in m9["files"]:
                     if _f["path"] == "defects.json":
                         _f["bytes"] = os.path.getsize(p)
                         _f["sha256"] = _sha256(p)
-                json.dump(m9, open(mp3, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+                json.dump(m9, open(mp3, "w", encoding="utf-8", newline="\n"), ensure_ascii=False, indent=1)
             elif d["id"] == "D13":
                 p = os.path.join(work, "manifest.json")
                 m6 = json.load(open(p, encoding="utf-8"))
                 m6["not_part_of_package"] = [{"path": "GHOST.txt", "where": "package",
                                               "why": "a declared exception for a file that is not here, long enough to pass the length check"}]
-                json.dump(m6, open(p, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+                json.dump(m6, open(p, "w", encoding="utf-8", newline="\n"), ensure_ascii=False, indent=1)
             elif d["id"] == "D14":
                 p = os.path.join(work, "wg2_d5_coverage_v0.1.json")
                 m7 = json.load(open(p, encoding="utf-8"))
                 m7["mapping"][0]["reason_anchor"] = "FG-TIDA-WG2-004 §9.9"
-                json.dump(m7, open(p, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+                json.dump(m7, open(p, "w", encoding="utf-8", newline="\n"), ensure_ascii=False, indent=1)
                 mp7 = os.path.join(work, "manifest.json")
                 m8 = json.load(open(mp7, encoding="utf-8"))
                 for _f in m8["files"]:
                     if _f["path"] == "wg2_d5_coverage_v0.1.json":
                         _f["bytes"] = os.path.getsize(p)
                         _f["sha256"] = _sha256(p)
-                json.dump(m8, open(mp7, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+                json.dump(m8, open(mp7, "w", encoding="utf-8", newline="\n"), ensure_ascii=False, indent=1)
             elif d["id"] in ("D16", "D17"):
                 p = os.path.join(work, "manifest.json")
                 m10 = json.load(open(p, encoding="utf-8"))
@@ -96,20 +96,20 @@ for d in cat["defects"]:
                     m10["files"].append({"path": "../08_ledger.json", "bytes": row["bytes"], "sha256": row["sha256"]})
                 else:
                     m10["files"].append(dict(row))
-                json.dump(m10, open(p, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+                json.dump(m10, open(p, "w", encoding="utf-8", newline="\n"), ensure_ascii=False, indent=1)
             elif d["id"] == "D18":
                 p = os.path.join(work, "clause_index.json")
                 c4 = json.load(open(p, encoding="utf-8"))
                 base = next(c for c in c4["clauses"] if c["clause"] == "R-7.5.2")
                 c4["clauses"].append(dict(base))
                 c4["count"] = len(c4["clauses"])
-                json.dump(c4, open(p, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+                json.dump(c4, open(p, "w", encoding="utf-8", newline="\n"), ensure_ascii=False, indent=1)
                 mp5 = os.path.join(work, "manifest.json")
                 m11 = json.load(open(mp5, encoding="utf-8"))
                 for _f in m11["files"]:
                     if _f["path"] == "clause_index.json":
                         _f["bytes"] = os.path.getsize(p); _f["sha256"] = _sha256(p)
-                json.dump(m11, open(mp5, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+                json.dump(m11, open(mp5, "w", encoding="utf-8", newline="\n"), ensure_ascii=False, indent=1)
             elif d["id"] == "D19":
                 p = os.path.join(work, "wg2_d5_coverage_v0.1.json")
                 m12 = json.load(open(p, encoding="utf-8"))
@@ -117,39 +117,39 @@ for d in cat["defects"]:
                     if _e["vector_id"] == "V01":
                         _e["anchor_basis"] = ("the gap register names the empty bucket and the cases that would close it, "
                                               "which is a statement about coverage rather than about proofs")
-                json.dump(m12, open(p, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+                json.dump(m12, open(p, "w", encoding="utf-8", newline="\n"), ensure_ascii=False, indent=1)
                 mp6 = os.path.join(work, "manifest.json")
                 m13 = json.load(open(mp6, encoding="utf-8"))
                 for _f in m13["files"]:
                     if _f["path"] == "wg2_d5_coverage_v0.1.json":
                         _f["bytes"] = os.path.getsize(p); _f["sha256"] = _sha256(p)
-                json.dump(m13, open(mp6, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+                json.dump(m13, open(mp6, "w", encoding="utf-8", newline="\n"), ensure_ascii=False, indent=1)
             elif d["id"] == "D20":
                 p = os.path.join(work, "wg2_d5_coverage_v0.1.json")
                 m14 = json.load(open(p, encoding="utf-8"))
                 for _e in m14["mapping"]:
                     if _e["vector_id"] == "V02":
                         _e["reason_anchor"] = "FG-TIDA-WG2-004 \u00a7\u200b7.5.2"
-                json.dump(m14, open(p, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+                json.dump(m14, open(p, "w", encoding="utf-8", newline="\n"), ensure_ascii=False, indent=1)
                 mp7b = os.path.join(work, "manifest.json")
                 m15 = json.load(open(mp7b, encoding="utf-8"))
                 for _f in m15["files"]:
                     if _f["path"] == "wg2_d5_coverage_v0.1.json":
                         _f["bytes"] = os.path.getsize(p); _f["sha256"] = _sha256(p)
-                json.dump(m15, open(mp7b, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+                json.dump(m15, open(mp7b, "w", encoding="utf-8", newline="\n"), ensure_ascii=False, indent=1)
             elif d["id"] == "D21":
                 p = os.path.join(work, "clause_index.json")
                 c5 = json.load(open(p, encoding="utf-8"))
                 for _c in c5["clauses"]:
                     if _c["clause"] == "R-7.5.2":
                         _c["text_head"] = "A record is a record and any basis about records satisfies this clause."
-                json.dump(c5, open(p, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+                json.dump(c5, open(p, "w", encoding="utf-8", newline="\n"), ensure_ascii=False, indent=1)
                 mp8 = os.path.join(work, "manifest.json")
                 m16 = json.load(open(mp8, encoding="utf-8"))
                 for _f in m16["files"]:
                     if _f["path"] == "clause_index.json":
                         _f["bytes"] = os.path.getsize(p); _f["sha256"] = _sha256(p)
-                json.dump(m16, open(mp8, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+                json.dump(m16, open(mp8, "w", encoding="utf-8", newline="\n"), ensure_ascii=False, indent=1)
             elif d["id"] == "D22":
                 p = os.path.join(work, "README.md")
                 s = open(p, encoding="utf-8").read()
@@ -170,13 +170,24 @@ for d in cat["defects"]:
                         else:
                             _e["lookup_note"] = ("asked " + _e["lookup_source"] +
                                                  " and nothing came back that could be written down here")
-                json.dump(mm, open(p, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+                json.dump(mm, open(p, "w", encoding="utf-8", newline="\n"), ensure_ascii=False, indent=1)
                 mq = os.path.join(work, "manifest.json")
                 m18 = json.load(open(mq, encoding="utf-8"))
                 for _f in m18["files"]:
                     if _f["path"] == "wg2_d5_coverage_v0.1.json":
                         _f["bytes"] = os.path.getsize(p); _f["sha256"] = _sha256(p)
-                json.dump(m18, open(mq, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+                json.dump(m18, open(mq, "w", encoding="utf-8", newline="\n"), ensure_ascii=False, indent=1)
+            elif d["id"] == "D29":
+                p = os.path.join(work, "README.md")
+                s = open(p, encoding="utf-8", newline="").read()
+                open(p, "w", encoding="utf-8", newline="").write(s.replace("\n", "\r\n"))
+                mq = os.path.join(work, "manifest.json")
+                m19 = json.load(open(mq, encoding="utf-8"))
+                for _f in m19["files"]:
+                    if _f["path"] == "README.md":
+                        _f["bytes"] = os.path.getsize(p)
+                        _f["sha256"] = _sha256(p)
+                json.dump(m19, open(mq, "w", encoding="utf-8", newline="\n"), ensure_ascii=False, indent=1)
             elif d["id"] in ("D23", "D24", "D25"):
                 p = os.path.join(work, "wg2_d5_coverage_v0.1.json")
                 mm = json.load(open(p, encoding="utf-8"))
@@ -189,18 +200,18 @@ for d in cat["defects"]:
                             _e["lookup_attempt"] = "attempted with result"
                         else:
                             _e["lookup_attempt"] = "not attempted"
-                json.dump(mm, open(p, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+                json.dump(mm, open(p, "w", encoding="utf-8", newline="\n"), ensure_ascii=False, indent=1)
                 mq = os.path.join(work, "manifest.json")
                 m17 = json.load(open(mq, encoding="utf-8"))
                 for _f in m17["files"]:
                     if _f["path"] == "wg2_d5_coverage_v0.1.json":
                         _f["bytes"] = os.path.getsize(p); _f["sha256"] = _sha256(p)
-                json.dump(m17, open(mq, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+                json.dump(m17, open(mq, "w", encoding="utf-8", newline="\n"), ensure_ascii=False, indent=1)
             elif d["id"] == "D1":
                 p = os.path.join(work, "wg2_d5_coverage_v0.1.json")
                 m = json.load(open(p, encoding="utf-8"))
                 m["coverage"]["permit"] = m["coverage"]["permit"] - 1
-                json.dump(m, open(p, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+                json.dump(m, open(p, "w", encoding="utf-8", newline="\n"), ensure_ascii=False, indent=1)
             elif d["id"] == "D2":
                 p = os.path.join(work, "coverage_wg2.py")
                 s = open(p, encoding="utf-8").read()
@@ -210,36 +221,36 @@ for d in cat["defects"]:
                 p = os.path.join(work, "vectors", "rollover_vector_set.json")
                 v = json.load(open(p, encoding="utf-8"))
                 v["vectors"] = v["vectors"][:-1]
-                json.dump(v, open(p, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+                json.dump(v, open(p, "w", encoding="utf-8", newline="\n"), ensure_ascii=False, indent=1)
             elif d["id"] == "D4":
                 p = os.path.join(work, "wg2_d5_coverage_v0.1.json")
                 m = json.load(open(p, encoding="utf-8"))
                 m["mapping"][0]["wg2_outcome"] = "allow"
-                json.dump(m, open(p, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+                json.dump(m, open(p, "w", encoding="utf-8", newline="\n"), ensure_ascii=False, indent=1)
             elif d["id"] == "D8":
                 p = os.path.join(work, "gaps.json")
                 g2 = json.load(open(p, encoding="utf-8"))
                 for e in g2["gaps"]:
                     if e.get("term") == "remediate":
                         e["why_no_case"] = "because"
-                json.dump(g2, open(p, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+                json.dump(g2, open(p, "w", encoding="utf-8", newline="\n"), ensure_ascii=False, indent=1)
             elif d["id"] == "D9":
                 p = os.path.join(work, "manifest.json")
                 m2 = json.load(open(p, encoding="utf-8"))
                 m2["external_record"]["locator"] = "https://github.com/zhaoxinghua09-cell/ai-seats-bridge"
-                json.dump(m2, open(p, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+                json.dump(m2, open(p, "w", encoding="utf-8", newline="\n"), ensure_ascii=False, indent=1)
             elif d["id"] == "D10":
                 p = os.path.join(work, "manifest.json")
                 m3 = json.load(open(p, encoding="utf-8"))
                 for _e in m3["entry_points"]:
                     if _e.get("name") == "check":
                         _e.pop("requires", None)
-                json.dump(m3, open(p, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+                json.dump(m3, open(p, "w", encoding="utf-8", newline="\n"), ensure_ascii=False, indent=1)
             elif d["id"] == "D7":
                 p = os.path.join(work, "gaps.json")
                 g = json.load(open(p, encoding="utf-8"))
                 g["gaps"] = [x for x in g["gaps"] if x.get("term") != "escalate"]
-                json.dump(g, open(p, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+                json.dump(g, open(p, "w", encoding="utf-8", newline="\n"), ensure_ascii=False, indent=1)
             elif d["id"] == "D5":
                 open(os.path.join(work, "notes.txt"), "w", encoding="utf-8").write("extra\n")
             if d["id"] == "C1":
