@@ -1,116 +1,137 @@
 {
-  "artifact": "uibc-rollover-vectors / WG2 D5 fixture subset",
-  "version": "0.1.9",
-  "generated_at": "2026-12-06T03:35:00+08:00",
-  "spec_ref": {
-    "contribution": "FG-TIDA-WG2-004",
-    "contribution_version": "0.5",
-    "deliverable": "D5",
-    "charter_section": "8"
+ "artifact": "uibc-rollover-vectors / WG2 D5 fixture subset",
+ "version": "0.1.13",
+ "generated_at": "2026-12-06T00:55:00+08:00",
+ "spec_ref": {
+  "contribution": "FG-TIDA-WG2-004",
+  "contribution_version": "0.5",
+  "deliverable": "D5",
+  "charter_section": "8"
+ },
+ "files": [
+  {
+   "path": "README.md",
+   "bytes": 7774,
+   "sha256": "6d9250df2fa123ff5c7d463c56c66655013ce7477e073c6bcabef69f53b9dfdd"
   },
-  "files": [
-    {
-      "path": "README.md",
-      "bytes": 4347,
-      "sha256": "9a395b6c4561e5f617fa3dea5043d57d8c70847b70cfe4b031b94b84db81f2dc"
-    },
-    {
-      "path": "audit_defects.py",
-      "bytes": 5313,
-      "sha256": "35fa89b6b2425d454a778169bdf8b7bd2e63b86a1187d2ed638f41dbfc2c7cbb"
-    },
-    {
-      "path": "build_vectors.py",
-      "bytes": 8824,
-      "sha256": "06dd58513ed820e8f2c89aa3fe574966e332080400d36fdea9fa33435d618b7e"
-    },
-    {
-      "path": "check_vectors.py",
-      "bytes": 8546,
-      "sha256": "7875dfcec586508f7c63e074093739a73d644c5e3b64515d1989a462f014fd5f"
-    },
-    {
-      "path": "coverage_wg2.py",
-      "bytes": 4514,
-      "sha256": "38fe510b7adca70abe342478f38c6d7adfa601caadc988e1a9981116b8fe608a"
-    },
-    {
-      "path": "defects.json",
-      "bytes": 3055,
-      "sha256": "ad3e53f25d257fec9c4bca2aaff7c4570b444f1b58de5e483dc4bc8f1b7cc7ff"
-    },
-    {
-      "path": "gaps.json",
-      "bytes": 2394,
-      "sha256": "771914230b47eafcaba3e4f2e8cd2fe14ae0e861f3c1cb6384a1ce779c59bad0"
-    },
-    {
-      "path": "schema/manifest.schema.json",
-      "bytes": 1373,
-      "sha256": "e8d4799a8e509c14fe4768b5bd367c542dd922cfc87b68b8a7fe94cd6b1d0d09"
-    },
-    {
-      "path": "schema/mapping.schema.json",
-      "bytes": 2050,
-      "sha256": "c809a3288e0a71428c37843c8336121d43e39a891e3c172e59c99990d70ba54a"
-    },
-    {
-      "path": "schema/vector_set.schema.json",
-      "bytes": 1135,
-      "sha256": "2ecf0f9d1d2c20b7da65e586b72d8b284254a79bc34ace0afdfc03755f56097b"
-    },
-    {
-      "path": "validate_manifest.py",
-      "bytes": 6997,
-      "sha256": "faabbec6c1c770bcd0c2057756a424969561ae874a48b118961eeeca2918b0bf"
-    },
-    {
-      "path": "vectors/rollover_vector_set.json",
-      "bytes": 22972,
-      "sha256": "5bed2d2bc6479a7e8ede01ffff7fa3c193a3eb263dbcf8d91129235e8a8ca1d8"
-    },
-    {
-      "path": "wg2_d5_coverage_v0.1.json",
-      "bytes": 7257,
-      "sha256": "475f39997e691759537c67be6053a31ead36ad37bbb0f63d734cb77c54d320d6"
-    }
-  ],
-  "entry_points": [
-    {
-      "name": "self-check",
-      "command": "python validate_manifest.py",
-      "requires": "stdlib only"
-    },
-    {
-      "name": "audit-defects",
-      "command": "python audit_defects.py",
-      "requires": "stdlib only"
-    },
-    {
-      "name": "check",
-      "command": "python check_vectors.py vectors/rollover_vector_set.json --json out.json --coverage",
-      "requires": "cryptography (third-party); missing dependency exits 5 with its name"
-    },
-    {
-      "name": "coverage",
-      "command": "python coverage_wg2.py out.json wg2_d5_coverage_v0.1.json",
-      "requires": "stdlib only"
-    },
-    {
-      "name": "coverage-require",
-      "command": "python coverage_wg2.py out.json wg2_d5_coverage_v0.1.json --require remediate,escalate",
-      "requires": "stdlib only"
-    },
-    {
-      "name": "rebuild",
-      "command": "python build_vectors.py",
-      "requires": "cryptography (third-party); missing dependency exits 5 with its name"
-    }
-  ],
-  "external_record": {
-    "kind": "public repository",
-    "locator": "https://github.com/zhaoxinghua09-cell/wg2-d5-fixtures",
-    "what": "manifest.json is not listed in its own files array; its digest is recorded in the public mirror commit and in the public run log, both fetchable by a third party",
-    "not_used": "the internal bridge is not named as the external record: it is a private channel and a third party cannot fetch from it"
+  {
+   "path": "audit_defects.py",
+   "bytes": 8539,
+   "sha256": "0941366b898d01df0089bbacaf1b047248f3f99bd88eab22d34b5a1407ee11ad"
+  },
+  {
+   "path": "build_vectors.py",
+   "bytes": 8824,
+   "sha256": "06dd58513ed820e8f2c89aa3fe574966e332080400d36fdea9fa33435d618b7e"
+  },
+  {
+   "path": "check_vectors.py",
+   "bytes": 8546,
+   "sha256": "7875dfcec586508f7c63e074093739a73d644c5e3b64515d1989a462f014fd5f"
+  },
+  {
+   "path": "coverage_wg2.py",
+   "bytes": 4514,
+   "sha256": "38fe510b7adca70abe342478f38c6d7adfa601caadc988e1a9981116b8fe608a"
+  },
+  {
+   "path": "defects.json",
+   "bytes": 3962,
+   "sha256": "13f1b7a9a2689cebdd7b9f8032a5a51b4d5acd9be956228fa1ee24ed0d46d9c0"
+  },
+  {
+   "path": "gaps.json",
+   "bytes": 2559,
+   "sha256": "92c7fe5c9364c13df89db6ebcd1e83dc2bd182eb1fa11400bb5aec61fa32464a"
+  },
+  {
+   "path": "make_report.py",
+   "bytes": 2948,
+   "sha256": "f58927600777dc381c20bc7beee8cec9aadda912e33b506fadbcbc06dab9c6e9"
+  },
+  {
+   "path": "schema/manifest.schema.json",
+   "bytes": 1373,
+   "sha256": "e8d4799a8e509c14fe4768b5bd367c542dd922cfc87b68b8a7fe94cd6b1d0d09"
+  },
+  {
+   "path": "schema/mapping.schema.json",
+   "bytes": 2050,
+   "sha256": "c809a3288e0a71428c37843c8336121d43e39a891e3c172e59c99990d70ba54a"
+  },
+  {
+   "path": "schema/vector_set.schema.json",
+   "bytes": 1135,
+   "sha256": "2ecf0f9d1d2c20b7da65e586b72d8b284254a79bc34ace0afdfc03755f56097b"
+  },
+  {
+   "path": "test_separation.py",
+   "bytes": 2897,
+   "sha256": "a7ab4f0318844b529d86ca8f2dd8295b8de56730a38038f6e07c0fc8ac143f21"
+  },
+  {
+   "path": "validate_manifest.py",
+   "bytes": 9476,
+   "sha256": "3b99947460ca2a2c70723d3225ae98eba7b39e161ee3b07076dd505c9df7bfaa"
+  },
+  {
+   "path": "vectors/rollover_vector_set.json",
+   "bytes": 22972,
+   "sha256": "5bed2d2bc6479a7e8ede01ffff7fa3c193a3eb263dbcf8d91129235e8a8ca1d8"
+  },
+  {
+   "path": "wg2_d5_coverage_v0.1.json",
+   "bytes": 7471,
+   "sha256": "7433661efc96a4f56e05e27d9e54a5307c4d5130e7241303bc180516735ce8a5"
   }
+ ],
+ "entry_points": [
+  {
+   "name": "self-check",
+   "command": "python validate_manifest.py",
+   "requires": "stdlib only"
+  },
+  {
+   "name": "audit-defects",
+   "command": "python audit_defects.py",
+   "requires": "stdlib only; runs check_vectors.py, which needs cryptography"
+  },
+  {
+   "name": "separation",
+   "command": "python test_separation.py",
+   "requires": "stdlib only; runs check_vectors.py and build_vectors.py, which need cryptography"
+  },
+  {
+   "name": "check",
+   "command": "python check_vectors.py vectors/rollover_vector_set.json --json out.json",
+   "requires": "cryptography (third-party); missing dependency exits 5 with its name"
+  },
+  {
+   "name": "coverage",
+   "command": "python coverage_wg2.py out.json wg2_d5_coverage_v0.1.json",
+   "requires": "stdlib only"
+  },
+  {
+   "name": "report",
+   "command": "python make_report.py",
+   "requires": "stdlib only; needs out.json from check; writes claim_report.json"
+  },
+  {
+   "name": "coverage-require",
+   "command": "python coverage_wg2.py out.json wg2_d5_coverage_v0.1.json --require remediate,escalate",
+   "requires": "stdlib only"
+  },
+  {
+   "name": "rebuild",
+   "command": "python build_vectors.py",
+   "requires": "cryptography (third-party); missing dependency exits 5 with its name"
+  }
+ ],
+ "external_record": {
+  "kind": "public repository",
+  "locator": "https://github.com/zhaoxinghua09-cell/wg2-d5-fixtures",
+  "what": "manifest.json is not listed in its own files array; its digest is printed by the run log shipped as RUNLOG.txt at the root of the public mirror, and recorded in the mirror's commit history, both fetchable by a third party",
+  "not_used": "the internal bridge is not named as the external record: it is a private channel and a third party cannot fetch from it",
+  "runlog": "https://github.com/zhaoxinghua09-cell/wg2-d5-fixtures/blob/main/RUNLOG.txt"
+ }
 }
