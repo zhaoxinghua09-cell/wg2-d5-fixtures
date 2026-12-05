@@ -93,6 +93,16 @@ for m in mp["mapping"]:
         problems.append("%s: reason_anchor %r is neither a d4 clause id nor 'no anchor: editorial'"
                         % (m["vector_id"], a))
 
+
+# 7. a clause anchor must carry a stated basis (B5, second half)
+for m in mp["mapping"]:
+    a = m.get("reason_anchor", "")
+    b = (m.get("anchor_basis") or "").strip()
+    if _ANCHOR.match(a) and not a.startswith("no anchor"):
+        if len(b) < 20:
+            problems.append("%s: clause anchor %s without a basis of at least 20 characters"
+                            % (m["vector_id"], a))
+
 if problems:
     print("\nPROBLEMS (%d):" % len(problems))
     for p in problems:
