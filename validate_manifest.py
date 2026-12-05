@@ -329,6 +329,56 @@ if os.path.exists(_ci_path):
     for c in _ci["clauses"]:
         _scan("clause_index.json %s" % c.get("clause"), str(c.get("clause", "")))
 
+# 16. an undetermined outcome must say what lookup produced it (WG2 issue #2, Lars)
+LOOKUP = ("not attempted", "attempted without result", "attempted with result")
+_lk = collections.Counter(e.get("lookup_attempt") for e in mp["mapping"])
+for e in mp["mapping"]:
+    _la = e.get("lookup_attempt")
+    if _la not in LOOKUP:
+        problems.append("%s: lookup_attempt %r is not one of the three recorded lookup states"
+                        % (e["vector_id"], _la))
+    if e["wg2_outcome"] in ("permit", "block") and _la != "attempted with result":
+        problems.append("%s: outcome %r is a decision yet the lookup is recorded as %r; a decision with no "
+                        "lookup behind it is the same defect in the other direction"
+                        % (e["vector_id"], e["wg2_outcome"], _la))
+    if e["wg2_outcome"] in ("indeterminate", "stated absence of a decision"):
+        if _la == "attempted with result":
+            problems.append("%s: outcome %r is undetermined yet the lookup is recorded as having produced a "
+                            "result; one of the two records is wrong" % (e["vector_id"], e["wg2_outcome"]))
+        if len((e.get("lookup_note") or "").strip()) < 40:
+            problems.append("%s: an undetermined outcome needs a lookup_note of at least 40 characters saying "
+                            "what was asked and what came back; otherwise 'indeterminate' is also what a party "
+                            "that asked nothing would write" % e["vector_id"])
+print("lookup record: " + ", ".join("%s=%d" % (k, _lk.get(k, 0)) for k in LOOKUP))
+
+# 17. the package must ship a second code path, and must say in prose what a second
+#     path by the same author does not establish
+_so = os.path.join(HERE, "second_opinion.py")
+if not os.path.exists(_so):
+    problems.append("second_opinion.py is missing: one implementation checking one corpus cannot tell a "
+                    "correct corpus from a shared mistake")
+else:
+    _head = open(_so, encoding="utf-8").read(1200).lower()
+    if "same author" not in _head:
+        problems.append("second_opinion.py must state in its header that it is a second code path by the same "
+                        "author, not an independent party")
+_rm = open(os.path.join(HERE, "README.md"), encoding="utf-8").read()
+if "## What this does not establish" not in _rm:
+    problems.append("README has no 'What this does not establish' section: a package that lists only what it "
+                    "does is a sales page")
+else:
+    _sec = _rm.split("## What this does not establish", 1)[1].split("\n## ", 1)[0]
+    _bul = [ln.strip() for ln in _sec.splitlines() if ln.strip().startswith("- ")]
+    if len(_bul) < 4:
+        problems.append("the 'What this does not establish' section carries %d bullets; four is the floor "
+                        "for a package that makes a verification claim" % len(_bul))
+    for _ln in _bul:
+        if len(_ln) < 25:
+            problems.append("a bullet in 'What this does not establish' is too short to say anything: %r" % _ln[:40])
+if "not two independent parties" not in _rm:
+    problems.append("README never says that two code paths by one author are not two independent parties; "
+                    "without that sentence the second path reads as an independence claim")
+
 if problems:
     print("\nPROBLEMS (%d):" % len(problems))
     for p in problems:
