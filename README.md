@@ -12,7 +12,7 @@ python check_vectors.py --json out.json       # 另存结果
 python build_vectors.py                       # 从固定种子重建整份向量集（应逐字节一致）
 ```
 
-依赖：Python 3.11+，`cryptography`（仅 Ed25519 验签）。其余为标准库。
+依赖：Python 3.11+，`cryptography`（仅 Ed25519 验签；缺包时检查器与重建脚本打印缺的包名并退 5，不抛栈）。其余为标准库。
 
 ## 四种判定，没有第五种
 
@@ -63,8 +63,21 @@ python build_vectors.py                       # 从固定种子重建整份向�
 python validate_manifest.py
 ```
 
-它检查五件事：manifest 列的每个文件都在、字节数与 sha256 都对；磁盘上不存在 manifest 未列的文件；映射与向量集一对一；`coverage` 声明的计数等于逐条数出来的计数；映射里引用的向量集 sha256 等于磁盘上那份的 sha256。全部通过退 0，任一不符退 3 并逐条打印。
+它检查十一件事：manifest 列的每个文件都在、字节数与 sha256 都对；磁盘上不存在 manifest 未列的文件；映射与向量集一对一；`coverage` 声明的计数等于逐条数出来的计数；映射里引用的向量集 sha256 等于磁盘上那份的 sha256；十二条映射每条都带 `reason_anchor` 与 `anchor_basis`；空桶必须在 `gaps.json` 登记且登记了就不能有用例；缺口登记五字段各有实质内容（长度门槛是启发式，可由编辑口径替换）；每个 entry point 都声明 `requires`，且 `external_record.locator` 是 https 且不得指向内部通道；缺陷目录必须恰好含一条“必须通过”的干净对照；若有 `claim_report.json`，它必须带齐 corpus/实现/环境/时间/计数/逐条结果，且 `independent_reproduction` 不得在无第三方署名时置 true。全部通过退 0，任一不符退 3 并逐条打印。
 
-`manifest.json` 不在自己的 `files` 数组里——它没法给自己算 digest。它的摘要在外部记录（runlog 与投稿正文）里，这一条写在 manifest 的 `note` 字段里，不靠口头约定。
+`manifest.json` 不在自己的 `files` 数组里——它没法给自己算 digest。它的摘要记在包外的公开位置：公开镜像仓 `https://github.com/zhaoxinghua09-cell/wg2-d5-fixtures` 的提交与随投稿附上的公开 run log；manifest 的 `external_record` 字段写明该 URL，并且校验器拒绝把内部桥写成外部记录——内部通道第三方取不到，写上去等于没写。
+
+**“检查器不是生成器”这条是可测的。** `python test_separation.py` 三件事：检查器源码不引用生成器、把 `build_vectors.py` 删掉后检查器仍跑出 12/12、生成器重建出的向量文件与随包那份逐字节相同。第一件是静态检查（只排掉最容易的那种错，不排掉有心为之），后两件是实测。
+
+**还能出一份别人格式的符合性报告。** `python make_report.py` 写 `claim_report.json`，字段对齐 `draft-watts-eqr-conformance-03` §18：语料摘要、实现摘要、runner 身份、运行时与操作系统、调用命令、UTC 时间、attempted/passed/failed/skipped、逐条结果，以及 `independent_reproduction`。后者这里恒为 false——除非仓库里出现 `attestations/third_party_rerun.json` 写明第三方是谁，否则校验器第 11 项判红。这样做是因为"可与先例组合"如果不落到一份能生成的报告上，就只是一句主张。
+
+**缺陷目录里有一条必须通过的对照。** `defects.json` 的 C1 不改任何东西，判据是“原封不动的包必须 PASS”。理由很简单：十条全是“必须抓到”的目录，分不清一个什么都抓的检查器和一个什么都拒的检查器——两者都是 10/10。加上一条必须放行的对照，auditor 才有两个方向可证伪。这一条是看了 arXiv:2611.35410 对统计门禁的说法（“一个门禁只有在已知答案的样本上判对才值得信：干净的要过，其余四条要不过”）之后加的；在已发布的夹具包里没有找到同样做法，若有，请指出，我们改署名。
 
 schema 是 draft-07，三份：`schema/manifest.schema.json`、`schema/vector_set.schema.json`、`schema/mapping.schema.json`。校验器不依赖 jsonschema 包，枚举与一对一关系是手写的，这样在无网络的裸环境里也能跑。
+
+## v0.1.13 的两处改动（口径来自组内编辑意见）
+
+- `V10` 的锚点从 `§7.6.3` 改到 `§7.5.2`：这条的失败事实是两份记录对"当时哪一版策略管治"说法不一致，属记录充分性，不属可恢复性。依据句随锚点同改。其余十一条锚点不动，全部仍标 `proposed by contributor; group to confirm`。
+- `gaps.json` 的 owner 换成真名（`remediate`：Cyril Gorlla，WG2 D5 编辑；`escalate`：Cyril Gorlla 与 Artur Hecker，WG2 联合主席）。此前的 "WG2 editors" 是占位，`owner_source` 字段里记了替换这件事，不悄悄覆盖。
+
+`validate_manifest.py` 现在直接打印锚点分布（`anchor distribution: §7.5.2=6, §7.3.4=2, …`），文档里的分布数字应照抄这一行，不再手工数——0.1.12 之前手工数错过一次（写成七条，实际五条）。
