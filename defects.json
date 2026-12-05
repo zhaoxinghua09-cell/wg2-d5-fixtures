@@ -1,109 +1,149 @@
 {
-  "catalogue": "defects.json v7 — one clean control + twelve defects",
-  "defects": [
-    {
-      "id": "C1",
-      "file": "(none)",
-      "mutation": "none — the package exactly as shipped",
-      "must": "validate_manifest.py exits 0 and prints RESULT: PASS",
-      "needle": "RESULT: PASS",
-      "observed": "clean"
-    },
-    {
-      "id": "D1",
-      "file": "wg2_d5_coverage_v0.1.json",
-      "mutation": "set coverage.permit to (actual - 1)",
-      "must": "validate_manifest.py exits 3 and prints coverage[permit]: declared N, counted M",
-      "needle": "coverage[permit]",
-      "observed": "caught"
-    },
-    {
-      "id": "D2",
-      "file": "coverage_wg2.py",
-      "mutation": "insert one space in a printed literal, changing size and digest",
-      "must": "validate_manifest.py exits 3 and reports a byte and sha mismatch",
-      "needle": "sha256",
-      "observed": "caught"
-    },
-    {
-      "id": "D3",
-      "file": "vectors/rollover_vector_set.json",
-      "mutation": "drop the last vector",
-      "must": "validate_manifest.py exits 3: mapping no longer one-to-one",
-      "needle": "one-to-one",
-      "observed": "caught"
-    },
-    {
-      "id": "D4",
-      "file": "wg2_d5_coverage_v0.1.json",
-      "mutation": "change one entry's wg2_outcome to a value outside the six",
-      "must": "validate_manifest.py exits 3: outcome outside vocabulary",
-      "needle": "outside vocabulary",
-      "observed": "caught"
-    },
-    {
-      "id": "D5",
-      "file": "(package)",
-      "mutation": "add an unlisted file notes.txt",
-      "must": "validate_manifest.py exits 3: unlisted file present",
-      "needle": "unlisted file present",
-      "observed": "caught"
-    },
-    {
-      "id": "D6",
-      "file": "wg2_d5_coverage_v0.1.json",
-      "mutation": "leave the mapping intact but pass --require with a name outside the six buckets",
-      "must": "coverage_wg2.py exits 4 and prints required bucket names outside the charter vocabulary",
-      "needle": "outside the charter vocabulary",
-      "observed": "caught"
-    },
-    {
-      "id": "D7",
-      "file": "gaps.json",
-      "mutation": "remove the escalate entry from the gap register",
-      "must": "validate_manifest.py exits 3: gap register 'escalate' has no case and no entry",
-      "needle": "no case and no entry",
-      "observed": "caught"
-    },
-    {
-      "id": "D8",
-      "file": "gaps.json",
-      "mutation": "replace remediate's why_no_case with the word 'because'",
-      "must": "validate_manifest.py exits 3: field is 7 characters, needs 40",
-      "needle": "a short field is not a reason",
-      "observed": "caught"
-    },
-    {
-      "id": "D9",
-      "file": "manifest.json",
-      "mutation": "point external_record.locator at the internal bridge",
-      "must": "validate_manifest.py exits 3: external_record points at the internal bridge",
-      "needle": "internal bridge",
-      "observed": "caught"
-    },
-    {
-      "id": "D10",
-      "file": "manifest.json",
-      "mutation": "remove the requires field from the check entry point",
-      "must": "validate_manifest.py exits 3: entry point 'check' does not declare requires",
-      "needle": "does not declare requires",
-      "observed": "caught"
-    },
-    {
-      "id": "D11",
-      "file": "defects.json",
-      "mutation": "delete the clean control entry",
-      "must": "validate_manifest.py exits 3: the defect catalogue has no clean control",
-      "needle": "no clean control",
-      "observed": "caught"
-    },
-    {
-      "id": "D12",
-      "file": "claim_report.json",
-      "mutation": "set independent_reproduction to true without any attestation",
-      "must": "validate_manifest.py exits 3: says independent_reproduction=true but no attestations/third_party_rerun.json",
-      "needle": "independent_reproduction=true",
-      "observed": "caught"
-    }
-  ]
+ "catalogue": "defects.json v9 — one clean control + fifteen defects, each carrying expect=PASS|FAIL",
+ "defects": [
+  {
+   "id": "C1",
+   "file": "(none)",
+   "mutation": "none — the package exactly as shipped",
+   "must": "validate_manifest.py exits 0 and prints RESULT: PASS",
+   "needle": "RESULT: PASS",
+   "observed": "clean",
+   "expect": "PASS"
+  },
+  {
+   "id": "D1",
+   "file": "wg2_d5_coverage_v0.1.json",
+   "mutation": "set coverage.permit to (actual - 1)",
+   "must": "validate_manifest.py exits 3 and prints coverage[permit]: declared N, counted M",
+   "needle": "coverage[permit]",
+   "observed": "caught",
+   "expect": "FAIL"
+  },
+  {
+   "id": "D2",
+   "file": "coverage_wg2.py",
+   "mutation": "insert one space in a printed literal, changing size and digest",
+   "must": "validate_manifest.py exits 3 and reports a byte and sha mismatch",
+   "needle": "sha256",
+   "observed": "caught",
+   "expect": "FAIL"
+  },
+  {
+   "id": "D3",
+   "file": "vectors/rollover_vector_set.json",
+   "mutation": "drop the last vector",
+   "must": "validate_manifest.py exits 3: mapping no longer one-to-one",
+   "needle": "one-to-one",
+   "observed": "caught",
+   "expect": "FAIL"
+  },
+  {
+   "id": "D4",
+   "file": "wg2_d5_coverage_v0.1.json",
+   "mutation": "change one entry's wg2_outcome to a value outside the six",
+   "must": "validate_manifest.py exits 3: outcome outside vocabulary",
+   "needle": "outside vocabulary",
+   "observed": "caught",
+   "expect": "FAIL"
+  },
+  {
+   "id": "D5",
+   "file": "(package)",
+   "mutation": "add an unlisted file notes.txt",
+   "must": "validate_manifest.py exits 3: unlisted file present",
+   "needle": "unlisted file present",
+   "observed": "caught",
+   "expect": "FAIL"
+  },
+  {
+   "id": "D6",
+   "file": "wg2_d5_coverage_v0.1.json",
+   "mutation": "leave the mapping intact but pass --require with a name outside the six buckets",
+   "must": "coverage_wg2.py exits 4 and prints required bucket names outside the charter vocabulary",
+   "needle": "outside the charter vocabulary",
+   "observed": "caught",
+   "expect": "FAIL"
+  },
+  {
+   "id": "D7",
+   "file": "gaps.json",
+   "mutation": "remove the escalate entry from the gap register",
+   "must": "validate_manifest.py exits 3: gap register 'escalate' has no case and no entry",
+   "needle": "no case and no entry",
+   "observed": "caught",
+   "expect": "FAIL"
+  },
+  {
+   "id": "D8",
+   "file": "gaps.json",
+   "mutation": "replace remediate's why_no_case with the word 'because'",
+   "must": "validate_manifest.py exits 3: field is 7 characters, needs 40",
+   "needle": "a short field is not a reason",
+   "observed": "caught",
+   "expect": "FAIL"
+  },
+  {
+   "id": "D9",
+   "file": "manifest.json",
+   "mutation": "point external_record.locator at the internal bridge",
+   "must": "validate_manifest.py exits 3: external_record points at the internal bridge",
+   "needle": "internal bridge",
+   "observed": "caught",
+   "expect": "FAIL"
+  },
+  {
+   "id": "D10",
+   "file": "manifest.json",
+   "mutation": "remove the requires field from the check entry point",
+   "must": "validate_manifest.py exits 3: entry point 'check' does not declare requires",
+   "needle": "does not declare requires",
+   "observed": "caught",
+   "expect": "FAIL"
+  },
+  {
+   "id": "D11",
+   "file": "defects.json",
+   "mutation": "delete the clean control entry",
+   "must": "validate_manifest.py exits 3: the defect catalogue has no clean control",
+   "needle": "no clean control",
+   "observed": "caught",
+   "expect": "FAIL"
+  },
+  {
+   "id": "D12",
+   "file": "claim_report.json",
+   "mutation": "set independent_reproduction to true without any attestation",
+   "must": "validate_manifest.py exits 3: says independent_reproduction=true but no attestations/third_party_rerun.json",
+   "needle": "independent_reproduction=true",
+   "observed": "caught",
+   "expect": "FAIL"
+  },
+  {
+   "id": "D13",
+   "file": "manifest.json",
+   "mutation": "declare a not_part_of_package exception, living in the package, for a file that does not exist",
+   "must": "validate_manifest.py exits 3 and says the declared exception is not present",
+   "needle": "which is not present here",
+   "observed": "caught",
+   "expect": "FAIL"
+  },
+  {
+   "id": "D14",
+   "file": "wg2_d5_coverage_v0.1.json",
+   "mutation": "point one anchor at FG-TIDA-WG2-004 §9.9, a clause the chapter does not contain; digest repaired",
+   "must": "validate_manifest.py exits 3 and says the anchor is not a clause in clause_index.json",
+   "needle": "is not a clause in clause_index.json",
+   "observed": "caught",
+   "expect": "FAIL"
+  },
+  {
+   "id": "D15",
+   "file": "defects.json",
+   "mutation": "relabel the clean control's expectation as FAIL, digest repaired",
+   "must": "validate_manifest.py exits 3 and says the clean control must be the one expecting PASS",
+   "needle": "clean control",
+   "observed": "caught",
+   "expect": "FAIL"
+  }
+ ]
 }
