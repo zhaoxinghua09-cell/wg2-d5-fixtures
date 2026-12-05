@@ -243,6 +243,12 @@
    "expect": "FAIL",
    "mutation": "move the ISO-8601 timestamp out of V05's lookup_note and into its lookup_source, so the note names the source and says what came back but carries no time of its own",
    "needle": "neither an ISO-8601 timestamp nor a status/return code outside"
+  },
+  {
+   "id": "D29",
+   "expect": "FAIL",
+   "mutation": "rewrite README.md with CRLF line endings and update its digest, so every digest is right and the file is still the wrong bytes on another platform",
+   "needle": "CRLF (or a lone CR) in a shipped text file"
   }
  ]
 }
