@@ -115,3 +115,27 @@ schema 是 draft-07，三份：`schema/manifest.schema.json`、`schema/vector_se
 ## 一条说清楚的边界：索引自己不能证明索引对
 
 `clause_index.json` 是从 `d4_07_requirements.rst` 机械转录的，记了源文件的 sha256 和每条条款的首句。包能做两件事：**改一条条款必须被声明**（`clauses_sha256` 覆盖全部 33 条，改了条款不更新摘要就判红），**锚点必须落在索引里**。包做不到一件事：证明这份索引就是那一章的忠实转录——源文件不在包里，包也没法从外部取它。把源摘要改成任意 64 位十六进制，校验器拦不住；这是自哈希包的共同上限，不是本包的特殊缺陷。红队第四轮把这条作为 `A6` 记录下来，标注"按构造开放"，没有算进"挡住"的数字里。
+
+## v0.1.18：连自己写的数字也查
+
+摘要里的每一个数字都是包能重算的事实，但摘要不是包的一部分——digest 钉住字节，钉不住句子。上一版 `README` 里写过"十五条缺陷"，而目录里是二十一条；没人会因此判红，因为没有任何东西在读那句话。
+
+现在 `claims.json` 把摘要里的数字逐条登记（文件数、校验项、缺陷数、干净对照数、向量数、非空桶数、条款数、映射条数、锚点分布、向量集摘要前缀），`check_claims.py` 重算这些事实、按模板格式化、再到 `README.md` 里逐字查找。找不到就退 3。这不是证明摘要正确，是让摘要和产物**不能各说各话**。
+
+跑法：`python check_claims.py`，预期 `RESULT: PASS (10 claims, 10 matched)`。
+
+## Numbers this README is accountable for
+
+`check_claims.py` recomputes each of these and looks for the sentence verbatim; `manifest files` is the length of the manifest's own list, the same number the validator prints, not one more. If the prose drifts, the
+build fails; a digest can pin the bytes and still let the sentence lie.
+
+manifest files: 18
+17 checks with no third-party packages
+22 entries plus a clean control
+exactly 1 of them must pass
+12 cases, each a single enforcement-relevant question over the same signed statement
+distinct wg2 buckets used: 4 of 6
+32 clauses of chapter 7
+mapping entries: 12
+anchor distribution: §7.5.2=6, §7.3.4=2, §7.4.2=1, §7.5.1=1, §7.5.3=1, §7.6.1=1
+vector set 5bed2d2bc647
