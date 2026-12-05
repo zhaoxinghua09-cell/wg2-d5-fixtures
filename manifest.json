@@ -31,8 +31,8 @@
   },
   {
    "path": "check_vectors.py",
-   "bytes": 9297,
-   "sha256": "b64402e6749099b80c5a144f1635710d450e596b9285c3484193ee1daf408300"
+   "bytes": 9408,
+   "sha256": "14af3c2148900e2aaef3bde3d0e892f380d47cd9ffb56d8f67a0d47741d62cbb"
   },
   {
    "path": "claims.json",
@@ -96,8 +96,8 @@
   },
   {
    "path": "test_ed25519.py",
-   "bytes": 1980,
-   "sha256": "524c7d2d33f1e200cd9480d270ce53170ec495ac8a3e7eb9d9dc4a21f9c56df7"
+   "bytes": 2091,
+   "sha256": "deac39b3311775e492fab7ecd4907e3b29d5ef43d3d17c924c640ff873f181ec"
   },
   {
    "path": "test_separation.py",
@@ -106,8 +106,8 @@
   },
   {
    "path": "validate_manifest.py",
-   "bytes": 25076,
-   "sha256": "fb52d11acd0943097ded62f43ab2ff00e999dfaa9814b3a0040857e18d950168"
+   "bytes": 25319,
+   "sha256": "c56c88a88f10761ae6742830f5530b5ad0ec6bd846aea09eb1e0452b72dea97e"
   },
   {
    "path": "vectors/rollover_vector_set.json",

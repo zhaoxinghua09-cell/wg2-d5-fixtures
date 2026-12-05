@@ -17,6 +17,8 @@ Usage: python check_vectors.py [path-to-set] [--json out.json]
                              [--coverage] [--require remediate,escalate]
 """
 import hashlib, json, os, sys
+import sys as _sys
+_sys.dont_write_bytecode = True  # a run must not leave a cache that reddens the next check
 try:
     from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PublicKey
     from cryptography.exceptions import InvalidSignature

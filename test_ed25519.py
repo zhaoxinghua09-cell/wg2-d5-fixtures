@@ -2,6 +2,8 @@
 import sys
 
 import ed25519_pure as E
+import sys as _sys
+_sys.dont_write_bytecode = True  # a run must not leave a cache that reddens the next check
 
 # (public key, message, signature) — RFC 8032 7.1, vectors 1..3 and the SHA(abc) one
 VECTORS = [

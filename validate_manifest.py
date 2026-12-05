@@ -116,10 +116,14 @@ for nd in nested_dirs:
     print("separate artifact verified: %s (%d files, own manifest%s)" % (
         rel_dir, n_ok, "" if n_ok == len(_entries(nm)) else " — INCOMPLETE"))
 
-for dirpath, _, names in os.walk(HERE):
+for dirpath, dirnames, names in os.walk(HERE):
+    # bytecode caches are made by running the package, never shipped: they must not be able to fail a good tree
+    dirnames[:] = [d for d in dirnames if d != "__pycache__"]
     if any(dirpath == d or dirpath.startswith(d + os.sep) for d in nested_dirs):
         continue
     for n in names:
+        if n.endswith((".pyc", ".pyo")):
+            continue
         rel = os.path.relpath(os.path.join(dirpath, n), HERE).replace(os.sep, "/")
         if rel not in GENERATED and rel not in listed and rel not in OUTSIDE:
             problems.append("unlisted file present: %s" % rel)
