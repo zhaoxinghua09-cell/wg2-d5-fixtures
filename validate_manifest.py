@@ -40,6 +40,10 @@ for f in man["files"]:
     if d != f["sha256"]:
         problems.append("%s: sha256 %s on disk, %s in manifest" % (f["path"], d[:12], f["sha256"][:12]))
 
+if not os.path.exists(os.path.join(HERE, "pack.py")):
+    problems.append("pack.py is missing: a manifest lets a reader check each member, but only a fixed "
+                    "packer lets them rebuild the archive itself and compare one digest")
+
 # 2. no file present that the manifest does not list (manifest itself and run outputs excepted)
 GENERATED = {"manifest.json", "out.json", "claim_report.json"}
 # files that sit beside the package on purpose (the published run log) are declared, not tolerated:
