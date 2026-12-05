@@ -153,8 +153,26 @@ for d in cat["defects"]:
             elif d["id"] == "D22":
                 p = os.path.join(work, "README.md")
                 s = open(p, encoding="utf-8").read()
-                s = s.replace("25 entries plus a clean control", "15 entries plus a clean control", 1)
+                import re as _re2
+                s = _re2.sub(r"\d+ entries plus a clean control", "15 entries plus a clean control", s, count=1)
                 open(p, "w", encoding="utf-8", newline="\n").write(s)
+            elif d["id"] in ("D26", "D27"):
+                p = os.path.join(work, "wg2_d5_coverage_v0.1.json")
+                mm = json.load(open(p, encoding="utf-8"))
+                for _e in mm["mapping"]:
+                    if _e["vector_id"] == ("V05" if d["id"] == "D26" else "V09"):
+                        if d["id"] == "D26":
+                            _e["lookup_note"] = "x" * 40
+                        else:
+                            _e["lookup_note"] = ("asked " + _e["lookup_source"] +
+                                                 " and nothing came back that could be written down here")
+                json.dump(mm, open(p, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+                mq = os.path.join(work, "manifest.json")
+                m18 = json.load(open(mq, encoding="utf-8"))
+                for _f in m18["files"]:
+                    if _f["path"] == "wg2_d5_coverage_v0.1.json":
+                        _f["bytes"] = os.path.getsize(p); _f["sha256"] = _sha256(p)
+                json.dump(m18, open(mq, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
             elif d["id"] in ("D23", "D24", "D25"):
                 p = os.path.join(work, "wg2_d5_coverage_v0.1.json")
                 mm = json.load(open(p, encoding="utf-8"))
