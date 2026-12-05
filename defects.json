@@ -237,6 +237,12 @@
    "expect": "FAIL",
    "mutation": "keep V09 lookup_note's source but delete the status code, leaving a sentence that says what was asked and not what came back",
    "needle": "neither an ISO-8601 timestamp nor a status/return code"
+  },
+  {
+   "id": "D28",
+   "expect": "FAIL",
+   "mutation": "move the ISO-8601 timestamp out of V05's lookup_note and into its lookup_source, so the note names the source and says what came back but carries no time of its own",
+   "needle": "neither an ISO-8601 timestamp nor a status/return code outside"
   }
  ]
 }
