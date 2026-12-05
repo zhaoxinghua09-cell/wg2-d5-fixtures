@@ -1,5 +1,5 @@
 {
-  "catalogue": "defects.json v4 — eight entries",
+  "catalogue": "defects.json v5 — ten entries",
   "defects": [
     {
       "id": "D1",
@@ -63,6 +63,22 @@
       "mutation": "replace remediate's why_no_case with the word 'because'",
       "must": "validate_manifest.py exits 3: field is 7 characters, needs 40",
       "needle": "a short field is not a reason",
+      "observed": "caught"
+    },
+    {
+      "id": "D9",
+      "file": "manifest.json",
+      "mutation": "point external_record.locator at the internal bridge",
+      "must": "validate_manifest.py exits 3: external_record points at the internal bridge",
+      "needle": "internal bridge",
+      "observed": "caught"
+    },
+    {
+      "id": "D10",
+      "file": "manifest.json",
+      "mutation": "remove the requires field from the check entry point",
+      "must": "validate_manifest.py exits 3: entry point 'check' does not declare requires",
+      "needle": "does not declare requires",
       "observed": "caught"
     }
   ]
