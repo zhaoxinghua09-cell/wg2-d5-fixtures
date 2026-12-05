@@ -1,7 +1,7 @@
 {
  "artifact": "uibc-rollover-vectors / WG2 D5 fixture subset",
- "version": "0.1.28",
- "generated_at": "2026-12-06T10:10:00+08:00",
+ "version": "0.1.29",
+ "generated_at": "2026-12-06T12:55:00+08:00",
  "spec_ref": {
   "contribution": "FG-TIDA-WG2-004",
   "contribution_version": "0.5",
@@ -11,8 +11,8 @@
  "files": [
   {
    "path": "README.md",
-   "bytes": 22073,
-   "sha256": "51ddeadffc89ab59282cf229a864269420d49d29d601843eadb59b4b4f236ec7"
+   "bytes": 24023,
+   "sha256": "73f85bede38507bca52d190950301c4c8571873390a3e5f2e2d2c801d0b5a867"
   },
   {
    "path": "audit_defects.py",
@@ -48,6 +48,11 @@
    "path": "coverage_wg2.py",
    "bytes": 4514,
    "sha256": "38fe510b7adca70abe342478f38c6d7adfa601caadc988e1a9981116b8fe608a"
+  },
+  {
+   "path": "d5_lint.py",
+   "bytes": 11887,
+   "sha256": "648c5f7c1b8fd32b2568cdfb7122f929841eb9aa4ac8c952a315c98023d0967c"
   },
   {
    "path": "defects.json",
@@ -122,6 +127,11 @@
  ],
  "entry_points": [
   {
+   "name": "lint",
+   "command": "python d5_lint.py .",
+   "requires": "stdlib only; inspects all three families and their manifests"
+  },
+  {
    "name": "self-check",
    "command": "python validate_manifest.py",
    "requires": "stdlib only"
@@ -154,7 +164,9 @@
   {
    "name": "coverage-require",
    "command": "python coverage_wg2.py out.json wg2_d5_coverage_v0.1.json --require remediate,escalate",
-   "requires": "stdlib only"
+   "requires": "stdlib only",
+   "expect_exit": 3,
+   "why_expected_to_fail": "the main twelve contain no remediate and no escalate case; ext-seven carries both in its own family, so this gate is red by design and stays red until the editor merges the families"
   },
   {
    "name": "rebuild",

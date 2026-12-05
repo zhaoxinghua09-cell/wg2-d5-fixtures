@@ -226,8 +226,8 @@ WG2 issue #2 的评论点到一处退化：`indeterminate` 既能表示"查过�
 `check_claims.py` recomputes each of these and looks for the sentence verbatim; `manifest files` is the length of the manifest's own list, the same number the validator prints, not one more. If the prose drifts, the
 build fails; a digest can pin the bytes and still let the sentence lie.
 
-manifest files: 20
-20 checks with no third-party packages
+manifest files: 23
+21 checks with no third-party packages
 29 entries plus a clean control
 exactly 1 of them must pass
 12 cases, each a single enforcement-relevant question over the same signed statement
@@ -236,3 +236,36 @@ distinct wg2 buckets used: 4 of 6
 mapping entries: 12
 anchor distribution: §7.5.2=6, §7.3.4=2, §7.4.2=1, §7.5.1=1, §7.5.3=1, §7.6.1=1
 vector set b4f33e46f241
+
+## 0.1.29 - one linter, and manifests that cover their own evidence
+
+0.1.28 shipped three families and three separate self-checks, so the answer to
+"is this package sound?" depended on which script the reader happened to run.
+0.1.29 adds `d5_lint.py`, which asks the same thirteen questions of every family
+(L01-L13 in its header), and it caught three things in 0.1.28 on first run:
+
+- `ext-seven/manifest.json` pinned six files and left `make_manifest.py` and
+  `verdict_fingerprint.txt` out - the generator and the evidence. A manifest that
+  cannot notice its own fingerprint being rewritten is a table of contents.
+- `pair-revocation/manifest.json` had the same hole, same two files.
+- the repaired WG0-056 copy declared its three source files but not `validate.py`,
+  so the checker itself was outside the checked set.
+
+All three generators now pin every file in their directory except `manifest.json`,
+and the fingerprint file is written before the manifest that hashes it. The
+verdict fingerprints did not move: `66ceafe5...` / `42488eeb...` / `bf4878dd...`.
+That is the point - coverage grew, verdicts did not.
+
+Run `python d5_lint.py .` from the package root; add `--run` to execute every
+declared entry point, `--twice` to require identical exits on both runs.
+
+The first `--run` also caught the README: it still said `manifest files: 20`
+and `20 checks` while the package had grown past both, i.e. the sentence-writing
+checker had itself gone out of the loop. A number in prose is a claim like any
+other, and prose does not update itself. Both are corrected here, and `claims`
+is now one of the entry points the linter executes.
+
+One gate stays red on purpose. `coverage-require` demands a `remediate` and an
+`escalate` case in the main twelve, and the main twelve have neither - ext-seven
+carries them, a separate family with its own fingerprint. Rather than soften the
+gate, its manifest entry declares `expect_exit: 3` and the reason.
