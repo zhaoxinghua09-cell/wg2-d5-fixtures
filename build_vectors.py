@@ -4,8 +4,16 @@ Deterministic keys derive from fixed seed strings, so anyone can regenerate and 
 Output: vectors/rollover_vector_set.json  (public material only)
 """
 import hashlib, json, os, sys
-from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
-from cryptography.hazmat.primitives import serialization
+try:
+    from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
+    from cryptography.hazmat.primitives import serialization
+except ImportError as _e:
+    import sys as _s
+    _s.stderr.write("missing dependency: %s\n" % _e.name)
+    _s.stderr.write("this command needs the third-party package 'cryptography'; "
+                    "the manifest entry_points record it under requires\n")
+    _s.exit(5)
+
 
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "vectors")
 os.makedirs(OUT, exist_ok=True)
