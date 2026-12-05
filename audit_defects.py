@@ -156,13 +156,17 @@ for d in cat["defects"]:
                 import re as _re2
                 s = _re2.sub(r"\d+ entries plus a clean control", "15 entries plus a clean control", s, count=1)
                 open(p, "w", encoding="utf-8", newline="\n").write(s)
-            elif d["id"] in ("D26", "D27"):
+            elif d["id"] in ("D26", "D27", "D28"):
                 p = os.path.join(work, "wg2_d5_coverage_v0.1.json")
                 mm = json.load(open(p, encoding="utf-8"))
                 for _e in mm["mapping"]:
-                    if _e["vector_id"] == ("V05" if d["id"] == "D26" else "V09"):
+                    if _e["vector_id"] == ("V05" if d["id"] in ("D26", "D28") else "V09"):
                         if d["id"] == "D26":
                             _e["lookup_note"] = "x" * 40
+                        elif d["id"] == "D28":
+                            _s2 = (_e.get("lookup_source") or "") + " at 2026-12-04T00:00:00Z"
+                            _e["lookup_source"] = _s2
+                            _e["lookup_note"] = "asked " + _s2 + ": no entry on record"
                         else:
                             _e["lookup_note"] = ("asked " + _e["lookup_source"] +
                                                  " and nothing came back that could be written down here")
