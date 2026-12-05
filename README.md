@@ -124,14 +124,48 @@ schema 是 draft-07，三份：`schema/manifest.schema.json`、`schema/vector_se
 
 跑法：`python check_claims.py`，预期 `RESULT: PASS (10 claims, 10 matched)`。
 
+## v0.1.19：查不到也是一种答案，要说清查了什么
+
+WG2 issue #2 的评论点到一处退化：`indeterminate` 既能表示"查过、没有结果"，也能表示"根本没查"。只给前者一个名字，等于给后者发通行证。
+
+现在十二条映射每条都带 `lookup_attempt`（`not attempted` / `attempted without result` / `attempted with result`）与一句 `lookup_note`：
+
+- `V05`（无密钥快照）：`attempted without result` —— 问过 K1 的快照，没回来；
+- `V09`（轮换记录缺失）：`attempted without result` —— 问过覆盖该时段的记录，日志说没有；
+- 其余十条：`attempted with result`。
+
+校验器第 16 项把这两件事拴在一起：状态是 `indeterminate` 或 `stated absence of a decision` 时，`lookup_attempt` 不得是"有结果"，`lookup_note` 不得短于 40 字符。`not attempted` 是遗漏，不是判定。
+
+## 第二条代码路径，以及它不是独立第三方
+
+`second_opinion.py` 不 import `check_vectors.py`，用自己的 `canon`/`leaf`/`node` 重算：绑定、包含路径、轮换记录一致性、以及"缺件就该是缺件"。它说不了话的地方明说——签名验证它没有重写，`V08` 就是它够不到的那条。
+
+一条由同一个人写的第二实现，不是两个独立验证者。`README` 的这一节与 `second_opinion.py` 的开头都写清楚了这一点；组里若要两个独立验证者，那需要第二个人，本包不提供，也不假装提供。
+
+## v0.1.20：第六轮自打，同一个洞的另一头
+
+0.1.19 加的第一六项只约束"没定论"的那两条：`indeterminate` 与 `stated absence` 不许声称"查到了结果"。第六轮自打在对面下刀：把 `V01` 的 `lookup_attempt` 写成 `not attempted`，而结论仍是 `permit`——包照样 PASS。一个说"我什么都没查"却给出了放行结论的验证者，正是这条规则本该拦住的另一半。
+
+现在 `permit` 与 `block` 要求 `lookup_attempt` 必须是 `attempted with result`。`D25` 就演这个攻击，`audit_defects.py` 当场判红。缺陷目录 25 条。
+
+同名的弱点仍然在：`lookup_note` 只要 40 字符，写四十个 `x` 也过。它拦的是"没写"，不是"写假"——这一条与校验器其余各处一样，靠人读，不靠机器判。
+
+## What this does not establish
+
+- It does not establish that the fixtures are correct, only that a second code path reaches the same verdicts on the cases it can reach.
+- The two code paths are by the same author writing in the same week; they are not two independent parties.
+- It does not establish that any other implementation is wrong. It states what input deserves what verdict, nothing about who currently gets it right.
+- It does not establish that the clause index is a faithful transcription of chapter 7; the source file is not in the package, so its digest can be replaced and nothing here would notice.
+- It does not establish independence of the run. Every result in this package is self-run.
+
 ## Numbers this README is accountable for
 
 `check_claims.py` recomputes each of these and looks for the sentence verbatim; `manifest files` is the length of the manifest's own list, the same number the validator prints, not one more. If the prose drifts, the
 build fails; a digest can pin the bytes and still let the sentence lie.
 
-manifest files: 18
-17 checks with no third-party packages
-22 entries plus a clean control
+manifest files: 19
+19 checks with no third-party packages
+25 entries plus a clean control
 exactly 1 of them must pass
 12 cases, each a single enforcement-relevant question over the same signed statement
 distinct wg2 buckets used: 4 of 6
