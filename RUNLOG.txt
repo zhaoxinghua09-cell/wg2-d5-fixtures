@@ -1,35 +1,33 @@
-=== d5-fixtures 0.1.20 — published run log ===
+=== d5-fixtures 0.1.21 — published run log ===
 This file is not a member of the package. It carries the package digest, the digest of
 manifest.json itself (which cannot list its own digest), and the A-L readings.
-manifest.json declares this file under not_part_of_package, so validating a checkout of
-this repository passes while any undeclared extra file still fails.
 
-package: d5-fixtures-0.1.20.zip 49635 bytes
-package sha256: fd5a0b2d58decacbca3c68d96d14d9529afa4c9d9622b7bc1d76175f65576cf2
+package: d5-fixtures-0.1.21.zip 50675 bytes
+package sha256: b608a71ce90623fee142cee6c11a2ce55fbea01e481e67266a2265188e58491e
+manifest.json sha256: da657a29ecf04a41086ddd62da00aaeebafff3a5b945f05e9e42359094d627fd
 
-=== 0.1.20 runlog 2026-12-06T04:06:49+08:00 ===
-package: d5-fixtures-0.1.20.zip 49635 B
-fd5a0b2d58decacbca3c68d96d14d9529afa4c9d9622b7bc1d76175f65576cf2
+=== 0.1.21 runlog 2026-12-06T05:54:57+08:00 ===
+package: d5-fixtures-0.1.21.zip 50675 B
+b608a71ce90623fee142cee6c11a2ce55fbea01e481e67266a2265188e58491e
 
---- A validate_manifest (nineteen numbered checks) ---
+--- A validate_manifest (twenty numbered blocks) ---
 manifest files: 19 | vectors: 12 | mapping entries: 12
 anchor distribution: §7.5.2=6, §7.3.4=2, §7.5.1=1, §7.4.2=1, §7.5.3=1, §7.6.1=1
 lookup record: not attempted=0, attempted without result=2, attempted with result=10
 RESULT: PASS
 rcA=0
---- B audit_defects (clean control + twenty-five) ---
-RESULT: PASS (caught 25/25, clean control PASS)
+--- B audit_defects (clean control + twenty-seven) ---
+RESULT: PASS (caught 27/27, clean control PASS)
 rcB=0
-D25 line: D25 caught      - V01: outcome 'permit' is a decision yet the lookup is recorded as 'not attempted'; a decision
+D26/D27: D26 caught      - V05: lookup_note does not name the source it c | D27 caught      - V09: lookup_note carries neither an ISO-8601 t
 --- C check_vectors ---
 12/12 matched, 0 mismatched
 rcC=0
 --- D make_report ---
 independent_reproduction=False | attempted=12 passed=12 failed=0
 rcD=0
---- E second_opinion ---
+--- E second_opinion (second code path, same author) ---
 second path: 10 agreed, 0 disagreed, 2 out of reach
-RESULT: AGREEMENT ON EVERY CASE THIS PATH CAN DECIDE
 rcE=0
 --- F coverage ---
 verdict mismatches: 0/12
@@ -37,21 +35,21 @@ rcF=0
 --- G --require remediate,escalate (expected 3) ---
 required buckets missing: ['remediate', 'escalate']
 rcG=3
---- H decision with no lookup (expected 3) ---
-  - V01: outcome 'permit' is a decision yet the lookup is recorded as 'not attempted'; a decision with no lookup behind it is the same defect in the other direction
+--- H note of forty x (expected 3) ---
+  - V05: lookup_note does not name the source it claims to have asked ('the archived key snapshot index for K1'); a note that does not repeat the source cannot show what was consulted
 rcH=3
---- I lookup record removed (expected 3) ---
-  - V05: lookup_attempt None is not one of the three recorded lookup states
+--- I source kept, return code removed (expected 3) ---
+  - V09: lookup_note carries neither an ISO-8601 timestamp nor a status/return code; forty x's would satisfy a length floor (Muse _327)
 rcI=3
 --- J test_separation ---
 RESULT: PASS
 rcJ=0
 --- K build_vectors in place (byte-identical rebuild) ---
-wrote D:\Workbuddy\00-总控台\发布前审查\20261205_ITU_WG2_门禁\_x029b\_work2\pkg\vectors\rollover_vector_set.json 22972 bytes
+wrote D:\Workbuddy\00-总控台\发布前审查\20261205_ITU_WG2_门禁\_x030\_work2\pkg\vectors\rollover_vector_set.json 22972 bytes
 rcK=0
 --- L check_claims ---
 RESULT: PASS (10 claims, 10 matched)
 rcL=0
 
-manifest.json sha256: 71f98e4c5021d203817f4a1db06c190818fe234f07e1f293b87db6e84e5921a9
+manifest.json sha256: da657a29ecf04a41086ddd62da00aaeebafff3a5b945f05e9e42359094d627fd
 package files (manifest): 19
