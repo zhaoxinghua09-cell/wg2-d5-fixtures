@@ -103,6 +103,29 @@ for m in mp["mapping"]:
             problems.append("%s: clause anchor %s without a basis of at least 20 characters"
                             % (m["vector_id"], a))
 
+
+# 8. the gap register must match the empty buckets exactly (R8)
+_gp = os.path.join(HERE, "gaps.json")
+if not os.path.exists(_gp):
+    problems.append("gaps.json is missing")
+else:
+    gap = json.load(open(_gp, encoding="utf-8"))
+    listed = {g.get("term"): g for g in gap.get("gaps", [])}
+    from collections import Counter as _C
+    _cnt = _C(m["wg2_outcome"] for m in mp["mapping"])
+    for term in WOK:
+        n = _cnt.get(term, 0)
+        if n == 0 and term not in listed:
+            problems.append("gap register: %r has no case and no entry" % term)
+        if n > 0 and term in listed:
+            problems.append("gap register: %r is listed as a gap but has %d case(s)" % (term, n))
+    if set(listed) - set(WOK):
+        problems.append("gap register names terms outside the vocabulary: %s" % sorted(set(listed) - set(WOK)))
+    for term, g in listed.items():
+        for f in ("why_no_case", "what_would_close", "owner", "boundary_source", "contributor_decision"):
+            if not (g.get(f) or "").strip():
+                problems.append("gap register: %r entry has empty %s" % (term, f))
+
 if problems:
     print("\nPROBLEMS (%d):" % len(problems))
     for p in problems:
