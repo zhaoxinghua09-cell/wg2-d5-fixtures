@@ -234,6 +234,22 @@ if os.path.exists(_rp):
             problems.append("claim_report says independent_reproduction=true but no "
                             "attestations/third_party_rerun.json names the third party")
 
+# 11b. every claim the README makes must be recomputable from the package
+_cp = os.path.join(HERE, "claims.json")
+if not os.path.exists(_cp):
+    problems.append("claims.json is missing: the README's numbers are then unchecked prose")
+else:
+    _cl = json.load(open(_cp, encoding="utf-8")).get("claims") or []
+    if len(_cl) < 5:
+        problems.append("claims.json lists %d claims; a claim register that thin does not cover the summary"
+                        % len(_cl))
+    _ids = [c.get("id") for c in _cl]
+    if len(set(_ids)) != len(_ids):
+        problems.append("claims.json repeats an id: %s" % sorted(i for i in set(_ids) if _ids.count(i) > 1))
+    for _c in _cl:
+        if "{" not in str(_c.get("template", "")):
+            problems.append("claim %r has a template with no slot: it cannot follow its fact" % _c.get("id"))
+
 # 12. a manifest path must stay inside the package, and be listed once
 import posixpath as _pp
 _seen_paths = []
