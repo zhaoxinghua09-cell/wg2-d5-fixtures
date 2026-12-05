@@ -5,6 +5,7 @@ package: D:\Workbuddy\00-总控台\发布前审查\20261205_ITU_WG2_门禁\_x036
 A–G run with a PYTHONPATH directory holding a cryptography.py that raises ImportError
 ### A self-check, no cryptography
 $ python validate_manifest.py
+separate artifact verified: pair-revocation (5 files, own manifest)
 declared outside the package: RUNLOG.txt
 manifest files: 22 | vectors: 12 | mapping entries: 12
 vector-set sha256: b4f33e46f2414e2d96ea7d2b0df380333f75759163925d0a0450701bf99b75dc
@@ -12,11 +13,8 @@ distinct wg2 buckets used: 4 of 6
 anchor distribution: §7.5.2=6, §7.3.4=2, §7.5.1=1, §7.4.2=1, §7.5.3=1, §7.6.1=1
 lookup record: not attempted=0, attempted without result=2, attempted with result=10
 
-PROBLEMS (1):
-  - unlisted file present: out_nocrypt.json
-
-RESULT: FAIL
-rc=3
+RESULT: PASS
+rc=0
 
 ### B check, no cryptography
 $ python check_vectors.py vectors/rollover_vector_set.json --json out_nocrypt.json
@@ -117,7 +115,7 @@ rc=3
 
 ### G pack
 $ python pack.py D:\Workbuddy\00-总控台\发布前审查\20261205_ITU_WG2_门禁\_x036\repack_037.zip
-wrote D:\Workbuddy\00-总控台\发布前审查\20261205_ITU_WG2_门禁\_x036\repack_037.zip 57928 bytes 6e3a4590bbfc45df60bb8323bdfa5c11bc992562be0daff2095e4a8679b360ee
+wrote D:\Workbuddy\00-总控台\发布前审查\20261205_ITU_WG2_门禁\_x036\repack_037.zip 58610 bytes 5f3d7d58274df660bc8c87f8245cce6286da91dc298e797d6ef61df6d7981f64
 rc=0
 
 H–L run on the stock interpreter, where cryptography is installed
@@ -166,4 +164,4 @@ fingerprint, both sides: 66ceafe505f1db5832de7cc5cd02b53b626823e8c7624e62d187903
 
 N archive
 d5-fixtures-0.1.27.zip
-sha256 6e3a4590bbfc45df60bb8323bdfa5c11bc992562be0daff2095e4a8679b360ee
+sha256 5f3d7d58274df660bc8c87f8245cce6286da91dc298e797d6ef61df6d7981f64
