@@ -135,6 +135,23 @@ else:
         if "case" not in wc:
             problems.append("gap register: %r what_would_close does not name the cases it promises" % term)
 
+
+# 9. entry points declare their dependencies; the external record is public (R2, R4)
+_eps = man.get("entry_points") or []
+if not _eps:
+    problems.append("manifest has no entry_points")
+for _e in _eps:
+    if not (_e.get("requires") or "").strip():
+        problems.append("entry point %r does not declare requires" % _e.get("name"))
+_ext = man.get("external_record") or {}
+_loc = (_ext.get("locator") or "").strip()
+if not _loc.startswith("https://"):
+    problems.append("external_record.locator must be an https URL")
+if "ai-seats-bridge" in _loc:
+    problems.append("external_record points at the internal bridge, which a third party cannot fetch")
+if not (_ext.get("kind") or "").strip():
+    problems.append("external_record.kind is empty")
+
 if problems:
     print("\nPROBLEMS (%d):" % len(problems))
     for p in problems:
