@@ -56,6 +56,38 @@ for d in cat["defects"]:
                         _f["bytes"] = os.path.getsize(p)
                         _f["sha256"] = _sha256(p)
                 json.dump(m4, open(mp, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+            elif d["id"] == "D15":
+                p = os.path.join(work, "defects.json")
+                c3 = json.load(open(p, encoding="utf-8"))
+                for _d in c3["defects"]:
+                    if _d["id"] == "C1":
+                        _d["expect"] = "FAIL"
+                json.dump(c3, open(p, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+                mp3 = os.path.join(work, "manifest.json")
+                m9 = json.load(open(mp3, encoding="utf-8"))
+                for _f in m9["files"]:
+                    if _f["path"] == "defects.json":
+                        _f["bytes"] = os.path.getsize(p)
+                        _f["sha256"] = _sha256(p)
+                json.dump(m9, open(mp3, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+            elif d["id"] == "D13":
+                p = os.path.join(work, "manifest.json")
+                m6 = json.load(open(p, encoding="utf-8"))
+                m6["not_part_of_package"] = [{"path": "GHOST.txt", "where": "package",
+                                              "why": "a declared exception for a file that is not here, long enough to pass the length check"}]
+                json.dump(m6, open(p, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+            elif d["id"] == "D14":
+                p = os.path.join(work, "wg2_d5_coverage_v0.1.json")
+                m7 = json.load(open(p, encoding="utf-8"))
+                m7["mapping"][0]["reason_anchor"] = "FG-TIDA-WG2-004 §9.9"
+                json.dump(m7, open(p, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+                mp7 = os.path.join(work, "manifest.json")
+                m8 = json.load(open(mp7, encoding="utf-8"))
+                for _f in m8["files"]:
+                    if _f["path"] == "wg2_d5_coverage_v0.1.json":
+                        _f["bytes"] = os.path.getsize(p)
+                        _f["sha256"] = _sha256(p)
+                json.dump(m8, open(mp7, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
             elif d["id"] == "D1":
                 p = os.path.join(work, "wg2_d5_coverage_v0.1.json")
                 m = json.load(open(p, encoding="utf-8"))
