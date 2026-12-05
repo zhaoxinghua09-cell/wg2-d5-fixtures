@@ -1,7 +1,7 @@
 {
   "artifact": "uibc-rollover-vectors / WG2 D5 fixture subset",
-  "version": "0.1.5",
-  "generated_at": "2026-12-06T01:05:00+08:00",
+  "version": "0.1.6",
+  "generated_at": "2026-12-06T01:45:00+08:00",
   "spec_ref": {
     "contribution": "FG-TIDA-WG2-004",
     "contribution_version": "0.5",
@@ -56,8 +56,8 @@
     },
     {
       "path": "validate_manifest.py",
-      "bytes": 4132,
-      "sha256": "55e890f2d16d62b532680043565676a62be614339f703f141d4c66fc5878ea75"
+      "bytes": 4531,
+      "sha256": "f54a9353879db1847d4072f723f2798d7785b51ec5e35f0ce0a9eaa2413ab45d"
     },
     {
       "path": "vectors/rollover_vector_set.json",
@@ -66,8 +66,8 @@
     },
     {
       "path": "wg2_d5_coverage_v0.1.json",
-      "bytes": 4659,
-      "sha256": "a31be5605bcfb3ce6332b27593931ba1e3e49b6130e7a1accc3752a0c129cf6e"
+      "bytes": 7142,
+      "sha256": "d788870425b938ad38a6b5bc5ee0eaf381e75bcd9568f70e4b64302856fc2b46"
     }
   ],
   "entry_points": [
@@ -96,5 +96,5 @@
       "command": "python build_vectors.py"
     }
   ],
-  "note": "manifest.json is not listed in its own files array; its digest is recorded outside the package, in the run log and the bridge receipts _368/_369/_370."
+  "note": "manifest.json is not listed in its own files array; its digest is recorded outside the package, in the run log and the bridge receipts _368/_369/_370/_371."
 }
