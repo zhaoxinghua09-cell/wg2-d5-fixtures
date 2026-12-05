@@ -172,7 +172,12 @@ def main():
                "checker_version": "0.1.1", "vectors": len(rows), "matched": len(rows) - bad,
                "mismatched": bad, "outcome_counts": counts, "required_missing": missing, "rows": rows,
                "note": "self-run reference result; not an outsider receipt"}
-    print("\n%d/%d matched, %d mismatched" % (len(rows) - bad, len(rows), bad))
+    # a fingerprint of the twelve judgements, so two machines can be compared by one line instead of by eye
+    canon = [[r["vector_id"], r["expected"], r["actual"], r["reason"]] for r in sorted(rows, key=lambda r: r["vector_id"])]
+    vfp = hashlib.sha256(json.dumps(canon, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode()).hexdigest()
+    summary["verdict_fingerprint"] = vfp
+    print("\nverdict fingerprint: %s" % vfp)
+    print("%d/%d matched, %d mismatched" % (len(rows) - bad, len(rows), bad))
     if "--coverage" in sys.argv or require:
         print("outcome coverage: %s" % json.dumps(counts, ensure_ascii=False, sort_keys=True))
         if require:
