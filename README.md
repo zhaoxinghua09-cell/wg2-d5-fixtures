@@ -4,6 +4,10 @@
 
 对应出处：RFC 9943 §5.1.1.2 要求服务让审计员能复现注册检查；SCITT 名单 2026-12-05 有作者（VAP 草案）就这一点公开索要实现与测试向量。
 
+0.1.21 要求 note 点名来源、并带时间戳或返回码。第七轮红队把时间戳搬进 `lookup_source` 本身，note 里只剩
+"asked <那一长串>"，于是 note 自己没有任何时间——0.1.22 改成先按来源切掉那一段，再在剩下的文字里找时间戳或
+返回码；`D28` 就是这一条。这个洞是我自己上一版造的，不是别人提的。
+
 ## 怎么跑
 
 ```
@@ -150,7 +154,7 @@ WG2 issue #2 的评论点到一处退化：`indeterminate` 既能表示"查过�
 
 同名的弱点仍然在：`lookup_note` 只要 40 字符，写四十个 `x` 也过。它拦的是"没写"，不是"写假"——这一条与校验器其余各处一样，靠人读，不靠机器判。
 
-## v0.1.21：长度不是内容
+## v0.1.22：时间戳不能住在来源里
 
 0.1.20 给 `lookup_note` 定了 40 字符的下限，四十个 `x` 也过。第六轮红队就这么写了，并如实标成"按构造开放"。
 
@@ -173,7 +177,7 @@ build fails; a digest can pin the bytes and still let the sentence lie.
 
 manifest files: 19
 20 checks with no third-party packages
-27 entries plus a clean control
+28 entries plus a clean control
 exactly 1 of them must pass
 12 cases, each a single enforcement-relevant question over the same signed statement
 distinct wg2 buckets used: 4 of 6
