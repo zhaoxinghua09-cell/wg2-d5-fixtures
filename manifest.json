@@ -1,7 +1,7 @@
 {
  "artifact": "uibc-rollover-vectors / WG2 D5 fixture subset",
- "version": "0.1.16",
- "generated_at": "2026-12-06T02:05:00+08:00",
+ "version": "0.1.17",
+ "generated_at": "2026-12-06T04:20:00+08:00",
  "spec_ref": {
   "contribution": "FG-TIDA-WG2-004",
   "contribution_version": "0.5",
@@ -11,13 +11,13 @@
  "files": [
   {
    "path": "README.md",
-   "bytes": 9741,
-   "sha256": "c17f7b6b9621d6984c0b0e9b65cf453aa2062caafab824b1fded419cb38f67bf"
+   "bytes": 11694,
+   "sha256": "90cca44e88ac3e79a7cc31d7f8abdcd235ab387f9fe652673d31b574554c163f"
   },
   {
    "path": "audit_defects.py",
-   "bytes": 10725,
-   "sha256": "eec849b5e4a2fa4a1ce9273229506b17bb9361d5dd7bdf8474f3c0b38ca38882"
+   "bytes": 14592,
+   "sha256": "6e5a21ab2fba0f7d6e57d60c5dc6c67fd56d934534cc9bcec13adcd9d39fe1ab"
   },
   {
    "path": "build_vectors.py",
@@ -31,8 +31,8 @@
   },
   {
    "path": "clause_index.json",
-   "bytes": 7507,
-   "sha256": "02aa03cc503a4f96b7fa480759721dcd32574cc57e9a1f690f68ac317bb9d2f5"
+   "bytes": 7625,
+   "sha256": "36349dc94a7840d2a4f22f83fb473c65c39d173872761664e5e6a993d799ea9d"
   },
   {
    "path": "coverage_wg2.py",
@@ -41,8 +41,8 @@
   },
   {
    "path": "defects.json",
-   "bytes": 5052,
-   "sha256": "4d1f4bf096440ceaedbce715424dbac3fde56410cbd1540296248a6eecb8421c"
+   "bytes": 6818,
+   "sha256": "060fa40dc526c03808dddef11e5fb794b882fd3abbcbaad6ff2b225c7cca9ff2"
   },
   {
    "path": "gaps.json",
@@ -76,8 +76,8 @@
   },
   {
    "path": "validate_manifest.py",
-   "bytes": 12403,
-   "sha256": "ce0fc35c76abae630f1cf76360edf34fd545f81de7fba50fdaf6408e716cf6be"
+   "bytes": 16809,
+   "sha256": "162df7b9a6370853ec18a0c0213ed8ee8557f7626b5c1e6cc130972a01205fe9"
   },
   {
    "path": "vectors/rollover_vector_set.json",
@@ -86,8 +86,8 @@
   },
   {
    "path": "wg2_d5_coverage_v0.1.json",
-   "bytes": 7471,
-   "sha256": "7433661efc96a4f56e05e27d9e54a5307c4d5130e7241303bc180516735ce8a5"
+   "bytes": 7419,
+   "sha256": "6e3d745dfc1c884a4df4f58524b70bd4acd614ba1ed7f67c77de6cc41429abd3"
   }
  ],
  "entry_points": [
