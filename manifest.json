@@ -1,7 +1,7 @@
 {
  "artifact": "uibc-rollover-vectors / WG2 D5 fixture subset",
- "version": "0.1.14",
- "generated_at": "2026-12-06T01:10:00+08:00",
+ "version": "0.1.16",
+ "generated_at": "2026-12-06T02:05:00+08:00",
  "spec_ref": {
   "contribution": "FG-TIDA-WG2-004",
   "contribution_version": "0.5",
@@ -11,13 +11,13 @@
  "files": [
   {
    "path": "README.md",
-   "bytes": 8361,
-   "sha256": "ad80cd58eaccee09a2a1d3b4774540e15f2d66ff4d8fe36302e0ac32d7a2a043"
+   "bytes": 9741,
+   "sha256": "c17f7b6b9621d6984c0b0e9b65cf453aa2062caafab824b1fded419cb38f67bf"
   },
   {
    "path": "audit_defects.py",
-   "bytes": 8539,
-   "sha256": "0941366b898d01df0089bbacaf1b047248f3f99bd88eab22d34b5a1407ee11ad"
+   "bytes": 10725,
+   "sha256": "eec849b5e4a2fa4a1ce9273229506b17bb9361d5dd7bdf8474f3c0b38ca38882"
   },
   {
    "path": "build_vectors.py",
@@ -30,14 +30,19 @@
    "sha256": "7875dfcec586508f7c63e074093739a73d644c5e3b64515d1989a462f014fd5f"
   },
   {
+   "path": "clause_index.json",
+   "bytes": 7507,
+   "sha256": "02aa03cc503a4f96b7fa480759721dcd32574cc57e9a1f690f68ac317bb9d2f5"
+  },
+  {
    "path": "coverage_wg2.py",
    "bytes": 4514,
    "sha256": "38fe510b7adca70abe342478f38c6d7adfa601caadc988e1a9981116b8fe608a"
   },
   {
    "path": "defects.json",
-   "bytes": 3962,
-   "sha256": "13f1b7a9a2689cebdd7b9f8032a5a51b4d5acd9be956228fa1ee24ed0d46d9c0"
+   "bytes": 5052,
+   "sha256": "4d1f4bf096440ceaedbce715424dbac3fde56410cbd1540296248a6eecb8421c"
   },
   {
    "path": "gaps.json",
@@ -71,8 +76,8 @@
   },
   {
    "path": "validate_manifest.py",
-   "bytes": 10020,
-   "sha256": "88c06a91937dbdb1a0e2e46b73c9cecbe2cf5f19ca0077ed744b4e160d795e7a"
+   "bytes": 12403,
+   "sha256": "ce0fc35c76abae630f1cf76360edf34fd545f81de7fba50fdaf6408e716cf6be"
   },
   {
    "path": "vectors/rollover_vector_set.json",
@@ -137,7 +142,10 @@
  "not_part_of_package": [
   {
    "path": "RUNLOG.txt",
-   "why": "the published run log that carries this manifest's own digest; it sits beside the package in the public mirror and is deliberately not a member, because a log inside the package could not describe the package that contains it"
+   "why": "the published run log that carries this manifest's own digest; it sits beside the package in the public mirror and is deliberately not a member, because a log inside the package could not describe the package that contains it",
+   "where": "mirror root, beside the package",
+   "url": "https://github.com/zhaoxinghua09-cell/wg2-d5-fixtures/blob/main/RUNLOG.txt"
   }
- ]
+ ],
+ "clause_index": "clause_index.json"
 }
