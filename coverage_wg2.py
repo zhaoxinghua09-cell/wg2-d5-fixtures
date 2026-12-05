@@ -9,7 +9,8 @@ asserted in prose. This script makes that mapping machine-checkable:
   1. every vector in the set has exactly one mapping entry, and no entry is orphaned;
   2. every entry's declared local verdict equals the verdict the checker just produced;
   3. the declared outcome counts equal the counts recomputed from the mapping;
-  4. --require <wg2 buckets> exits non-zero when a required bucket is empty.
+  4. --require <wg2 buckets> exits non-zero when a required bucket is empty,
+     and exits 4 when a name is not one of the six charter buckets.
 
 Usage:
   python check_vectors.py vectors/rollover_vector_set.json --json out.json
@@ -84,6 +85,12 @@ if absent:
     print("note: RESULT below reflects mapping consistency and any --require you passed;"
           " a PASS with the default flags does NOT mean all six states are covered.")
 print("verdict mismatches: %d/%d" % (run.get("mismatched", 0), len(rows)))
+
+unknown = [b for b in require if b not in SIX]
+if unknown:
+    print("required bucket names outside the charter vocabulary: %s" % ", ".join(unknown))
+    print("\nRESULT: FAIL (unknown bucket name; the vocabulary is: %s)" % "; ".join(SIX))
+    sys.exit(4)
 
 missing = [b for b in require if counts.get(b, 0) == 0]
 if require:
