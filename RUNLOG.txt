@@ -51,7 +51,7 @@ rc=0
 ### D audit, no cryptography
 $ python audit_defects.py
 defect catalogue: 30 entries
-  C1  CLEAN-FAILED package as shipped: rc=3
+  C1  clean-ok    package as shipped: rc=0
   D1  caught      - wg2_d5_coverage_v0.1.json: sha256 fcf3d0647b9e on disk, 68bcea7fbfa2 in manifest
   D2  caught      - coverage_wg2.py: 4515 bytes on disk, 4514 in manifest
   D3  caught      - vectors/rollover_vector_set.json: 20781 bytes on disk, 22323 in manifest
@@ -61,28 +61,28 @@ defect catalogue: 30 entries
   D7  caught      - gaps.json: 1612 bytes on disk, 2533 in manifest
   D8  caught      - gaps.json: 2332 bytes on disk, 2533 in manifest
   D9  caught      - not_part_of_package RUNLOG.txt points outside the declared external record
-  D10 caught      - unlisted file present: out_nocrypt.json
-  D11 caught      - unlisted file present: out_nocrypt.json
-  D12 caught      - unlisted file present: out_nocrypt.json
+  D10 caught      - entry point 'check' does not declare requires
+  D11 caught      - the defect catalogue has no clean control: an auditor that rejects everything would score the 
+  D12 caught      - claim_report says independent_reproduction=true but no attestations/third_party_rerun.json nam
   D13 caught-by-digest - not_part_of_package declares GHOST.txt as living in the package, and it is not present here: a
-  D14 caught      - unlisted file present: out_nocrypt.json
-  D15 caught-by-digest - unlisted file present: out_nocrypt.json
+  D14 caught      - V01: anchor §9.9 is not a clause in clause_index.json (32 clauses indexed)
+  D15 caught-by-digest - the defect catalogue must carry exactly one entry expecting PASS (found 0); a catalogue whose 
   D16 caught      - missing file: ../08_ledger.json
-  D17 caught      - unlisted file present: out_nocrypt.json
-  D18 caught      - unlisted file present: out_nocrypt.json
-  D19 caught      - unlisted file present: out_nocrypt.json
-  D20 caught      - unlisted file present: out_nocrypt.json
-  D21 caught      - unlisted file present: out_nocrypt.json
+  D17 caught      - manifest lists README.md twice: a second row is how a digest gets quietly replaced
+  D18 caught      - clause_index.json repeats ['R-7.5.2']: a duplicate id makes an anchor resolve twice
+  D19 caught      - V01: anchor_basis shares 1 long word(s) with the head of R-7.5.2 (which); a basis that borrows
+  D20 caught      - V02: reason_anchor names no section number ('FG-TIDA-WG2-004 §\u200b7.5.2')
+  D21 caught      - clause_index.json clauses_sha256 does not match its own clauses: a clause was edited and the e
   D22 caught      - claim 'files': the README does not contain 'manifest files: 22'; the prose and the package dis
-  D23 caught      - unlisted file present: out_nocrypt.json
-  D24 caught      - unlisted file present: out_nocrypt.json
-  D25 caught      - unlisted file present: out_nocrypt.json
-  D26 caught      - unlisted file present: out_nocrypt.json
-  D27 caught      - unlisted file present: out_nocrypt.json
-  D28 caught      - unlisted file present: out_nocrypt.json
+  D23 caught      - V05: lookup_attempt None is not one of the three recorded lookup states
+  D24 caught      - V05: outcome 'indeterminate' is undetermined yet the lookup is recorded as having produced a r
+  D25 caught      - V01: outcome 'permit' is a decision yet the lookup is recorded as 'not attempted'; a decision 
+  D26 caught      - V05: lookup_note does not name the source it claims to have asked ('the archived key snapshot 
+  D27 caught      - V09: lookup_note carries neither an ISO-8601 timestamp nor a status/return code outside the so
+  D28 caught      - V05: lookup_note carries neither an ISO-8601 timestamp nor a status/return code outside the so
   D29 caught      - README.md: CRLF (or a lone CR) in a shipped text file; the file would hash differently on anot
 
-RESULT: FAIL (caught 29/29, clean control FAILED)
+RESULT: PASS (caught 29/29, clean control PASS)
 rc=0
 
 ### E separation, no cryptography
@@ -115,7 +115,7 @@ rc=3
 
 ### G pack
 $ python pack.py D:\Workbuddy\00-总控台\发布前审查\20261205_ITU_WG2_门禁\_x036\repack_037.zip
-wrote D:\Workbuddy\00-总控台\发布前审查\20261205_ITU_WG2_门禁\_x036\repack_037.zip 58610 bytes 5f3d7d58274df660bc8c87f8245cce6286da91dc298e797d6ef61df6d7981f64
+wrote D:\Workbuddy\00-总控台\发布前审查\20261205_ITU_WG2_门禁\_x036\repack_037.zip 58619 bytes 2f2b412005185d56baf37274bc50249d4fb28bf09119a124df03b1bc2173e418
 rc=0
 
 H–L run on the stock interpreter, where cryptography is installed
@@ -164,4 +164,4 @@ fingerprint, both sides: 66ceafe505f1db5832de7cc5cd02b53b626823e8c7624e62d187903
 
 N archive
 d5-fixtures-0.1.27.zip
-sha256 5f3d7d58274df660bc8c87f8245cce6286da91dc298e797d6ef61df6d7981f64
+sha256 2f2b412005185d56baf37274bc50249d4fb28bf09119a124df03b1bc2173e418
