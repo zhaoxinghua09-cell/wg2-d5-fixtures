@@ -42,11 +42,19 @@ for f in man["files"]:
 
 # 2. no file present that the manifest does not list (manifest itself and run outputs excepted)
 GENERATED = {"manifest.json", "out.json", "claim_report.json"}
+# files that sit beside the package on purpose (the published run log) are declared, not tolerated:
+# every one still has to exist, and everything not declared is still a failure
+OUTSIDE = {e["path"]: e.get("why", "") for e in man.get("not_part_of_package", []) if isinstance(e, dict)}
+for rel, why in OUTSIDE.items():
+    if not why or len(why) < 30:
+        problems.append("not_part_of_package entry %s has no reason" % rel)
 for dirpath, _, names in os.walk(HERE):
     for n in names:
         rel = os.path.relpath(os.path.join(dirpath, n), HERE).replace(os.sep, "/")
-        if rel not in GENERATED and rel not in listed:
+        if rel not in GENERATED and rel not in listed and rel not in OUTSIDE:
             problems.append("unlisted file present: %s" % rel)
+if OUTSIDE:
+    print("declared outside the package: " + ", ".join(sorted(OUTSIDE)))
 
 # 3. mapping covers the vector set one-to-one, and declared counts match the entries
 ids = [v["vector_id"] for v in vs["vectors"]]
