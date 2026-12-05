@@ -1,5 +1,5 @@
 {
-  "catalogue": "defects.json v1 — ways a checker or a package can be wrong, each with the answer a correct tool must give",
+  "catalogue": "defects.json v2 — six entries",
   "defects": [
     {
       "id": "D1",
@@ -39,6 +39,14 @@
       "mutation": "add an unlisted file notes.txt",
       "must": "validate_manifest.py exits 3: unlisted file present",
       "needle": "unlisted file present",
+      "observed": "caught"
+    },
+    {
+      "id": "D6",
+      "file": "wg2_d5_coverage_v0.1.json",
+      "mutation": "leave the mapping intact but pass --require with a name outside the six buckets",
+      "must": "coverage_wg2.py exits 4 and prints required bucket names outside the charter vocabulary",
+      "needle": "outside the charter vocabulary",
       "observed": "caught"
     }
   ]
