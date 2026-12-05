@@ -1,7 +1,7 @@
 {
  "artifact": "uibc-rollover-vectors / WG2 D5 fixture subset",
- "version": "0.1.17",
- "generated_at": "2026-12-06T04:20:00+08:00",
+ "version": "0.1.18",
+ "generated_at": "2026-12-06T04:10:00+08:00",
  "spec_ref": {
   "contribution": "FG-TIDA-WG2-004",
   "contribution_version": "0.5",
@@ -11,13 +11,13 @@
  "files": [
   {
    "path": "README.md",
-   "bytes": 11694,
-   "sha256": "90cca44e88ac3e79a7cc31d7f8abdcd235ab387f9fe652673d31b574554c163f"
+   "bytes": 13227,
+   "sha256": "53c4ccfb8448b8479ba6bf0822c94d1846677620d81eb99fdbd01794f66f48fb"
   },
   {
    "path": "audit_defects.py",
-   "bytes": 14592,
-   "sha256": "6e5a21ab2fba0f7d6e57d60c5dc6c67fd56d934534cc9bcec13adcd9d39fe1ab"
+   "bytes": 15497,
+   "sha256": "5250a3f815285707740f88a29a3883a5b5809972b1df4d3781e3ad4feb7ecffd"
   },
   {
    "path": "build_vectors.py",
@@ -25,9 +25,19 @@
    "sha256": "06dd58513ed820e8f2c89aa3fe574966e332080400d36fdea9fa33435d618b7e"
   },
   {
+   "path": "check_claims.py",
+   "bytes": 2669,
+   "sha256": "9c079add8fa236402d2d6077c52a62ca2b1af08419e4a51cd0288fab6a6bb19c"
+  },
+  {
    "path": "check_vectors.py",
    "bytes": 8546,
    "sha256": "7875dfcec586508f7c63e074093739a73d644c5e3b64515d1989a462f014fd5f"
+  },
+  {
+   "path": "claims.json",
+   "bytes": 1363,
+   "sha256": "b41795a50ed5f548a88abe7de75c1ee6f171151aa1b775a6395a0f5bd82f616e"
   },
   {
    "path": "clause_index.json",
@@ -41,8 +51,8 @@
   },
   {
    "path": "defects.json",
-   "bytes": 6818,
-   "sha256": "060fa40dc526c03808dddef11e5fb794b882fd3abbcbaad6ff2b225c7cca9ff2"
+   "bytes": 7179,
+   "sha256": "07f223e26a316438522e8113fc07825090482e88900a093b7d3150fec677a383"
   },
   {
    "path": "gaps.json",
@@ -76,8 +86,8 @@
   },
   {
    "path": "validate_manifest.py",
-   "bytes": 16809,
-   "sha256": "162df7b9a6370853ec18a0c0213ed8ee8557f7626b5c1e6cc130972a01205fe9"
+   "bytes": 17649,
+   "sha256": "fcfa6bdc63a3916bc462906bd2891c415cd7206bd71fec7deec288927eaccacc"
   },
   {
    "path": "vectors/rollover_vector_set.json",
@@ -130,6 +140,11 @@
    "name": "rebuild",
    "command": "python build_vectors.py",
    "requires": "cryptography (third-party); missing dependency exits 5 with its name"
+  },
+  {
+   "name": "claims",
+   "command": "python check_claims.py",
+   "requires": "stdlib only"
   }
  ],
  "external_record": {
