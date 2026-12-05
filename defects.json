@@ -144,6 +144,60 @@
    "needle": "clean control",
    "observed": "caught",
    "expect": "FAIL"
+  },
+  {
+   "id": "D16",
+   "file": "manifest.json",
+   "mutation": "add a file entry whose path is ../08_ledger.json with the digest of a real file outside the package",
+   "must": "validate_manifest.py exits 3 and names the path as walking out of the package",
+   "needle": "walks out of the package",
+   "observed": "caught",
+   "expect": "FAIL"
+  },
+  {
+   "id": "D17",
+   "file": "manifest.json",
+   "mutation": "list README.md twice with the same digest and size",
+   "must": "validate_manifest.py exits 3 and says the manifest lists README.md twice",
+   "needle": "twice",
+   "observed": "caught",
+   "expect": "FAIL"
+  },
+  {
+   "id": "D18",
+   "file": "clause_index.json",
+   "mutation": "duplicate the R-7.5.2 entry under the same id and bump count by one",
+   "must": "validate_manifest.py exits 3 and names the repeated clause id",
+   "needle": "repeats",
+   "observed": "caught",
+   "expect": "FAIL"
+  },
+  {
+   "id": "D19",
+   "file": "wg2_d5_coverage_v0.1.json",
+   "mutation": "replace V01 anchor_basis with a sentence about gap registration, which borrows no word from R-7.5.2",
+   "must": "validate_manifest.py exits 3 and reports the word overlap with the clause head",
+   "needle": "shares",
+   "observed": "caught",
+   "expect": "FAIL"
+  },
+  {
+   "id": "D20",
+   "file": "wg2_d5_coverage_v0.1.json",
+   "mutation": "insert a zero-width space inside V02 reason_anchor after the section sign",
+   "must": "validate_manifest.py exits 3 and names the zero-width space",
+   "needle": "zero-width space",
+   "observed": "caught",
+   "expect": "FAIL"
+  },
+  {
+   "id": "D21",
+   "file": "clause_index.json",
+   "mutation": "rewrite R-7.5.2 text_head to a sentence that would match any basis, leaving clauses_sha256 stale",
+   "must": "validate_manifest.py exits 3 and says the clause index does not match its own digest",
+   "needle": "clauses_sha256",
+   "observed": "caught",
+   "expect": "FAIL"
   }
  ]
 }
