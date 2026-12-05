@@ -1,14 +1,14 @@
-=== d5-fixtures 0.1.21 — published run log ===
+=== d5-fixtures 0.1.22 — published run log ===
 This file is not a member of the package. It carries the package digest, the digest of
 manifest.json itself (which cannot list its own digest), and the A-L readings.
 
-package: d5-fixtures-0.1.21.zip 50675 bytes
-package sha256: b608a71ce90623fee142cee6c11a2ce55fbea01e481e67266a2265188e58491e
-manifest.json sha256: da657a29ecf04a41086ddd62da00aaeebafff3a5b945f05e9e42359094d627fd
+package: d5-fixtures-0.1.22.zip 51819 bytes
+package sha256: 813047804d096a95af80cb4b66e07fc77855ff77a4395af04970026c45518c17
+manifest.json sha256: c24fc82c651df4fc9ea3ba22935cd5bca9cd8882a369287f97ae107b2e7bb63f
 
-=== 0.1.21 runlog 2026-12-06T05:54:57+08:00 ===
-package: d5-fixtures-0.1.21.zip 50675 B
-b608a71ce90623fee142cee6c11a2ce55fbea01e481e67266a2265188e58491e
+=== 0.1.22 runlog 2026-12-06T06:01:01+08:00 ===
+package: d5-fixtures-0.1.22.zip 51819 B
+813047804d096a95af80cb4b66e07fc77855ff77a4395af04970026c45518c17
 
 --- A validate_manifest (twenty numbered blocks) ---
 manifest files: 19 | vectors: 12 | mapping entries: 12
@@ -16,10 +16,10 @@ anchor distribution: §7.5.2=6, §7.3.4=2, §7.5.1=1, §7.4.2=1, §7.5.3=1, §7.
 lookup record: not attempted=0, attempted without result=2, attempted with result=10
 RESULT: PASS
 rcA=0
---- B audit_defects (clean control + twenty-seven) ---
-RESULT: PASS (caught 27/27, clean control PASS)
+--- B audit_defects (clean control + twenty-eight) ---
+RESULT: PASS (caught 28/28, clean control PASS)
 rcB=0
-D26/D27: D26 caught      - V05: lookup_note does not name the source it c | D27 caught      - V09: lookup_note carries neither an ISO-8601 t
+D26/D27/D28: D26 caught      - V05: lookup_note does not name the source it claims  | D27 caught      - V09: lookup_note carries neither an ISO-8601 timesta | D28 caught      - V05: lookup_note carries neither an ISO-8601 timesta
 --- C check_vectors ---
 12/12 matched, 0 mismatched
 rcC=0
@@ -35,21 +35,21 @@ rcF=0
 --- G --require remediate,escalate (expected 3) ---
 required buckets missing: ['remediate', 'escalate']
 rcG=3
---- H note of forty x (expected 3) ---
-  - V05: lookup_note does not name the source it claims to have asked ('the archived key snapshot index for K1'); a note that does not repeat the source cannot show what was consulted
+--- H timestamp inside the source (round-7 hole; expected 3) ---
+  - V05: lookup_note carries neither an ISO-8601 timestamp nor a status/return code outside the source string; the time of the lookup is a fact about the note, not part of the name of what was asked (red team round 7)
 rcH=3
 --- I source kept, return code removed (expected 3) ---
-  - V09: lookup_note carries neither an ISO-8601 timestamp nor a status/return code; forty x's would satisfy a length floor (Muse _327)
+declared outside the package: RUNLOG.txt
 rcI=3
 --- J test_separation ---
 RESULT: PASS
 rcJ=0
 --- K build_vectors in place (byte-identical rebuild) ---
-wrote D:\Workbuddy\00-总控台\发布前审查\20261205_ITU_WG2_门禁\_x030\_work2\pkg\vectors\rollover_vector_set.json 22972 bytes
+wrote D:\Workbuddy\00-总控台\发布前审查\20261205_ITU_WG2_门禁\_x031\_work\pkg\vectors\rollover_vector_set.json 22972 bytes
 rcK=0
 --- L check_claims ---
 RESULT: PASS (10 claims, 10 matched)
 rcL=0
 
-manifest.json sha256: da657a29ecf04a41086ddd62da00aaeebafff3a5b945f05e9e42359094d627fd
+manifest.json sha256: c24fc82c651df4fc9ea3ba22935cd5bca9cd8882a369287f97ae107b2e7bb63f
 package files (manifest): 19
