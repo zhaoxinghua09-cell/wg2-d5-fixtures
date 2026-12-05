@@ -115,7 +115,7 @@ rc=3
 
 ### G pack
 $ python pack.py D:\Workbuddy\00-总控台\发布前审查\20261205_ITU_WG2_门禁\_x036\repack_037.zip
-wrote D:\Workbuddy\00-总控台\发布前审查\20261205_ITU_WG2_门禁\_x036\repack_037.zip 58619 bytes 2f2b412005185d56baf37274bc50249d4fb28bf09119a124df03b1bc2173e418
+wrote D:\Workbuddy\00-总控台\发布前审查\20261205_ITU_WG2_门禁\_x036\repack_037.zip 58838 bytes 99c653842f9ae4df0678a36e8340e5452276f0a743454e01f42886ccf60f8316
 rc=0
 
 H–L run on the stock interpreter, where cryptography is installed
@@ -164,4 +164,4 @@ fingerprint, both sides: 66ceafe505f1db5832de7cc5cd02b53b626823e8c7624e62d187903
 
 N archive
 d5-fixtures-0.1.27.zip
-sha256 2f2b412005185d56baf37274bc50249d4fb28bf09119a124df03b1bc2173e418
+sha256 99c653842f9ae4df0678a36e8340e5452276f0a743454e01f42886ccf60f8316
