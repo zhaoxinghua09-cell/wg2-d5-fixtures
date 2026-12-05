@@ -1,23 +1,23 @@
-=== d5-fixtures 0.1.17 — published run log ===
+=== d5-fixtures 0.1.18 — published run log ===
 This file is not a member of the package. It carries the package digest, the digest of
 manifest.json itself (which cannot list its own digest), and the A-L readings.
 manifest.json declares this file under not_part_of_package, so validating a checkout of
 this repository passes while any undeclared extra file still fails.
 
-package: d5-fixtures-0.1.17.zip 41396 bytes
-package sha256: 1bf1a486eb51aa6cbb0e4283f453fb3a80b44c1ef3c8dfb747de952bd90f789a
+package: d5-fixtures-0.1.18.zip 44744 bytes
+package sha256: 518858586a8b394e6258210efc66fc4120148a5a8b76db37fc0542770b299c99
 
-=== 0.1.17 runlog 2026-12-06T03:15:15+08:00 ===
-package: d5-fixtures-0.1.17.zip 41396 B
-1bf1a486eb51aa6cbb0e4283f453fb3a80b44c1ef3c8dfb747de952bd90f789a
+=== 0.1.18 runlog 2026-12-06T03:56:48+08:00 ===
+package: d5-fixtures-0.1.18.zip 44744 B
+518858586a8b394e6258210efc66fc4120148a5a8b76db37fc0542770b299c99
 
---- A validate_manifest (fifteen checks) ---
-manifest files: 16 | vectors: 12 | mapping entries: 12
+--- A validate_manifest (seventeen numbered checks) ---
+manifest files: 18 | vectors: 12 | mapping entries: 12
 anchor distribution: §7.5.2=6, §7.3.4=2, §7.5.1=1, §7.4.2=1, §7.5.3=1, §7.6.1=1
 RESULT: PASS
 rcA=0
---- B audit_defects (clean control + twenty-one) ---
-RESULT: PASS (caught 21/21, clean control PASS)
+--- B audit_defects (clean control + twenty-two) ---
+RESULT: PASS (caught 22/22, clean control PASS)
 rcB=0
 --- C check_vectors ---
 V01  reproducible  reproducible  OK   inclusion and binding verified
@@ -51,8 +51,11 @@ S3 rebuild byte-identical: yes (5bed2d2bc647)
 RESULT: PASS
 rcK=0
 --- L build_vectors in place (byte-identical rebuild) ---
-wrote C:\Users\SZYL\AppData\Local\Temp\tmpqw21smno\pkg\vectors\rollover_vector_set.json 22972 bytes
+wrote C:\Users\SZYL\AppData\Local\Temp\tmpo5yhybtt\pkg\vectors\rollover_vector_set.json 22972 bytes
 rcL=0
+--- M check_claims (README numbers vs the package) ---
+RESULT: PASS (10 claims, 10 matched)
+rcM=0
 
-manifest.json sha256: d361d19b009beea57be39aa941f65bae81b8b0cba84fbddd540c7ed001eaba12
-package files (manifest): 16
+manifest.json sha256: 4337b43305f53a0aa15ea3ffc96d5bb1931eed7948037058cf098852b94fd46c
+package files (manifest): 18
