@@ -81,6 +81,18 @@ if claim and claim != actual:
 print("manifest files: %d | vectors: %d | mapping entries: %d" % (len(man["files"]), len(ids), len(mids)))
 print("vector-set sha256: %s" % actual)
 print("distinct wg2 buckets used: %d of 6" % len([k for k, v in counts.items() if v]))
+
+# 6. every mapping entry carries a stated reason anchor (B5)
+import re as _re
+_ANCHOR = _re.compile(r"^(FG-TIDA-WG2-004\s*§\s*\d+(\.\d+)*|no anchor: editorial)$")
+for m in mp["mapping"]:
+    a = m.get("reason_anchor")
+    if not a:
+        problems.append("%s: no reason_anchor field" % m["vector_id"])
+    elif not _ANCHOR.match(a):
+        problems.append("%s: reason_anchor %r is neither a d4 clause id nor 'no anchor: editorial'"
+                        % (m["vector_id"], a))
+
 if problems:
     print("\nPROBLEMS (%d):" % len(problems))
     for p in problems:
