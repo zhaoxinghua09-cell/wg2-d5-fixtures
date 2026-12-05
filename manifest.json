@@ -1,7 +1,7 @@
 {
  "artifact": "uibc-rollover-vectors / WG2 D5 fixture subset",
- "version": "0.1.18",
- "generated_at": "2026-12-06T04:10:00+08:00",
+ "version": "0.1.20",
+ "generated_at": "2026-12-06T05:55:00+08:00",
  "spec_ref": {
   "contribution": "FG-TIDA-WG2-004",
   "contribution_version": "0.5",
@@ -11,13 +11,13 @@
  "files": [
   {
    "path": "README.md",
-   "bytes": 13227,
-   "sha256": "53c4ccfb8448b8479ba6bf0822c94d1846677620d81eb99fdbd01794f66f48fb"
+   "bytes": 16252,
+   "sha256": "341f71208ac06e0b6e3d046f410c583e0bb416dd2ef59944defd0aa14607bde9"
   },
   {
    "path": "audit_defects.py",
-   "bytes": 15497,
-   "sha256": "5250a3f815285707740f88a29a3883a5b5809972b1df4d3781e3ad4feb7ecffd"
+   "bytes": 16645,
+   "sha256": "1f63ddda0fa532cba166d1087865c5f680e5907d718640371da6c7f27ec19cfa"
   },
   {
    "path": "build_vectors.py",
@@ -51,8 +51,8 @@
   },
   {
    "path": "defects.json",
-   "bytes": 7179,
-   "sha256": "07f223e26a316438522e8113fc07825090482e88900a093b7d3150fec677a383"
+   "bytes": 8155,
+   "sha256": "496de63416b83f8905f95318626872ffbde8085b2b17060f8755b7b378d34f10"
   },
   {
    "path": "gaps.json",
@@ -80,14 +80,19 @@
    "sha256": "2ecf0f9d1d2c20b7da65e586b72d8b284254a79bc34ace0afdfc03755f56097b"
   },
   {
+   "path": "second_opinion.py",
+   "bytes": 6136,
+   "sha256": "bc087a5dabf0620fbb4ff13c0ff797f6d9e510b2e84964787a67c8e1a505994d"
+  },
+  {
    "path": "test_separation.py",
    "bytes": 2897,
    "sha256": "a7ab4f0318844b529d86ca8f2dd8295b8de56730a38038f6e07c0fc8ac143f21"
   },
   {
    "path": "validate_manifest.py",
-   "bytes": 17649,
-   "sha256": "fcfa6bdc63a3916bc462906bd2891c415cd7206bd71fec7deec288927eaccacc"
+   "bytes": 20961,
+   "sha256": "2273c7cb64b9ee4828fb60d039b7670fd87bf6f9158f18f989274671bb74203d"
   },
   {
    "path": "vectors/rollover_vector_set.json",
@@ -96,8 +101,8 @@
   },
   {
    "path": "wg2_d5_coverage_v0.1.json",
-   "bytes": 7419,
-   "sha256": "6e3d745dfc1c884a4df4f58524b70bd4acd614ba1ed7f67c77de6cc41429abd3"
+   "bytes": 10605,
+   "sha256": "ad229c6517e4cb8cbc0290d02efd1b59baa2866e97694bb0d04477dde34db35a"
   }
  ],
  "entry_points": [
@@ -145,6 +150,11 @@
    "name": "claims",
    "command": "python check_claims.py",
    "requires": "stdlib only"
+  },
+  {
+   "name": "second-opinion",
+   "command": "python second_opinion.py",
+   "requires": "stdlib only; reads the vector set, does not run the checker"
   }
  ],
  "external_record": {
