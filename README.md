@@ -18,6 +18,10 @@
 模式写文件，Windows 写出 CRLF、Linux 写出 LF，同一份内容两个字节数。0.1.24 把换行钉成 `\n`，矢量集重算，
 引用它的地方逐处改指。同一个坑我在 RUNLOG 上踩过三次，这次它住进了包里面。
 
+0.1.24 修的是"矢量集在两台机器上重建成同一份"，但只修了那一处写入口。真正的问题是这一类：任何文本文件只要
+带上平台换行，摘要在别处就不成立，而校验器当时看不出来。0.1.25 加一条：包内每个文本文件都不得含 CRLF 或孤立
+CR；`D29` 把 README 改写成 CRLF、摘要同步更新——所有摘要都对，文件仍是错的字节——必须判红。
+
 ## 怎么跑
 
 ```
@@ -164,7 +168,7 @@ WG2 issue #2 的评论点到一处退化：`indeterminate` 既能表示"查过�
 
 同名的弱点仍然在：`lookup_note` 只要 40 字符，写四十个 `x` 也过。它拦的是"没写"，不是"写假"——这一条与校验器其余各处一样，靠人读，不靠机器判。
 
-## v0.1.24：换一台机器也要同一份
+## v0.1.25：换行也是内容
 
 0.1.20 给 `lookup_note` 定了 40 字符的下限，四十个 `x` 也过。第六轮红队就这么写了，并如实标成"按构造开放"。
 
@@ -187,7 +191,7 @@ build fails; a digest can pin the bytes and still let the sentence lie.
 
 manifest files: 20
 20 checks with no third-party packages
-28 entries plus a clean control
+29 entries plus a clean control
 exactly 1 of them must pass
 12 cases, each a single enforcement-relevant question over the same signed statement
 distinct wg2 buckets used: 4 of 6
