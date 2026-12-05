@@ -106,8 +106,8 @@
   },
   {
    "path": "validate_manifest.py",
-   "bytes": 25056,
-   "sha256": "5bcf8bb19c1b0d7ec2e19ab3c24f83ee5252b71a42b7b554eb517469437fc8a8"
+   "bytes": 25076,
+   "sha256": "fb52d11acd0943097ded62f43ab2ff00e999dfaa9814b3a0040857e18d950168"
   },
   {
    "path": "vectors/rollover_vector_set.json",

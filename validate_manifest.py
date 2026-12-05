@@ -59,7 +59,7 @@ for f in man["files"]:
                             "hold on one machine only" % f["path"])
 
 # 2. no file present that the manifest does not list (manifest itself and run outputs excepted)
-GENERATED = {"manifest.json", "out.json", "claim_report.json"}
+GENERATED = {"manifest.json", "out.json", "out_nocrypt.json", "claim_report.json"}
 # files that sit beside the package on purpose (the published run log) are declared, not tolerated:
 # every one still has to exist, and everything not declared is still a failure
 OUTSIDE = {e["path"]: e.get("why", "") for e in man.get("not_part_of_package", []) if isinstance(e, dict)}
