@@ -1,14 +1,14 @@
-=== d5-fixtures 0.1.24 — published run log ===
+=== d5-fixtures 0.1.25 — published run log ===
 This file is not a member of the package. It carries the package digest, the digest of
 manifest.json itself (which cannot list its own digest), and the A-L readings.
 
-package: d5-fixtures-0.1.24.zip 53264 bytes
-package sha256: 28df1f3a9f0610623402f89802e792802cc8ceef62a0dd5b433dbe487b6c5f9d
-manifest.json sha256: a3548369488174956d6832ca3d2cba0d14b1b5650bbed50826727850d1abfb44
+package: d5-fixtures-0.1.25.zip 53865 bytes
+package sha256: 1b16f375455f3ec78d061521cfa43d76131ec2dfa2ba7888f76af1ef3a27ace2
+manifest.json sha256: 1939e4f2116aef4fdf184dd1bb53ae7373c81e50ec04cef2f397704d0db8c318
 
-=== 0.1.24 runlog 2026-12-06T06:13:04+08:00 ===
-package: d5-fixtures-0.1.24.zip 53264 B
-28df1f3a9f0610623402f89802e792802cc8ceef62a0dd5b433dbe487b6c5f9d
+=== 0.1.25 runlog 2026-12-06T06:19:02+08:00 ===
+package: d5-fixtures-0.1.25.zip 53865 B
+1b16f375455f3ec78d061521cfa43d76131ec2dfa2ba7888f76af1ef3a27ace2
 
 --- A validate_manifest (twenty numbered blocks) ---
 manifest files: 20 | vectors: 12 | mapping entries: 12
@@ -16,10 +16,10 @@ anchor distribution: §7.5.2=6, §7.3.4=2, §7.5.1=1, §7.4.2=1, §7.5.3=1, §7.
 lookup record: not attempted=0, attempted without result=2, attempted with result=10
 RESULT: PASS
 rcA=0
---- B audit_defects (clean control + twenty-eight) ---
-RESULT: PASS (caught 28/28, clean control PASS)
+--- B audit_defects (clean control + twenty-nine) ---
+RESULT: PASS (caught 29/29, clean control PASS)
 rcB=0
-D26/D27/D28: D26 caught      - V05: lookup_note does not name the source it claims  | D27 caught      - V09: lookup_note carries neither an ISO-8601 timesta | D28 caught      - V05: lookup_note carries neither an ISO-8601 timesta
+D27/D28/D29: D26 caught      - V05: lookup_note does not name the source it claims  | D27 caught      - V09: lookup_note carries neither an ISO-8601 timesta | D28 caught      - V05: lookup_note carries neither an ISO-8601 timesta
 --- C check_vectors ---
 12/12 matched, 0 mismatched
 rcC=0
@@ -45,11 +45,14 @@ rcI=3
 RESULT: PASS
 rcJ=0
 --- K build_vectors in place (byte-identical rebuild) ---
-wrote D:\Workbuddy\00-总控台\发布前审查\20261205_ITU_WG2_门禁\_x033\_work\pkg\vectors\rollover_vector_set.json 22323 bytes
+wrote D:\Workbuddy\00-总控台\发布前审查\20261205_ITU_WG2_门禁\_x034\_work\pkg\vectors\rollover_vector_set.json 22323 bytes
 rcK=0
 --- L check_claims ---
 RESULT: PASS (10 claims, 10 matched)
 rcL=0
+--- M README rewritten with CRLF, digests updated (expected 3) ---
+  - README.md: CRLF (or a lone CR) in a shipped text file; the file would hash differently on another platform, which is exactly how 0.1.23's rebuild claim turned out to hold on one machine only
+rcM=3
 
-manifest.json sha256: a3548369488174956d6832ca3d2cba0d14b1b5650bbed50826727850d1abfb44
+manifest.json sha256: 1939e4f2116aef4fdf184dd1bb53ae7373c81e50ec04cef2f397704d0db8c318
 package files (manifest): 20
