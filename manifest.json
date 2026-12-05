@@ -1,7 +1,7 @@
 {
   "artifact": "uibc-rollover-vectors / WG2 D5 fixture subset",
-  "version": "0.1.4",
-  "generated_at": "2026-12-06T00:15:00+08:00",
+  "version": "0.1.5",
+  "generated_at": "2026-12-06T01:05:00+08:00",
   "spec_ref": {
     "contribution": "FG-TIDA-WG2-004",
     "contribution_version": "0.5",
@@ -16,8 +16,8 @@
     },
     {
       "path": "audit_defects.py",
-      "bytes": 3089,
-      "sha256": "0c7da20546c0da8d119c62933fde941dd85e3f2c776b1a17bc9e8dafa5ca99ba"
+      "bytes": 3885,
+      "sha256": "fe0922b811604cb103d3a9aa3017e40346519f6c31424476eb134d00a1455ab8"
     },
     {
       "path": "build_vectors.py",
@@ -31,13 +31,13 @@
     },
     {
       "path": "coverage_wg2.py",
-      "bytes": 4189,
-      "sha256": "05ce79c76ed19812b1c74994f62f9f8d0453112de5975a8fcd4ee2998bdda8d7"
+      "bytes": 4514,
+      "sha256": "38fe510b7adca70abe342478f38c6d7adfa601caadc988e1a9981116b8fe608a"
     },
     {
       "path": "defects.json",
-      "bytes": 1561,
-      "sha256": "8a069f6a26ced240cd12dd8c960d5f365b5c5c8e6bd7ac3526c6105d10066c02"
+      "bytes": 1850,
+      "sha256": "9c34e3cfa5d001ce32b454990bf7700f5332f07662769b47ccff01764a359cae"
     },
     {
       "path": "schema/manifest.schema.json",
@@ -56,8 +56,8 @@
     },
     {
       "path": "validate_manifest.py",
-      "bytes": 3648,
-      "sha256": "808cae1b3497ce3475c469833d211bd0098887dc443acfab7d00304310d47fb2"
+      "bytes": 4132,
+      "sha256": "55e890f2d16d62b532680043565676a62be614339f703f141d4c66fc5878ea75"
     },
     {
       "path": "vectors/rollover_vector_set.json",
@@ -66,8 +66,8 @@
     },
     {
       "path": "wg2_d5_coverage_v0.1.json",
-      "bytes": 3552,
-      "sha256": "db6026efdc7a3b186e391de4a9e2ed59ab6a48c0f337fb111753a55d6d32c6b9"
+      "bytes": 4659,
+      "sha256": "a31be5605bcfb3ce6332b27593931ba1e3e49b6130e7a1accc3752a0c129cf6e"
     }
   ],
   "entry_points": [
@@ -96,5 +96,5 @@
       "command": "python build_vectors.py"
     }
   ],
-  "note": "manifest.json is not listed in its own files array; its digest is recorded in the run log and the review receipt, and the external record is named there."
+  "note": "manifest.json is not listed in its own files array; its digest is recorded outside the package, in the run log and the bridge receipts _368/_369/_370."
 }
