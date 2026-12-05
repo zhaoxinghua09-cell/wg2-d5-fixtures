@@ -363,9 +363,11 @@ for e in mp["mapping"]:
     if _src.lower() not in _note.lower():
         problems.append("%s: lookup_note does not name the source it claims to have asked (%r); a note that "
                         "does not repeat the source cannot show what was consulted" % (e["vector_id"], _src))
-    if not (_TS.search(_note) or _RC.search(_note)):
-        problems.append("%s: lookup_note carries neither an ISO-8601 timestamp nor a status/return code; forty "
-                        "x's would satisfy a length floor (Muse _327)" % e["vector_id"])
+    _rest = re.sub(re.escape(_src), "", _note, count=1, flags=re.I)
+    if not (_TS.search(_rest) or _RC.search(_rest)):
+        problems.append("%s: lookup_note carries neither an ISO-8601 timestamp nor a status/return code outside "
+                        "the source string; the time of the lookup is a fact about the note, not part of the "
+                        "name of what was asked (red team round 7)" % e["vector_id"])
 
 # 17. the package must ship a second code path, and must say in prose what a second
 #     path by the same author does not establish
