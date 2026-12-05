@@ -198,5 +198,7 @@
    "text_head": "For work fanned out from one act: workers not yet started are separate acts to which the ordinary requirements apply; wo",
    "must": true
   }
- ]
+ ],
+ "clauses_sha256": "e8a26499fe7420362b8d0a7a734894128a7de4ac2e9b78a54ac15cb4b65bb73f",
+ "clauses_sha256_how": "sha256 over the UTF-8 bytes of one line per clause, 'id<TAB>text_head', in file order, joined with newlines: it makes an edit to a clause visible, and does not make the index trustworthy about the chapter"
 }
