@@ -63,7 +63,7 @@ python build_vectors.py                       # 从固定种子重建整份向�
 python validate_manifest.py
 ```
 
-它检查十一件事：manifest 列的每个文件都在、字节数与 sha256 都对；磁盘上不存在 manifest 未列的文件；映射与向量集一对一；`coverage` 声明的计数等于逐条数出来的计数；映射里引用的向量集 sha256 等于磁盘上那份的 sha256；十二条映射每条都带 `reason_anchor` 与 `anchor_basis`；空桶必须在 `gaps.json` 登记且登记了就不能有用例；缺口登记五字段各有实质内容（长度门槛是启发式，可由编辑口径替换）；每个 entry point 都声明 `requires`，且 `external_record.locator` 是 https 且不得指向内部通道；缺陷目录必须恰好含一条“必须通过”的干净对照；若有 `claim_report.json`，它必须带齐 corpus/实现/环境/时间/计数/逐条结果，且 `independent_reproduction` 不得在无第三方署名时置 true。全部通过退 0，任一不符退 3 并逐条打印。
+它检查十四件事：manifest 列的每个文件都在、字节数与 sha256 都对；磁盘上不存在 manifest 未列的文件；映射与向量集一对一；`coverage` 声明的计数等于逐条数出来的计数；映射里引用的向量集 sha256 等于磁盘上那份的 sha256；十二条映射每条都带 `reason_anchor` 与 `anchor_basis`；空桶必须在 `gaps.json` 登记且登记了就不能有用例；缺口登记五字段各有实质内容（长度门槛是启发式，可由编辑口径替换）；每个 entry point 都声明 `requires`，且 `external_record.locator` 是 https 且不得指向内部通道；缺陷目录必须恰好含一条“必须通过”的干净对照；若有 `claim_report.json`，它必须带齐 corpus/实现/环境/时间/计数/逐条结果，且 `independent_reproduction` 不得在无第三方署名时置 true。全部通过退 0，任一不符退 3 并逐条打印。
 
 `manifest.json` 不在自己的 `files` 数组里——它没法给自己算 digest。它的摘要记在包外的公开位置：公开镜像仓 `https://github.com/zhaoxinghua09-cell/wg2-d5-fixtures` 的提交与随投稿附上的公开 run log；manifest 的 `external_record` 字段写明该 URL，并且校验器拒绝把内部桥写成外部记录——内部通道第三方取不到，写上去等于没写。
 
@@ -85,3 +85,16 @@ schema 是 draft-07，三份：`schema/manifest.schema.json`、`schema/vector_se
 ## v0.1.14：镜像根目录那份 RUNLOG.txt 不是包成员
 
 公开镜像仓根目录有一份 `RUNLOG.txt`，记着包的 sha256、`manifest.json` 自身摘要和 A–L 全部读数。它不在包里——包内的日志没法描述包含它自己的那个包。所以 `manifest.json` 用 `not_part_of_package` 声明它，校验器第 2 项照旧：**未列文件仍是失败**，只有被显式声明并且声明带理由的那一个例外。把镜像 checkout 下来直接跑 `python validate_manifest.py`，应当 PASS 并打印 `declared outside the package: RUNLOG.txt`。
+
+## v0.1.15：红队自己打出来的两个洞
+
+自打一轮十项攻击，九项被挡，两项漏了，都补上并各配一条缺陷：
+
+- **声明了不存在的例外文件**：0.1.14 里 `not_part_of_package` 只验理由长度，不验文件在不在。现在声明了就必须在，否则退 3。新增 `D13`。
+- **锚到不存在的条款**：`reason_anchor` 写 `§9.9`，包照旧 PASS——因为包里没有任何"哪些条款存在"的概念。现在包内附 `clause_index.json`（从 `d4_07_requirements.rst` 机械转录，记源文件 sha256，共 32 条），校验器要求每条锚点都能在索引里找到，找不到退 3。新增 `D14`。
+
+这一条对外审第 2 条（"十二条锚全标 proposed 等于把验证推给组里"）是正面回答：锚现在至少可被机器驳回——编一个条款号会当场判红，虽然"选得对不对"仍然只能由组里判。
+
+## v0.1.16：干净对照的"必须通过"写成了数据
+
+0.1.15 的红队发现第三处：`C1` 应判 PASS 这件事只写在散文里（`must` 字段），改一改文字把 `C1` 标成"必须失败"，包照样 PASS。现在每条缺陷带 `expect: PASS|FAIL`，校验器要求**恰好一条** `expect=PASS`，且那条的 `mutation` 必须以 `none` 开头。新增 `D15`（把 `C1` 的期望改成 FAIL，摘要同步修好，只留语义检查能抓）。
