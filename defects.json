@@ -1,5 +1,5 @@
 {
-  "catalogue": "defects.json v2 — six entries",
+  "catalogue": "defects.json v3 — seven entries",
   "defects": [
     {
       "id": "D1",
@@ -47,6 +47,14 @@
       "mutation": "leave the mapping intact but pass --require with a name outside the six buckets",
       "must": "coverage_wg2.py exits 4 and prints required bucket names outside the charter vocabulary",
       "needle": "outside the charter vocabulary",
+      "observed": "caught"
+    },
+    {
+      "id": "D7",
+      "file": "gaps.json",
+      "mutation": "remove the escalate entry from the gap register",
+      "must": "validate_manifest.py exits 3: gap register 'escalate' has no case and no entry",
+      "needle": "no case and no entry",
       "observed": "caught"
     }
   ]
