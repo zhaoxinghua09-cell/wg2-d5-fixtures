@@ -234,6 +234,85 @@ if os.path.exists(_rp):
             problems.append("claim_report says independent_reproduction=true but no "
                             "attestations/third_party_rerun.json names the third party")
 
+# 12. a manifest path must stay inside the package, and be listed once
+import posixpath as _pp
+_seen_paths = []
+_pkg_real = os.path.realpath(HERE)
+for f in man["files"]:
+    rel = f["path"]
+    if rel in _seen_paths:
+        problems.append("manifest lists %s twice: a second row is how a digest gets quietly replaced" % rel)
+    _seen_paths.append(rel)
+    if "\\" in rel:
+        problems.append("manifest path %r uses a backslash; paths are forward-slashed posix relative" % rel)
+    if rel.startswith("/") or (len(rel) > 1 and rel[1] == ":"):
+        problems.append("manifest path %r is absolute; a package cannot vouch for a file outside itself" % rel)
+    if ".." in rel.split("/") or rel != _pp.normpath(rel):
+        problems.append("manifest path %r walks out of the package (or is not normalised); "
+                        "a digest for a file the package does not contain proves nothing about the package" % rel)
+    _full = os.path.realpath(os.path.join(HERE, rel))
+    if not (_full == _pkg_real or _full.startswith(_pkg_real + os.sep)):
+        problems.append("manifest path %r resolves outside the package directory" % rel)
+
+# 13. the clause index must be internally consistent before it is used to judge anchors
+if os.path.exists(_ci_path):
+    _ids = [c.get("clause") for c in _ci["clauses"]]
+    if len(set(_ids)) != len(_ids):
+        _dup = sorted({i for i in _ids if _ids.count(i) > 1})
+        problems.append("clause_index.json repeats %s: a duplicate id makes an anchor resolve twice" % _dup)
+    if _ci.get("count") != len(_ci["clauses"]):
+        problems.append("clause_index.json declares count=%r and carries %d clauses"
+                        % (_ci.get("count"), len(_ci["clauses"])))
+    if not re.fullmatch(r"[0-9a-f]{64}", str(_ci.get("source_sha256", ""))):
+        problems.append("clause_index.json has no 64-hex source_sha256: a transcription nobody can tie "
+                        "to a source file is a list of preferences")
+    for c in _ci["clauses"]:
+        if len((c.get("text_head") or "").strip()) < 20:
+            problems.append("clause_index.json clause %r has no head text: an id with no text behind it "
+                            "can be invented freely" % c.get("clause"))
+        if not str(c.get("clause", "")).startswith("R-"):
+            problems.append("clause_index.json clause id %r does not use the R- prefix" % c.get("clause"))
+
+    _want = hashlib.sha256("\n".join("%s\t%s" % (c["clause"], (c.get("text_head") or "").strip())
+                                       for c in _ci["clauses"]).encode("utf-8")).hexdigest()
+    if _ci.get("clauses_sha256") != _want:
+        problems.append("clause_index.json clauses_sha256 does not match its own clauses: a clause was edited "
+                        "and the edit not declared (recomputed %s, declared %s)"
+                        % (_want[:12], str(_ci.get("clauses_sha256"))[:12]))
+
+# 14. the basis must belong to the clause it is attached to (heuristic, stated as one)
+_WORD = re.compile(r"[a-z]{5,}")
+_ci_text = {c["clause"]: (c.get("text_head") or "") for c in _ci["clauses"]} if os.path.exists(_ci_path) else {}
+for e in mp["mapping"]:
+    _a = e.get("reason_anchor", "")
+    _m2 = re.search(r"§(\d\.\d+(?:\.\d+)?)", _a)
+    if not _m2:
+        continue
+    _cid2 = "R-" + _m2.group(1)
+    _head = _ci_text.get(_cid2, "")
+    if not _head:
+        continue
+    _b = e.get("anchor_basis") or ""
+    _shared = set(_WORD.findall(_head.lower())) & set(_WORD.findall(_b.lower()))
+    if len(_shared) < 2:
+        problems.append("%s: anchor_basis shares %d long word(s) with the head of %s (%s); a basis that "
+                        "borrows nothing from the clause is attached, not derived — heuristic, and stated as one"
+                        % (e["vector_id"], len(_shared), _cid2, ", ".join(sorted(_shared)) or "none"))
+
+# 15. invisible characters are how a wrong id passes a reader's eye
+_INVISIBLE = {"\u200b": "zero-width space", "\u200c": "zero-width non-joiner", "\u200d": "zero-width joiner",
+              "\u200e": "left-to-right mark", "\u200f": "right-to-left mark", "\ufeff": "byte-order mark",
+              "\u00a0": "non-breaking space", "\u2060": "word joiner"}
+def _scan(label, s):
+    for ch, nm in _INVISIBLE.items():
+        if ch in s:
+            problems.append("%s contains a %s: it survives a copy-paste and defeats a visual check" % (label, nm))
+for e in mp["mapping"]:
+    _scan("%s reason_anchor" % e["vector_id"], str(e.get("reason_anchor", "")))
+if os.path.exists(_ci_path):
+    for c in _ci["clauses"]:
+        _scan("clause_index.json %s" % c.get("clause"), str(c.get("clause", "")))
+
 if problems:
     print("\nPROBLEMS (%d):" % len(problems))
     for p in problems:
