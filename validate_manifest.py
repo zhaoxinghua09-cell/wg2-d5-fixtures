@@ -82,7 +82,8 @@ for e in man.get("not_part_of_package", []):
 # manifest, and do not count its files here. This is how the sibling fixture family (pair-revocation) is
 # checked by the same run instead of being flagged as foreign or ignored outright.
 nested_dirs = []
-for dirpath, _, names in os.walk(HERE):
+for dirpath, dirnames, names in os.walk(HERE):
+    dirnames[:] = [d for d in dirnames if d not in ("__pycache__", ".git", ".hg", ".svn")]
     if dirpath != HERE and "manifest.json" in names:
         nested_dirs.append(dirpath)
 
@@ -117,8 +118,9 @@ for nd in nested_dirs:
         rel_dir, n_ok, "" if n_ok == len(_entries(nm)) else " — INCOMPLETE"))
 
 for dirpath, dirnames, names in os.walk(HERE):
-    # bytecode caches are made by running the package, never shipped: they must not be able to fail a good tree
-    dirnames[:] = [d for d in dirnames if d != "__pycache__"]
+    # bytecode caches and the VCS directory are made by *using* a clone, never shipped:
+    # a good tree must not go red because a reviewer cloned it before checking it
+    dirnames[:] = [d for d in dirnames if d not in ("__pycache__", ".git", ".hg", ".svn")]
     if any(dirpath == d or dirpath.startswith(d + os.sep) for d in nested_dirs):
         continue
     for n in names:

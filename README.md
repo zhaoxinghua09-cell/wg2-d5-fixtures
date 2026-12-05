@@ -269,3 +269,45 @@ One gate stays red on purpose. `coverage-require` demands a `remediate` and an
 `escalate` case in the main twelve, and the main twelve have neither - ext-seven
 carries them, a separate family with its own fingerprint. Rather than soften the
 gate, its manifest entry declares `expect_exit: 3` and the reason.
+
+## 0.1.30 - a cloned tree is not a broken tree
+
+The mirror is public, so the first thing a reviewer does is clone it, and the
+first command they run is the self-check. That is how this was found:
+
+```
+$ git clone https://github.com/zhaoxinghua09-cell/wg2-d5-fixtures
+$ cd wg2-d5-fixtures && python audit_defects.py
+D28 caught - unlisted file present: .git/packed-refs
+RESULT: FAIL (caught 29/29, clean control FAILED)
+```
+
+All twenty-nine defects were still caught. The *control* failed, because the
+clean tree had a `.git` directory and the unlisted-file scan counted its objects.
+A reviewer would have read that as "this package is broken", when the package was
+fine and the scanner was wrong - the same mistake as the `__pycache__` bug in
+0.1.27, one layer out. A good tree must not go red because it was used.
+
+`validate_manifest.py` and `pack.py` now skip `.git`, `.hg` and `.svn` alongside
+`__pycache__`, in both the nested-artifact scan and the unlisted-file scan.
+No verdict moved: `66ceafe5...` / `42488eeb...` / `bf4878dd...`.
+
+## 0.1.31 - the clone must equal the zip
+
+A digest-pinned package has one quiet enemy: the reader's own tooling. Git for
+Windows rewrites LF to CRLF on checkout by default, so a reviewer who clones the
+mirror and then runs the self-check would see D29 - "CRLF in a shipped text file"
+- and conclude the package was sloppy, when the CRLF was created by their git two
+seconds earlier. We spent the morning repairing exactly that defect; shipping a
+package that can manufacture it on checkout would be careless.
+
+So the package now carries `.gitattributes`:
+
+```
+* -text
+```
+
+No end-of-line conversion for any path, on any platform. The file is declared in
+the manifest like every other file, so it is pinned too. Verified by cloning a
+local repository and running the self-check inside the clone, not by trusting the
+setting.

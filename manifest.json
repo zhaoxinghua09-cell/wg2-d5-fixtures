@@ -1,7 +1,7 @@
 {
  "artifact": "uibc-rollover-vectors / WG2 D5 fixture subset",
- "version": "0.1.29",
- "generated_at": "2026-12-06T12:55:00+08:00",
+ "version": "0.1.31",
+ "generated_at": "2026-12-06T14:30:00+08:00",
  "spec_ref": {
   "contribution": "FG-TIDA-WG2-004",
   "contribution_version": "0.5",
@@ -10,9 +10,14 @@
  },
  "files": [
   {
+   "path": ".gitattributes",
+   "bytes": 327,
+   "sha256": "0ffb0ce4a811788afa4ab91e4985630763a6ce632f1110e4603bef1a5959f642"
+  },
+  {
    "path": "README.md",
-   "bytes": 24023,
-   "sha256": "73f85bede38507bca52d190950301c4c8571873390a3e5f2e2d2c801d0b5a867"
+   "bytes": 25886,
+   "sha256": "a953e8830b6b856acfa742eeb54a0d981d76e2e1cecf34f32336c129e0098b58"
   },
   {
    "path": "audit_defects.py",
@@ -76,8 +81,8 @@
   },
   {
    "path": "pack.py",
-   "bytes": 2489,
-   "sha256": "5d903824113b3bf4a05717ac6402b8836b7401e7a4fd57b865d32f7cf2601f28"
+   "bytes": 2518,
+   "sha256": "1b3bdbba269c99c763541661d598055afe0b595ad7411616d99b8a734f22a9a3"
   },
   {
    "path": "schema/manifest.schema.json",
@@ -111,8 +116,8 @@
   },
   {
    "path": "validate_manifest.py",
-   "bytes": 25319,
-   "sha256": "c56c88a88f10761ae6742830f5530b5ad0ec6bd846aea09eb1e0452b72dea97e"
+   "bytes": 25504,
+   "sha256": "9595cb0bfed9b70f813565550ed346e6efb59b1635b10f5aa87b3ab280f780d7"
   },
   {
    "path": "vectors/rollover_vector_set.json",

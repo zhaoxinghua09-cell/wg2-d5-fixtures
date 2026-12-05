@@ -23,7 +23,7 @@ def build(here, out):
     for s in man.get("sibling_artifacts", []):
         d = os.path.join(here, s["dir"])
         for dirpath, dirnames, names in os.walk(d):
-            dirnames[:] = [x for x in dirnames if x != "__pycache__"]
+            dirnames[:] = [x for x in dirnames if x not in ("__pycache__", ".git", ".hg", ".svn")]
             for n in names:
                 if n.endswith((".pyc", ".pyo")):
                     continue
