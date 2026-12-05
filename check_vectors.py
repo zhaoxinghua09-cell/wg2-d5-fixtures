@@ -17,8 +17,16 @@ Usage: python check_vectors.py [path-to-set] [--json out.json]
                              [--coverage] [--require remediate,escalate]
 """
 import hashlib, json, os, sys
-from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PublicKey
-from cryptography.exceptions import InvalidSignature
+try:
+    from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PublicKey
+    from cryptography.exceptions import InvalidSignature
+except ImportError as _e:
+    import sys as _s
+    _s.stderr.write("missing dependency: %s\n" % _e.name)
+    _s.stderr.write("this command needs the third-party package 'cryptography'; "
+                    "the manifest entry_points record it under requires\n")
+    _s.exit(5)
+
 
 ALLOWED_ASK = {None, "issuer_auth", "rotation_record", "policy_version"}
 
