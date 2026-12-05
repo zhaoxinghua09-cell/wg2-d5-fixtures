@@ -123,8 +123,17 @@ else:
         problems.append("gap register names terms outside the vocabulary: %s" % sorted(set(listed) - set(WOK)))
     for term, g in listed.items():
         for f in ("why_no_case", "what_would_close", "owner", "boundary_source", "contributor_decision"):
-            if not (g.get(f) or "").strip():
-                problems.append("gap register: %r entry has empty %s" % (term, f))
+            val = (g.get(f) or "").strip()
+            need = 5 if f == "owner" else 40
+            if len(val) < need:
+                problems.append("gap register: %r %s is %d characters, needs %d — a short field is not a reason"
+                                % (term, f, len(val), need))
+        bs = (g.get("boundary_source") or "").strip()
+        if not (bs.lower().startswith("absent") or "FG-TIDA-WG2-004" in bs):
+            problems.append("gap register: %r boundary_source must start 'absent' or cite FG-TIDA-WG2-004" % term)
+        wc = (g.get("what_would_close") or "").lower()
+        if "case" not in wc:
+            problems.append("gap register: %r what_would_close does not name the cases it promises" % term)
 
 if problems:
     print("\nPROBLEMS (%d):" % len(problems))
