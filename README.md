@@ -150,6 +150,14 @@ WG2 issue #2 的评论点到一处退化：`indeterminate` 既能表示"查过�
 
 同名的弱点仍然在：`lookup_note` 只要 40 字符，写四十个 `x` 也过。它拦的是"没写"，不是"写假"——这一条与校验器其余各处一样，靠人读，不靠机器判。
 
+## v0.1.21：长度不是内容
+
+0.1.20 给 `lookup_note` 定了 40 字符的下限，四十个 `x` 也过。第六轮红队就这么写了，并如实标成"按构造开放"。
+
+组内评审给的口径更硬：note 必须**点名被查的来源**，并带**一个 ISO-8601 时间戳或一个状态/返回码**。现在十二条映射各带 `lookup_source`，校验器要求该字段出现在 `lookup_note` 里，且 note 里必须有时间戳或 `status NNN` 一类返回标识。写四十个 x 不再过；写"问了、没回来"但不写问了谁、回来是什么，也不再过。
+
+新增 `D26`（note 换成四十个 x）与 `D27`（保留来源、删掉返回码）。
+
 ## What this does not establish
 
 - It does not establish that the fixtures are correct, only that a second code path reaches the same verdicts on the cases it can reach.
@@ -164,8 +172,8 @@ WG2 issue #2 的评论点到一处退化：`indeterminate` 既能表示"查过�
 build fails; a digest can pin the bytes and still let the sentence lie.
 
 manifest files: 19
-19 checks with no third-party packages
-25 entries plus a clean control
+20 checks with no third-party packages
+27 entries plus a clean control
 exactly 1 of them must pass
 12 cases, each a single enforcement-relevant question over the same signed statement
 distinct wg2 buckets used: 4 of 6
