@@ -1,7 +1,7 @@
 {
   "artifact": "uibc-rollover-vectors / WG2 D5 fixture subset",
-  "version": "0.1.8",
-  "generated_at": "2026-12-06T02:50:00+08:00",
+  "version": "0.1.9",
+  "generated_at": "2026-12-06T03:35:00+08:00",
   "spec_ref": {
     "contribution": "FG-TIDA-WG2-004",
     "contribution_version": "0.5",
@@ -16,18 +16,18 @@
     },
     {
       "path": "audit_defects.py",
-      "bytes": 4580,
-      "sha256": "7c85bdd5e4175f541e7fe43dda1f7102f58469162d0befd0624a080a5daa8df8"
+      "bytes": 5313,
+      "sha256": "35fa89b6b2425d454a778169bdf8b7bd2e63b86a1187d2ed638f41dbfc2c7cbb"
     },
     {
       "path": "build_vectors.py",
-      "bytes": 8532,
-      "sha256": "6e352f23d3b4659288f96636be5bf20d26b02021187ba58f4644c9185742763b"
+      "bytes": 8824,
+      "sha256": "06dd58513ed820e8f2c89aa3fe574966e332080400d36fdea9fa33435d618b7e"
     },
     {
       "path": "check_vectors.py",
-      "bytes": 8254,
-      "sha256": "f2e19dcd138d63285a0775b336daa0df4bebadf6e08e2a5c60f54f9b2e4da8be"
+      "bytes": 8546,
+      "sha256": "7875dfcec586508f7c63e074093739a73d644c5e3b64515d1989a462f014fd5f"
     },
     {
       "path": "coverage_wg2.py",
@@ -36,8 +36,8 @@
     },
     {
       "path": "defects.json",
-      "bytes": 2448,
-      "sha256": "ea06bf133dcae9b26d3218efaa9da18324335ad342e02bbc6bdb00a294a5b787"
+      "bytes": 3055,
+      "sha256": "ad3e53f25d257fec9c4bca2aaff7c4570b444f1b58de5e483dc4bc8f1b7cc7ff"
     },
     {
       "path": "gaps.json",
@@ -61,8 +61,8 @@
     },
     {
       "path": "validate_manifest.py",
-      "bytes": 6246,
-      "sha256": "0720d4a41e8a517c8f6ff7024b444d8207e5bd1c5b96dba7cd386e88126e4248"
+      "bytes": 6997,
+      "sha256": "faabbec6c1c770bcd0c2057756a424969561ae874a48b118961eeeca2918b0bf"
     },
     {
       "path": "vectors/rollover_vector_set.json",
@@ -78,28 +78,39 @@
   "entry_points": [
     {
       "name": "self-check",
-      "command": "python validate_manifest.py"
+      "command": "python validate_manifest.py",
+      "requires": "stdlib only"
     },
     {
       "name": "audit-defects",
-      "command": "python audit_defects.py"
+      "command": "python audit_defects.py",
+      "requires": "stdlib only"
     },
     {
       "name": "check",
-      "command": "python check_vectors.py vectors/rollover_vector_set.json --json out.json --coverage"
+      "command": "python check_vectors.py vectors/rollover_vector_set.json --json out.json --coverage",
+      "requires": "cryptography (third-party); missing dependency exits 5 with its name"
     },
     {
       "name": "coverage",
-      "command": "python coverage_wg2.py out.json wg2_d5_coverage_v0.1.json"
+      "command": "python coverage_wg2.py out.json wg2_d5_coverage_v0.1.json",
+      "requires": "stdlib only"
     },
     {
       "name": "coverage-require",
-      "command": "python coverage_wg2.py out.json wg2_d5_coverage_v0.1.json --require remediate,escalate"
+      "command": "python coverage_wg2.py out.json wg2_d5_coverage_v0.1.json --require remediate,escalate",
+      "requires": "stdlib only"
     },
     {
       "name": "rebuild",
-      "command": "python build_vectors.py"
+      "command": "python build_vectors.py",
+      "requires": "cryptography (third-party); missing dependency exits 5 with its name"
     }
   ],
-  "note": "manifest.json is not listed in its own files array; its digest is recorded outside the package, in the run log and the bridge receipts _368 to _373."
+  "external_record": {
+    "kind": "public repository",
+    "locator": "https://github.com/zhaoxinghua09-cell/wg2-d5-fixtures",
+    "what": "manifest.json is not listed in its own files array; its digest is recorded in the public mirror commit and in the public run log, both fetchable by a third party",
+    "not_used": "the internal bridge is not named as the external record: it is a private channel and a third party cannot fetch from it"
+  }
 }
