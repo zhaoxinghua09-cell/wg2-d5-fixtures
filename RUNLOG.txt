@@ -1,10 +1,15 @@
-=== 0.1.13 runlog, published copy ===
-This is the file manifest.json points at for its own digest. It is not listed in the package's
-files array, because a log inside the package could not describe the package containing it.
+=== d5-fixtures 0.1.14 — published run log ===
+This file is not a member of the package. It carries the package digest, the digest of
+manifest.json itself (which cannot list its own digest), and the A-L readings.
+manifest.json declares this file under not_part_of_package, so validating a checkout of
+this repository passes while any undeclared extra file still fails.
 
-=== 0.1.13 runlog 2026-12-06T00:35:47+08:00 ===
-package: d5-fixtures-0.1.13.zip 33174 B
-12beaf3a3de9c925ae7e10d34f1b885a7f4077e4f57d2cf5633cfa05f1cdf536
+package: d5-fixtures-0.1.14.zip 33769 bytes
+package sha256: b82b50708511507fd36ef60f00f85a879ef97f42f0ac8dade6f83c379ea57dbc
+
+=== 0.1.14 runlog 2026-12-06T00:39:53+08:00 ===
+package: d5-fixtures-0.1.14.zip 33769 B
+b82b50708511507fd36ef60f00f85a879ef97f42f0ac8dade6f83c379ea57dbc
 
 --- A validate_manifest (eleven checks) ---
 RESULT: PASS
@@ -50,5 +55,5 @@ S3 rebuild byte-identical: yes (5bed2d2bc647)
 RESULT: PASS
 rcL=0
 
-manifest.json sha256: 7d36f65c601abe910bc2a57b6e31719c6e5b5e770b2274eb78743a46efbe2d26
+manifest.json sha256: 176a1614e65978721f2b06a01fb6145d3123b3ca5de6c14243478bfa8e8ee206
 package files (manifest): 15
