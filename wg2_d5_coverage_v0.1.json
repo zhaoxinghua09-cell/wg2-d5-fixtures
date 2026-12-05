@@ -1,6 +1,6 @@
 {
  "artifact": "wg2-d5-candidate-fixture-subset",
- "version": "0.1.6",
+ "version": "0.1.7",
  "generated_on": "2026-12-05",
  "contributor_status": "contributor, not editor; self-run only, not third-party tested",
  "source_vector_set": {
@@ -150,5 +150,6 @@
   "V14 escalate: decision escalates, release authority approves, release recorded; negative control where delegation is revoked between authorization and execution and the release must not take effect"
  ],
  "boundary_statement": "Local self-run only. Third-party re-run is not claimed. Fixtures are versioned; changes to expected outcomes go to a changelog.",
- "anchor_note": "Anchors name a clause of FG-TIDA-WG2-004 §7 and carry a basis sentence saying why the clause applies to this case. A clause anchor without a basis is rejected. Anchors are marked proposed: the contributor asserts the correspondence, the group confirms it, and the mark is removed only then."
+ "anchor_note": "Anchors name a clause of FG-TIDA-WG2-004 §7 and carry a basis sentence saying why the clause applies to this case. A clause anchor without a basis is rejected. Anchors are marked proposed: the contributor asserts the correspondence, the group confirms it, and the mark is removed only then.",
+ "gap_register": "gaps.json — checked by validate_manifest.py check 8; an empty bucket without an entry fails"
 }
