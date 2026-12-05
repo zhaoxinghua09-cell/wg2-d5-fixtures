@@ -1,7 +1,7 @@
 {
   "artifact": "uibc-rollover-vectors / WG2 D5 fixture subset",
-  "version": "0.1.6",
-  "generated_at": "2026-12-06T01:45:00+08:00",
+  "version": "0.1.7",
+  "generated_at": "2026-12-06T02:15:00+08:00",
   "spec_ref": {
     "contribution": "FG-TIDA-WG2-004",
     "contribution_version": "0.5",
@@ -16,8 +16,8 @@
     },
     {
       "path": "audit_defects.py",
-      "bytes": 3885,
-      "sha256": "fe0922b811604cb103d3a9aa3017e40346519f6c31424476eb134d00a1455ab8"
+      "bytes": 4201,
+      "sha256": "225efbf53340b112e491c4e7bdb1fde4b20b2399d11613c11504476d1e13f198"
     },
     {
       "path": "build_vectors.py",
@@ -36,8 +36,13 @@
     },
     {
       "path": "defects.json",
-      "bytes": 1850,
-      "sha256": "9c34e3cfa5d001ce32b454990bf7700f5332f07662769b47ccff01764a359cae"
+      "bytes": 2150,
+      "sha256": "65a4ab7d949afdc9139325460cb4dc8401f9c2ce7878c57b5c25a432825a83ea"
+    },
+    {
+      "path": "gaps.json",
+      "bytes": 2001,
+      "sha256": "e4538386a62e1a547762a8af42e1759342a4f952221286a62ef5abbad181bd0d"
     },
     {
       "path": "schema/manifest.schema.json",
@@ -56,8 +61,8 @@
     },
     {
       "path": "validate_manifest.py",
-      "bytes": 4531,
-      "sha256": "f54a9353879db1847d4072f723f2798d7785b51ec5e35f0ce0a9eaa2413ab45d"
+      "bytes": 5640,
+      "sha256": "4c43fb42538ac8621fc34e149626a96689d55f5c73f82ca008e4981450645923"
     },
     {
       "path": "vectors/rollover_vector_set.json",
@@ -66,8 +71,8 @@
     },
     {
       "path": "wg2_d5_coverage_v0.1.json",
-      "bytes": 7142,
-      "sha256": "d788870425b938ad38a6b5bc5ee0eaf381e75bcd9568f70e4b64302856fc2b46"
+      "bytes": 7257,
+      "sha256": "475f39997e691759537c67be6053a31ead36ad37bbb0f63d734cb77c54d320d6"
     }
   ],
   "entry_points": [
@@ -96,5 +101,5 @@
       "command": "python build_vectors.py"
     }
   ],
-  "note": "manifest.json is not listed in its own files array; its digest is recorded outside the package, in the run log and the bridge receipts _368/_369/_370/_371."
+  "note": "manifest.json is not listed in its own files array; its digest is recorded outside the package, in the run log and the bridge receipts _368/_369/_370/_371/_372."
 }
