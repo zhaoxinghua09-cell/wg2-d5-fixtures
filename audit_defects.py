@@ -150,6 +150,11 @@ for d in cat["defects"]:
                     if _f["path"] == "clause_index.json":
                         _f["bytes"] = os.path.getsize(p); _f["sha256"] = _sha256(p)
                 json.dump(m16, open(mp8, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+            elif d["id"] == "D22":
+                p = os.path.join(work, "README.md")
+                s = open(p, encoding="utf-8").read()
+                s = s.replace("22 entries plus a clean control", "15 entries plus a clean control", 1)
+                open(p, "w", encoding="utf-8", newline="\n").write(s)
             elif d["id"] == "D1":
                 p = os.path.join(work, "wg2_d5_coverage_v0.1.json")
                 m = json.load(open(p, encoding="utf-8"))
@@ -202,6 +207,14 @@ for d in cat["defects"]:
                 ok = r.returncode == 0 and "RESULT: PASS" in r.stdout
                 rows.append((d["id"], "clean-ok" if ok else "CLEAN-FAILED",
                              "package as shipped: rc=%d" % r.returncode))
+                continue
+            if d["id"] == "D22":
+                r = subprocess.run([sys.executable, os.path.join(work, "check_claims.py")],
+                                   capture_output=True, text=True, timeout=120, cwd=work)
+                caught = r.returncode == 3
+                rows.append((d["id"], "caught" if caught and "prose and the package disagree" in r.stdout else
+                             ("MISSED" if not caught else "caught-by-digest"),
+                             next((l.strip() for l in r.stdout.splitlines() if l.strip().startswith("- ")), "")[:96]))
                 continue
             if d["id"] == "D6":
                 subprocess.run([sys.executable, os.path.join(work, "check_vectors.py"),
