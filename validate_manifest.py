@@ -44,6 +44,20 @@ if not os.path.exists(os.path.join(HERE, "pack.py")):
     problems.append("pack.py is missing: a manifest lets a reader check each member, but only a fixed "
                     "packer lets them rebuild the archive itself and compare one digest")
 
+# and no shipped text file may carry a platform line ending: the same bytes must hash the same everywhere
+for f in man["files"]:
+    if f["path"].endswith((".md", ".py", ".json", ".txt", ".rst")):
+        q = os.path.abspath(os.path.join(HERE, f["path"]))
+        if os.path.commonpath([HERE, q]) != HERE:
+            continue  # not ours to open; the traversal check below reports it
+        if not os.path.isfile(q):
+            continue  # the presence check reports it
+        raw = open(q, "rb").read()
+        if b"\r\n" in raw or b"\r" in raw.replace(b"\r\n", b""):
+            problems.append("%s: CRLF (or a lone CR) in a shipped text file; the file would hash differently "
+                            "on another platform, which is exactly how 0.1.23's rebuild claim turned out to "
+                            "hold on one machine only" % f["path"])
+
 # 2. no file present that the manifest does not list (manifest itself and run outputs excepted)
 GENERATED = {"manifest.json", "out.json", "claim_report.json"}
 # files that sit beside the package on purpose (the published run log) are declared, not tolerated:
