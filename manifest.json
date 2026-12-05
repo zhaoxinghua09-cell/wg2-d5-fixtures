@@ -1,6 +1,6 @@
 {
  "artifact": "uibc-rollover-vectors / WG2 D5 fixture subset",
- "version": "0.1.25",
+ "version": "0.1.26",
  "generated_at": "2026-12-06T06:30:00+08:00",
  "spec_ref": {
   "contribution": "FG-TIDA-WG2-004",
@@ -11,8 +11,8 @@
  "files": [
   {
    "path": "README.md",
-   "bytes": 18770,
-   "sha256": "d90e9ad1f006d89fcb98e6c08c9748299ccef212791ee8dc1038b7b287ec2fc4"
+   "bytes": 19866,
+   "sha256": "472556ff862514814d58eaa68ea295c3ea6312e7438f3c4ff7c3d10d4ca7d9ba"
   },
   {
    "path": "audit_defects.py",
@@ -31,8 +31,8 @@
   },
   {
    "path": "check_vectors.py",
-   "bytes": 8546,
-   "sha256": "7875dfcec586508f7c63e074093739a73d644c5e3b64515d1989a462f014fd5f"
+   "bytes": 8986,
+   "sha256": "e5b6beda1210295d1b3884666ecdb477ed74a31cd5831db88f26838e3d0f5c46"
   },
   {
    "path": "claims.json",
@@ -86,8 +86,8 @@
   },
   {
    "path": "test_separation.py",
-   "bytes": 2897,
-   "sha256": "a7ab4f0318844b529d86ca8f2dd8295b8de56730a38038f6e07c0fc8ac143f21"
+   "bytes": 4049,
+   "sha256": "ff63187d0fb879a3e901daeafbe8c48ccba1db595cfec817e0e3fb1932eab97c"
   },
   {
    "path": "validate_manifest.py",
