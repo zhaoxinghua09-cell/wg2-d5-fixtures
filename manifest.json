@@ -11,8 +11,8 @@
  "files": [
   {
    "path": "README.md",
-   "bytes": 20415,
-   "sha256": "49594d96eb3b801627e39e8703fbdee00e06333a38a60b0414cf1739e34f69f4"
+   "bytes": 20845,
+   "sha256": "29af0e9b4d3ee32578bee130338419cf05ed756ba699cfd562f0a0c1e4b03239"
   },
   {
    "path": "audit_defects.py",
@@ -106,8 +106,8 @@
   },
   {
    "path": "validate_manifest.py",
-   "bytes": 23263,
-   "sha256": "c556e9443fa29af78cfad8731a8816ef636cf35045bcdc126bcd785d043ca51d"
+   "bytes": 25056,
+   "sha256": "5bcf8bb19c1b0d7ec2e19ab3c24f83ee5252b71a42b7b554eb517469437fc8a8"
   },
   {
    "path": "vectors/rollover_vector_set.json",

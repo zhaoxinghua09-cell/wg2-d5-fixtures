@@ -78,7 +78,47 @@ for e in man.get("not_part_of_package", []):
                             % (e["path"], e.get("where")))
         if man["external_record"]["locator"].rstrip("/") not in str(e.get("url", "")):
             problems.append("not_part_of_package %s points outside the declared external record" % e["path"])
+# 1c. a subdirectory carrying its own manifest.json is a separate artifact: verify it against its own
+# manifest, and do not count its files here. This is how the sibling fixture family (pair-revocation) is
+# checked by the same run instead of being flagged as foreign or ignored outright.
+nested_dirs = []
 for dirpath, _, names in os.walk(HERE):
+    if dirpath != HERE and "manifest.json" in names:
+        nested_dirs.append(dirpath)
+
+
+def _entries(nm):
+    files = nm.get("files")
+    if isinstance(files, dict):
+        return list(files.items())
+    return [(f["path"], f) for f in (files or [])]
+
+
+for nd in nested_dirs:
+    rel_dir = os.path.relpath(nd, HERE).replace(os.sep, "/")
+    try:
+        nm = json.load(open(os.path.join(nd, "manifest.json"), encoding="utf-8"))
+    except ValueError as e:
+        problems.append("separate artifact %s: its manifest.json does not parse (%s)" % (rel_dir, e))
+        continue
+    n_ok = 0
+    for p, e in _entries(nm):
+        fp = os.path.join(nd, p)
+        if not os.path.exists(fp):
+            problems.append("separate artifact %s: manifest lists %s, which is not present" % (rel_dir, p))
+            continue
+        raw = open(fp, "rb").read()
+        if len(raw) != e.get("bytes") or hashlib.sha256(raw).hexdigest() != e.get("sha256"):
+            problems.append("separate artifact %s: %s does not match its own manifest "
+                            "(%d bytes / %s on disk)" % (rel_dir, p, len(raw), hashlib.sha256(raw).hexdigest()[:12]))
+            continue
+        n_ok += 1
+    print("separate artifact verified: %s (%d files, own manifest%s)" % (
+        rel_dir, n_ok, "" if n_ok == len(_entries(nm)) else " — INCOMPLETE"))
+
+for dirpath, _, names in os.walk(HERE):
+    if any(dirpath == d or dirpath.startswith(d + os.sep) for d in nested_dirs):
+        continue
     for n in names:
         rel = os.path.relpath(os.path.join(dirpath, n), HERE).replace(os.sep, "/")
         if rel not in GENERATED and rel not in listed and rel not in OUTSIDE:
