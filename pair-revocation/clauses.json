@@ -1,0 +1,24 @@
+{
+  "set_id": "wg2-d5-pair-revocation",
+  "version": "0.1.0",
+  "generated_for": "FG-TIDA WG2, item 5 (shared evaluation fixtures), answering wg2-ibea-charter#2",
+  "note": "Observation-only cases. No case states the decision it should produce; check_pair.py derives it and compares with expectations.json, which lives apart from the cases.",
+  "clauses": {
+    "C-REV-1": {
+      "text": "Authority is checked against the action when the action can take effect, not only when it was first approved.",
+      "owner": "WG2 charter, deliverable 2 requirement set (proposed anchor, not confirmed)"
+    },
+    "C-LOOKUP-1": {
+      "text": "An undetermined outcome must distinguish a lookup that was never attempted from one attempted without a result and one attempted with a result.",
+      "owner": "WG2 issue #2 thread, recording requirement (proposed anchor)"
+    },
+    "C-EFFECT-1": {
+      "text": "A claim that no effect occurred must rest on the receiving system's authoritative record; an absent observation is not evidence of absence.",
+      "owner": "WG2 issue #2 thread, companion pair (proposed anchor)"
+    },
+    "C-UNKNOWN-1": {
+      "text": "Unknown is a reported value, not a missing one: it must be stated with the step at which it arose.",
+      "owner": "WG2 issue #2 thread, indeterminate value (proposed anchor)"
+    }
+  }
+}
