@@ -351,6 +351,22 @@ for e in mp["mapping"]:
                             "that asked nothing would write" % e["vector_id"])
 print("lookup record: " + ", ".join("%s=%d" % (k, _lk.get(k, 0)) for k in LOOKUP))
 
+# 16b. the note must name the source it asked and carry a timestamp or a return code
+_TS = re.compile(r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z")
+_RC = re.compile(r"(status\s+\d{3}|rc=\d+|returned\s+no|no record returned)", re.I)
+for e in mp["mapping"]:
+    _src = (e.get("lookup_source") or "").strip()
+    _note = (e.get("lookup_note") or "")
+    if len(_src) < 12:
+        problems.append("%s: lookup_source is empty or too short to name anything: %r" % (e["vector_id"], _src))
+        continue
+    if _src.lower() not in _note.lower():
+        problems.append("%s: lookup_note does not name the source it claims to have asked (%r); a note that "
+                        "does not repeat the source cannot show what was consulted" % (e["vector_id"], _src))
+    if not (_TS.search(_note) or _RC.search(_note)):
+        problems.append("%s: lookup_note carries neither an ISO-8601 timestamp nor a status/return code; forty "
+                        "x's would satisfy a length floor (Muse _327)" % e["vector_id"])
+
 # 17. the package must ship a second code path, and must say in prose what a second
 #     path by the same author does not establish
 _so = os.path.join(HERE, "second_opinion.py")
