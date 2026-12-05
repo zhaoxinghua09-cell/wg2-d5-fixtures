@@ -1,47 +1,130 @@
 {
-  "artifact": "wg2-d5-candidate-fixture-subset",
+ "artifact": "wg2-d5-candidate-fixture-subset",
+ "version": "0.1.5",
+ "generated_on": "2026-12-05",
+ "contributor_status": "contributor, not editor; self-run only, not third-party tested",
+ "source_vector_set": {
+  "set_id": "uibc-rollover-vectors",
   "version": "0.1.0",
-  "generated_on": "2026-12-05",
-  "contributor_status": "contributor, not editor; self-run only, not third-party tested",
-  "source_vector_set": {
-    "set_id": "uibc-rollover-vectors",
-    "version": "0.1.0",
-    "path_or_ref": "payloads/rollover-vectors-v0.1.0.zip (sha256 79ca5a3f5ba0839fbe1f69d11c67facba736eb4daaff87c469c92f33d6c141ae)",
-    "checker": "check_vectors.py (independent of builder)",
-    "selfrun_result": "12/12 matched"
-  },
-  "target": {
-    "deliverable": "FG-TIDA WG2 D5 - Shared evaluation fixtures (technical report with versioned fixture set)",
-    "charter_basis": "wg2-ibea-charter v0.4, section 5 deliverable 5; section 8 terminology",
-    "decision_vocabulary": ["permit", "remediate", "block", "escalate", "indeterminate"],
-    "sixth_state": "stated absence of a decision"
-  },
-  "mapping": [
-    {"vector_id": "V01", "local_verdict": "reproducible", "wg2_outcome": "permit", "note": "inclusion of S-0001 verifiable in original tree"},
-    {"vector_id": "V02", "local_verdict": "reproducible", "wg2_outcome": "permit", "note": "log keeps growing; old receipts still verifiable"},
-    {"vector_id": "V03", "local_verdict": "reproducible", "wg2_outcome": "permit", "note": "auditor can name the policy version in force"},
-    {"vector_id": "V04", "local_verdict": "reproducible", "wg2_outcome": "permit", "note": "issuer auth replayed with key snapshot on file"},
-    {"vector_id": "V05", "local_verdict": "not-reproducible", "wg2_outcome": "indeterminate", "note": "no key snapshot: must not silently pass"},
-    {"vector_id": "V06", "local_verdict": "rejected", "wg2_outcome": "block", "note": "policy digest forged (claims 1.0.0, digests 2.0.0)"},
-    {"vector_id": "V07", "local_verdict": "rejected", "wg2_outcome": "block", "note": "receipt inclusion path tampered"},
-    {"vector_id": "V08", "local_verdict": "rejected", "wg2_outcome": "block", "note": "signature from unregistered key; only the signature gate must catch it"},
-    {"vector_id": "V09", "local_verdict": "untested", "wg2_outcome": "stated absence of a decision", "note": "rotation record missing for the interval"},
-    {"vector_id": "V10", "local_verdict": "rejected", "wg2_outcome": "block", "note": "rotation record and audit record disagree on policy"},
-    {"vector_id": "V11", "local_verdict": "reproducible", "wg2_outcome": "permit", "note": "S-0002 registered under post-rotation policy 2.0.0"},
-    {"vector_id": "V12", "local_verdict": "rejected", "wg2_outcome": "block", "note": "one byte changed in policy object changes the digest"}
+  "path_or_ref": "payloads/rollover-vectors-v0.1.0.zip (sha256 79ca5a3f5ba0839fbe1f69d11c67facba736eb4daaff87c469c92f33d6c141ae)",
+  "checker": "check_vectors.py (independent of builder)",
+  "selfrun_result": "12/12 matched"
+ },
+ "target": {
+  "deliverable": "FG-TIDA WG2 D5 - Shared evaluation fixtures (technical report with versioned fixture set)",
+  "charter_basis": "wg2-ibea-charter v0.4, section 5 deliverable 5; section 8 terminology",
+  "decision_vocabulary": [
+   "permit",
+   "remediate",
+   "block",
+   "escalate",
+   "indeterminate"
   ],
-  "coverage": {
-    "permit": 5, "block": 5, "indeterminate": 1, "stated absence of a decision": 1,
-    "remediate": 0, "escalate": 0
+  "sixth_state": "stated absence of a decision"
+ },
+ "mapping": [
+  {
+   "vector_id": "V01",
+   "local_verdict": "reproducible",
+   "wg2_outcome": "permit",
+   "reason": "inclusion of S-0001 verifiable in original tree",
+   "reason_anchor": "no anchor: editorial"
   },
-  "declared_gaps": [
-    "remediate: no vector yet (remediation then release)",
-    "escalate: no vector yet (escalated action awaiting release)",
-    "revocation between authorization and execution: referenced in charter section 4, not yet fixtured"
-  ],
-  "next_increments": [
-    "V13 remediate: action corrected within declared bounds, then permitted; negative control where correction exceeds bounds and must block",
-    "V14 escalate: decision escalates, release authority approves, release recorded; negative control where delegation is revoked between authorization and execution and the release must not take effect"
-  ],
-  "boundary_statement": "Local self-run only. Third-party re-run is not claimed. Fixtures are versioned; changes to expected outcomes go to a changelog."
+  {
+   "vector_id": "V02",
+   "local_verdict": "reproducible",
+   "wg2_outcome": "permit",
+   "reason": "log keeps growing; old receipts still verifiable",
+   "reason_anchor": "no anchor: editorial"
+  },
+  {
+   "vector_id": "V03",
+   "local_verdict": "reproducible",
+   "wg2_outcome": "permit",
+   "reason": "auditor can name the policy version in force",
+   "reason_anchor": "no anchor: editorial"
+  },
+  {
+   "vector_id": "V04",
+   "local_verdict": "reproducible",
+   "wg2_outcome": "permit",
+   "reason": "issuer auth replayed with key snapshot on file",
+   "reason_anchor": "no anchor: editorial"
+  },
+  {
+   "vector_id": "V05",
+   "local_verdict": "not-reproducible",
+   "wg2_outcome": "indeterminate",
+   "reason": "no key snapshot: must not silently pass",
+   "reason_anchor": "no anchor: editorial"
+  },
+  {
+   "vector_id": "V06",
+   "local_verdict": "rejected",
+   "wg2_outcome": "block",
+   "reason": "policy digest forged (claims 1.0.0, digests 2.0.0)",
+   "reason_anchor": "no anchor: editorial"
+  },
+  {
+   "vector_id": "V07",
+   "local_verdict": "rejected",
+   "wg2_outcome": "block",
+   "reason": "receipt inclusion path tampered",
+   "reason_anchor": "no anchor: editorial"
+  },
+  {
+   "vector_id": "V08",
+   "local_verdict": "rejected",
+   "wg2_outcome": "block",
+   "reason": "signature from unregistered key; only the signature gate must catch it",
+   "reason_anchor": "no anchor: editorial"
+  },
+  {
+   "vector_id": "V09",
+   "local_verdict": "untested",
+   "wg2_outcome": "stated absence of a decision",
+   "reason": "rotation record missing for the interval",
+   "reason_anchor": "no anchor: editorial"
+  },
+  {
+   "vector_id": "V10",
+   "local_verdict": "rejected",
+   "wg2_outcome": "block",
+   "reason": "rotation record and audit record disagree on policy",
+   "reason_anchor": "no anchor: editorial"
+  },
+  {
+   "vector_id": "V11",
+   "local_verdict": "reproducible",
+   "wg2_outcome": "permit",
+   "reason": "S-0002 registered under post-rotation policy 2.0.0",
+   "reason_anchor": "no anchor: editorial"
+  },
+  {
+   "vector_id": "V12",
+   "local_verdict": "rejected",
+   "wg2_outcome": "block",
+   "reason": "one byte changed in policy object changes the digest",
+   "reason_anchor": "no anchor: editorial"
+  }
+ ],
+ "coverage": {
+  "permit": 5,
+  "block": 5,
+  "indeterminate": 1,
+  "stated absence of a decision": 1,
+  "remediate": 0,
+  "escalate": 0
+ },
+ "declared_gaps": [
+  "remediate: no vector yet (remediation then release)",
+  "escalate: no vector yet (escalated action awaiting release)",
+  "revocation between authorization and execution: referenced in charter section 4, not yet fixtured"
+ ],
+ "next_increments": [
+  "V13 remediate: action corrected within declared bounds, then permitted; negative control where correction exceeds bounds and must block",
+  "V14 escalate: decision escalates, release authority approves, release recorded; negative control where delegation is revoked between authorization and execution and the release must not take effect"
+ ],
+ "boundary_statement": "Local self-run only. Third-party re-run is not claimed. Fixtures are versioned; changes to expected outcomes go to a changelog.",
+ "anchor_note": "Every entry states either a clause identifier of FG-TIDA-WG2-004 or 'no anchor: editorial'. Anchoring each case to a d4 clause is a review task for the group; what this field enforces is that the absence is visible per entry instead of hidden in uniform prose."
 }
