@@ -202,11 +202,29 @@
   {
    "id": "D22",
    "file": "README.md",
-   "mutation": "change '22 entries plus a clean control' in the README to '15 entries plus a clean control', leaving every digest correct",
+   "mutation": "change '24 entries plus a clean control' in the README to '15 entries plus a clean control', leaving every digest correct",
    "must": "check_claims.py exits 3 and names the claim whose text is missing",
    "needle": "prose and the package disagree",
    "observed": "caught",
    "expect": "FAIL"
+  },
+  {
+   "id": "D23",
+   "expect": "FAIL",
+   "mutation": "delete lookup_attempt from V05, leaving the undetermined outcome standing with no record of whether anything was looked up",
+   "needle": "lookup_attempt"
+  },
+  {
+   "id": "D24",
+   "expect": "FAIL",
+   "mutation": "set V05 lookup_attempt to 'attempted with result' while the outcome stays indeterminate: a lookup that produced a result and an undetermined verdict cannot both be true",
+   "needle": "one of the two records is wrong"
+  },
+  {
+   "id": "D25",
+   "expect": "FAIL",
+   "mutation": "set V01 lookup_attempt to 'not attempted' while the outcome stays permit: a decision reported by a party that says it looked nothing up",
+   "needle": "a decision with no lookup behind it"
   }
  ]
 }
