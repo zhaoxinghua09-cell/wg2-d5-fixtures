@@ -1,0 +1,32 @@
+{
+ "set_id": "wg2-d5-ext-seven",
+ "version": "0.1.0",
+ "text_newlines": "LF only; every file above is checked for CR by the parent package's audit",
+ "total_bytes": 31759,
+ "files": {
+  "README.md": {
+   "bytes": 4197,
+   "sha256": "0c57ac581e8280cd8dd8a6ce4579b83c27ffd5fecfd6f1ca843ea2343b88dab2"
+  },
+  "cases.json": {
+   "bytes": 10607,
+   "sha256": "51d6b4354098be69ff90bcbf01ea6f012ecab1f49b0cb05f3d1a070205b740cb"
+  },
+  "expectations.json": {
+   "bytes": 1322,
+   "sha256": "34e7f208bf1122a6291627b21287d6058dcc4705dc93a8dc8f44ab997d2f06e3"
+  },
+  "clauses.json": {
+   "bytes": 2817,
+   "sha256": "67a214543166fb90ac17b5a9aee26f2639baabd62e3cfef92b216d1d41301719"
+  },
+  "defects.json": {
+   "bytes": 1662,
+   "sha256": "c3eb578e794854a860ab6428975e631498b26084d1e15d26cd525848236c53b8"
+  },
+  "check_ext.py": {
+   "bytes": 11154,
+   "sha256": "21253978f2fbc53a1310ebd533dbe66cc46af3dacb574b941f340175b7db0ce0"
+  }
+ }
+}

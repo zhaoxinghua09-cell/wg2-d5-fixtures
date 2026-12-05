@@ -1,7 +1,7 @@
 {
  "artifact": "uibc-rollover-vectors / WG2 D5 fixture subset",
- "version": "0.1.27",
- "generated_at": "2026-12-06T08:30:00+08:00",
+ "version": "0.1.28",
+ "generated_at": "2026-12-06T10:10:00+08:00",
  "spec_ref": {
   "contribution": "FG-TIDA-WG2-004",
   "contribution_version": "0.5",
@@ -11,8 +11,8 @@
  "files": [
   {
    "path": "README.md",
-   "bytes": 20845,
-   "sha256": "29af0e9b4d3ee32578bee130338419cf05ed756ba699cfd562f0a0c1e4b03239"
+   "bytes": 22073,
+   "sha256": "51ddeadffc89ab59282cf229a864269420d49d29d601843eadb59b4b4f236ec7"
   },
   {
    "path": "audit_defects.py",
@@ -71,8 +71,8 @@
   },
   {
    "path": "pack.py",
-   "bytes": 1940,
-   "sha256": "9fcc4834bd2a6ee6ecf2cd07360cc1ebca4819efebd8d7161e1995facc755b6b"
+   "bytes": 2489,
+   "sha256": "5d903824113b3bf4a05717ac6402b8836b7401e7a4fd57b865d32f7cf2601f28"
   },
   {
    "path": "schema/manifest.schema.json",
@@ -175,6 +175,16 @@
    "name": "ed25519-vectors",
    "command": "python test_ed25519.py",
    "requires": "stdlib only; RFC 8032 7.1 vectors plus mutation and malleability checks"
+  },
+  {
+   "name": "ext-check",
+   "command": "python ext-seven/check_ext.py",
+   "requires": "stdlib only; eight extension cases, their own fingerprint"
+  },
+  {
+   "name": "ext-self-test",
+   "command": "python ext-seven/check_ext.py --self-test",
+   "requires": "stdlib only; eight seeded defects, each must be caught"
   }
  ],
  "external_record": {
@@ -192,5 +202,15 @@
    "url": "https://github.com/zhaoxinghua09-cell/wg2-d5-fixtures/blob/main/RUNLOG.txt"
   }
  ],
- "clause_index": "clause_index.json"
+ "clause_index": "clause_index.json",
+ "sibling_artifacts": [
+  {
+   "dir": "pair-revocation",
+   "case": "paired revocation and effect fixtures (4 cases)"
+  },
+  {
+   "dir": "ext-seven",
+   "case": "extension set beyond the original twelve (8 cases)"
+  }
+ ]
 }

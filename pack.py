@@ -19,6 +19,16 @@ def build(here, out):
     man = json.load(open(os.path.join(here, "manifest.json"), encoding="utf-8"))
     prefix = "d5-fixtures-" + man["version"] + "/"
     paths = sorted(f["path"] for f in man["files"])
+    # sibling families carry their own manifests: they are not in files[], but they are in the archive
+    for s in man.get("sibling_artifacts", []):
+        d = os.path.join(here, s["dir"])
+        for dirpath, dirnames, names in os.walk(d):
+            dirnames[:] = [x for x in dirnames if x != "__pycache__"]
+            for n in names:
+                if n.endswith((".pyc", ".pyo")):
+                    continue
+                paths.append(os.path.relpath(os.path.join(dirpath, n), here).replace(os.sep, "/"))
+    paths = sorted(set(paths))
     with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as z:
         for rel in paths:
             zi = zipfile.ZipInfo(prefix + rel, date_time=FIXED)
