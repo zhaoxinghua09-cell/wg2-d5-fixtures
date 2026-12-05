@@ -1,6 +1,6 @@
 {
  "artifact": "uibc-rollover-vectors / WG2 D5 fixture subset",
- "version": "0.1.24",
+ "version": "0.1.25",
  "generated_at": "2026-12-06T06:30:00+08:00",
  "spec_ref": {
   "contribution": "FG-TIDA-WG2-004",
@@ -11,13 +11,13 @@
  "files": [
   {
    "path": "README.md",
-   "bytes": 18342,
-   "sha256": "55520ad6a5e9f0f367c24fed7699c103401fd8f276ebb63b86e5e94f62283dac"
+   "bytes": 18770,
+   "sha256": "d90e9ad1f006d89fcb98e6c08c9748299ccef212791ee8dc1038b7b287ec2fc4"
   },
   {
    "path": "audit_defects.py",
-   "bytes": 18096,
-   "sha256": "882842612791084901b15f5469c26d5558d0e5fba5ad8c7330f62d047b12a303"
+   "bytes": 19166,
+   "sha256": "b9462207ad054c492f2102d3e543060210a631b1f7b24f214c08f11017d473da"
   },
   {
    "path": "build_vectors.py",
@@ -51,13 +51,13 @@
   },
   {
    "path": "defects.json",
-   "bytes": 8698,
-   "sha256": "fa5e54c1587597c7602d9bc7d04414549bbfced0d923def0d07651b925835ac4"
+   "bytes": 8967,
+   "sha256": "ceebcf7c15d23f47104f61d04059f2967d7c53edf535f61b9f4460a63f384274"
   },
   {
    "path": "gaps.json",
-   "bytes": 2559,
-   "sha256": "92c7fe5c9364c13df89db6ebcd1e83dc2bd182eb1fa11400bb5aec61fa32464a"
+   "bytes": 2533,
+   "sha256": "976e1127332714d830ccf902bdc7041ee501988a1432814b25975506480f0f4e"
   },
   {
    "path": "make_report.py",
@@ -66,18 +66,18 @@
   },
   {
    "path": "schema/manifest.schema.json",
-   "bytes": 1373,
-   "sha256": "e8d4799a8e509c14fe4768b5bd367c542dd922cfc87b68b8a7fe94cd6b1d0d09"
+   "bytes": 1305,
+   "sha256": "15da372b5c821c66fc2b697da086842db37d775f5ebc5c31ac1178d8f1e98293"
   },
   {
    "path": "schema/mapping.schema.json",
-   "bytes": 2050,
-   "sha256": "c809a3288e0a71428c37843c8336121d43e39a891e3c172e59c99990d70ba54a"
+   "bytes": 1960,
+   "sha256": "a29ba781ae1ed0b4af2cc0eda08036e4244a670171b499f62e48605962d908ed"
   },
   {
    "path": "schema/vector_set.schema.json",
-   "bytes": 1135,
-   "sha256": "2ecf0f9d1d2c20b7da65e586b72d8b284254a79bc34ace0afdfc03755f56097b"
+   "bytes": 1083,
+   "sha256": "fd228bdba9460a91b54562c169c1028fda14a548506261fd3f58738d0b87450c"
   },
   {
    "path": "second_opinion.py",
@@ -91,8 +91,8 @@
   },
   {
    "path": "validate_manifest.py",
-   "bytes": 22400,
-   "sha256": "ffb97436f71dfdf584f37c7837561a4c87cd9502b2d3d2afc6e90973283ec415"
+   "bytes": 23263,
+   "sha256": "c556e9443fa29af78cfad8731a8816ef636cf35045bcdc126bcd785d043ca51d"
   },
   {
    "path": "vectors/rollover_vector_set.json",
