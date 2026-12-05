@@ -1,61 +1,57 @@
-=== d5-fixtures 0.1.18 — published run log ===
+=== d5-fixtures 0.1.20 — published run log ===
 This file is not a member of the package. It carries the package digest, the digest of
 manifest.json itself (which cannot list its own digest), and the A-L readings.
 manifest.json declares this file under not_part_of_package, so validating a checkout of
 this repository passes while any undeclared extra file still fails.
 
-package: d5-fixtures-0.1.18.zip 44744 bytes
-package sha256: 518858586a8b394e6258210efc66fc4120148a5a8b76db37fc0542770b299c99
+package: d5-fixtures-0.1.20.zip 49635 bytes
+package sha256: fd5a0b2d58decacbca3c68d96d14d9529afa4c9d9622b7bc1d76175f65576cf2
 
-=== 0.1.18 runlog 2026-12-06T03:56:48+08:00 ===
-package: d5-fixtures-0.1.18.zip 44744 B
-518858586a8b394e6258210efc66fc4120148a5a8b76db37fc0542770b299c99
+=== 0.1.20 runlog 2026-12-06T04:06:49+08:00 ===
+package: d5-fixtures-0.1.20.zip 49635 B
+fd5a0b2d58decacbca3c68d96d14d9529afa4c9d9622b7bc1d76175f65576cf2
 
---- A validate_manifest (seventeen numbered checks) ---
-manifest files: 18 | vectors: 12 | mapping entries: 12
+--- A validate_manifest (nineteen numbered checks) ---
+manifest files: 19 | vectors: 12 | mapping entries: 12
 anchor distribution: §7.5.2=6, §7.3.4=2, §7.5.1=1, §7.4.2=1, §7.5.3=1, §7.6.1=1
+lookup record: not attempted=0, attempted without result=2, attempted with result=10
 RESULT: PASS
 rcA=0
---- B audit_defects (clean control + twenty-two) ---
-RESULT: PASS (caught 22/22, clean control PASS)
+--- B audit_defects (clean control + twenty-five) ---
+RESULT: PASS (caught 25/25, clean control PASS)
 rcB=0
+D25 line: D25 caught      - V01: outcome 'permit' is a decision yet the lookup is recorded as 'not attempted'; a decision
 --- C check_vectors ---
-V01  reproducible  reproducible  OK   inclusion and binding verified
+12/12 matched, 0 mismatched
 rcC=0
 --- D make_report ---
 independent_reproduction=False | attempted=12 passed=12 failed=0
 rcD=0
-validator with the report present: RESULT: PASS rc=0
---- E coverage ---
-verdict mismatches: 0/12
+--- E second_opinion ---
+second path: 10 agreed, 0 disagreed, 2 out of reach
+RESULT: AGREEMENT ON EVERY CASE THIS PATH CAN DECIDE
 rcE=0
---- F --require remediate,escalate (expected non-zero) ---
+--- F coverage ---
+verdict mismatches: 0/12
+rcF=0
+--- G --require remediate,escalate (expected 3) ---
 required buckets missing: ['remediate', 'escalate']
-rcF=3
---- G cryptography absent (expected 5) ---
-missing dependency: cryptography_absent_xyz
-rcG=5
---- H path walking out of the package (expected 3) ---
-  - manifest path '../witness.bin' walks out of the package (or is not normalised); a digest for a file the package does not contain proves nothing about the package
+rcG=3
+--- H decision with no lookup (expected 3) ---
+  - V01: outcome 'permit' is a decision yet the lookup is recorded as 'not attempted'; a decision with no lookup behind it is the same defect in the other direction
 rcH=3
---- I clause edited, clauses_sha256 stale (expected 3) ---
-  - clause_index.json clauses_sha256 does not match its own clauses: a clause was edited and the edit not declared (recomputed 825c63b21528, declared e8a26499fe74)
+--- I lookup record removed (expected 3) ---
+  - V05: lookup_attempt None is not one of the three recorded lookup states
 rcI=3
---- J basis borrowed from another clause (expected 3) ---
-  - V01: anchor_basis shares 1 long word(s) with the head of R-7.5.2 (which); a basis that borrows nothing from the clause is attached, not derived — heuristic, and stated as one
-rcJ=3
---- K test_separation ---
-S1 static: checker does not reference builder
-S2 checker without the builder present: 12/12 matched rc=0
-S3 rebuild byte-identical: yes (5bed2d2bc647)
+--- J test_separation ---
 RESULT: PASS
+rcJ=0
+--- K build_vectors in place (byte-identical rebuild) ---
+wrote D:\Workbuddy\00-总控台\发布前审查\20261205_ITU_WG2_门禁\_x029b\_work2\pkg\vectors\rollover_vector_set.json 22972 bytes
 rcK=0
---- L build_vectors in place (byte-identical rebuild) ---
-wrote C:\Users\SZYL\AppData\Local\Temp\tmpo5yhybtt\pkg\vectors\rollover_vector_set.json 22972 bytes
-rcL=0
---- M check_claims (README numbers vs the package) ---
+--- L check_claims ---
 RESULT: PASS (10 claims, 10 matched)
-rcM=0
+rcL=0
 
-manifest.json sha256: 4337b43305f53a0aa15ea3ffc96d5bb1931eed7948037058cf098852b94fd46c
-package files (manifest): 18
+manifest.json sha256: 71f98e4c5021d203817f4a1db06c190818fe234f07e1f293b87db6e84e5921a9
+package files (manifest): 19
