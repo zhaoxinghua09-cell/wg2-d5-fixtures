@@ -20,12 +20,14 @@ import hashlib, json, os, sys
 try:
     from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PublicKey
     from cryptography.exceptions import InvalidSignature
-except ImportError as _e:
-    import sys as _s
-    _s.stderr.write("missing dependency: %s\n" % _e.name)
-    _s.stderr.write("this command needs the third-party package 'cryptography'; "
-                    "the manifest entry_points record it under requires\n")
-    _s.exit(5)
+    ED25519_BACKEND = "cryptography"
+except ImportError:
+    # Same verification, written out in this package: a checker that cannot run
+    # without a third-party package is a checker most readers cannot run.
+    import ed25519_pure
+    Ed25519PublicKey = None
+    InvalidSignature = None
+    ED25519_BACKEND = "ed25519_pure (standard library only)"
 
 
 ALLOWED_ASK = {None, "issuer_auth", "rotation_record", "policy_version"}
@@ -61,8 +63,14 @@ def body_of(st):
 
 def sig_ok(st, pub_hex):
     try:
-        Ed25519PublicKey.from_public_bytes(bytes.fromhex(pub_hex)).verify(
-            bytes.fromhex(st["issuer_signature"]), canon(body_of(st)))
+        sig = bytes.fromhex(st["issuer_signature"])
+        pub = bytes.fromhex(pub_hex)
+    except (ValueError, KeyError):
+        return False
+    if Ed25519PublicKey is None:
+        return ed25519_pure.verify(pub, sig, canon(body_of(st)))
+    try:
+        Ed25519PublicKey.from_public_bytes(pub).verify(sig, canon(body_of(st)))
         return True
     except (InvalidSignature, ValueError):
         return False
@@ -169,7 +177,8 @@ def main():
 
     missing = [b for b in require if counts.get(b, 0) == 0]
     summary = {"set_id": doc["set_id"], "version": doc["version"], "set_sha256": sha(open(path, "rb").read()),
-               "checker_version": "0.1.1", "vectors": len(rows), "matched": len(rows) - bad,
+               "checker_version": "0.1.2", "ed25519_backend": ED25519_BACKEND,
+               "vectors": len(rows), "matched": len(rows) - bad,
                "mismatched": bad, "outcome_counts": counts, "required_missing": missing, "rows": rows,
                "note": "self-run reference result; not an outsider receipt"}
     # a fingerprint of the twelve judgements, so two machines can be compared by one line instead of by eye

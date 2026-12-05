@@ -1,7 +1,7 @@
 {
  "artifact": "uibc-rollover-vectors / WG2 D5 fixture subset",
- "version": "0.1.26",
- "generated_at": "2026-12-06T06:30:00+08:00",
+ "version": "0.1.27",
+ "generated_at": "2026-12-06T08:30:00+08:00",
  "spec_ref": {
   "contribution": "FG-TIDA-WG2-004",
   "contribution_version": "0.5",
@@ -11,8 +11,8 @@
  "files": [
   {
    "path": "README.md",
-   "bytes": 19866,
-   "sha256": "472556ff862514814d58eaa68ea295c3ea6312e7438f3c4ff7c3d10d4ca7d9ba"
+   "bytes": 20415,
+   "sha256": "49594d96eb3b801627e39e8703fbdee00e06333a38a60b0414cf1739e34f69f4"
   },
   {
    "path": "audit_defects.py",
@@ -31,8 +31,8 @@
   },
   {
    "path": "check_vectors.py",
-   "bytes": 8986,
-   "sha256": "e5b6beda1210295d1b3884666ecdb477ed74a31cd5831db88f26838e3d0f5c46"
+   "bytes": 9297,
+   "sha256": "b64402e6749099b80c5a144f1635710d450e596b9285c3484193ee1daf408300"
   },
   {
    "path": "claims.json",
@@ -55,6 +55,11 @@
    "sha256": "ceebcf7c15d23f47104f61d04059f2967d7c53edf535f61b9f4460a63f384274"
   },
   {
+   "path": "ed25519_pure.py",
+   "bytes": 2972,
+   "sha256": "ec259e64d29e1f43bd486a30169db16d5f116811b78b6ef50cff2e62c1c53306"
+  },
+  {
    "path": "gaps.json",
    "bytes": 2533,
    "sha256": "976e1127332714d830ccf902bdc7041ee501988a1432814b25975506480f0f4e"
@@ -63,6 +68,11 @@
    "path": "make_report.py",
    "bytes": 2948,
    "sha256": "f58927600777dc381c20bc7beee8cec9aadda912e33b506fadbcbc06dab9c6e9"
+  },
+  {
+   "path": "pack.py",
+   "bytes": 1940,
+   "sha256": "9fcc4834bd2a6ee6ecf2cd07360cc1ebca4819efebd8d7161e1995facc755b6b"
   },
   {
    "path": "schema/manifest.schema.json",
@@ -85,6 +95,11 @@
    "sha256": "bc087a5dabf0620fbb4ff13c0ff797f6d9e510b2e84964787a67c8e1a505994d"
   },
   {
+   "path": "test_ed25519.py",
+   "bytes": 1980,
+   "sha256": "524c7d2d33f1e200cd9480d270ce53170ec495ac8a3e7eb9d9dc4a21f9c56df7"
+  },
+  {
    "path": "test_separation.py",
    "bytes": 4049,
    "sha256": "ff63187d0fb879a3e901daeafbe8c48ccba1db595cfec817e0e3fb1932eab97c"
@@ -103,11 +118,6 @@
    "path": "wg2_d5_coverage_v0.1.json",
    "bytes": 11081,
    "sha256": "68bcea7fbfa28a7577ee3c1f03535b4e2fd0178a9bd1ebd74e7f9090172cbb39"
-  },
-  {
-   "path": "pack.py",
-   "bytes": 1940,
-   "sha256": "9fcc4834bd2a6ee6ecf2cd07360cc1ebca4819efebd8d7161e1995facc755b6b"
   }
  ],
  "entry_points": [
@@ -119,17 +129,17 @@
   {
    "name": "audit-defects",
    "command": "python audit_defects.py",
-   "requires": "stdlib only; runs check_vectors.py, which needs cryptography"
+   "requires": "stdlib only; runs check_vectors.py, Ed25519 via ed25519_pure.py"
   },
   {
    "name": "separation",
    "command": "python test_separation.py",
-   "requires": "stdlib only; runs check_vectors.py and build_vectors.py, which need cryptography"
+   "requires": "stdlib only; runs check_vectors.py and build_vectors.py, Ed25519 via ed25519_pure.py"
   },
   {
    "name": "check",
    "command": "python check_vectors.py vectors/rollover_vector_set.json --json out.json",
-   "requires": "cryptography (third-party); missing dependency exits 5 with its name"
+   "requires": "stdlib only; Ed25519 via ed25519_pure.py when cryptography is absent"
   },
   {
    "name": "coverage",
@@ -149,7 +159,7 @@
   {
    "name": "rebuild",
    "command": "python build_vectors.py",
-   "requires": "cryptography (third-party); missing dependency exits 5 with its name"
+   "requires": "stdlib only; Ed25519 via ed25519_pure.py when cryptography is absent"
   },
   {
    "name": "claims",
@@ -160,6 +170,11 @@
    "name": "second-opinion",
    "command": "python second_opinion.py",
    "requires": "stdlib only; reads the vector set, does not run the checker"
+  },
+  {
+   "name": "ed25519-vectors",
+   "command": "python test_ed25519.py",
+   "requires": "stdlib only; RFC 8032 7.1 vectors plus mutation and malleability checks"
   }
  ],
  "external_record": {
