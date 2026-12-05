@@ -81,3 +81,7 @@ schema 是 draft-07，三份：`schema/manifest.schema.json`、`schema/vector_se
 - `gaps.json` 的 owner 换成真名（`remediate`：Cyril Gorlla，WG2 D5 编辑；`escalate`：Cyril Gorlla 与 Artur Hecker，WG2 联合主席）。此前的 "WG2 editors" 是占位，`owner_source` 字段里记了替换这件事，不悄悄覆盖。
 
 `validate_manifest.py` 现在直接打印锚点分布（`anchor distribution: §7.5.2=6, §7.3.4=2, …`），文档里的分布数字应照抄这一行，不再手工数——0.1.12 之前手工数错过一次（写成七条，实际五条）。
+
+## v0.1.14：镜像根目录那份 RUNLOG.txt 不是包成员
+
+公开镜像仓根目录有一份 `RUNLOG.txt`，记着包的 sha256、`manifest.json` 自身摘要和 A–L 全部读数。它不在包里——包内的日志没法描述包含它自己的那个包。所以 `manifest.json` 用 `not_part_of_package` 声明它，校验器第 2 项照旧：**未列文件仍是失败**，只有被显式声明并且声明带理由的那一个例外。把镜像 checkout 下来直接跑 `python validate_manifest.py`，应当 PASS 并打印 `declared outside the package: RUNLOG.txt`。
