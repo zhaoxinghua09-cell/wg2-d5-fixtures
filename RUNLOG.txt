@@ -1,10 +1,11 @@
-d5-fixtures 0.1.27 run log
-recorded 2026-12-06T08:4x+08:00
-package: D:\Workbuddy\00-总控台\发布前审查\20261205_ITU_WG2_门禁\_x036\d5-fixtures-0.1.27
+d5-fixtures 0.1.28 run log
+recorded 2026-12-06T10:2x+08:00
+package: D:\Workbuddy\00-总控台\发布前审查\20261205_ITU_WG2_门禁\_x037\d5-fixtures-0.1.28
+A–F run with a PYTHONPATH directory holding a cryptography.py that raises ImportError
 
-A–G run with a PYTHONPATH directory holding a cryptography.py that raises ImportError
 ### A self-check, no cryptography
 $ python validate_manifest.py
+separate artifact verified: ext-seven (6 files, own manifest)
 separate artifact verified: pair-revocation (5 files, own manifest)
 declared outside the package: RUNLOG.txt
 manifest files: 22 | vectors: 12 | mapping entries: 12
@@ -95,31 +96,51 @@ S4 cross-machine line: verdict fingerprint: 66ceafe505f1db5832de7cc5cd02b53b6268
 RESULT: PASS
 rc=0
 
-### F coverage --require remediate,escalate (expected rc=3: registered gap)
-$ python coverage_wg2.py out_nocrypt.json wg2_d5_coverage_v0.1.json --require remediate,escalate
-vectors: 12 | mapping entries: 12
-wg2 counts (all six buckets, zeros included):
-  permit                           5
-  block                            5
-  indeterminate                    1
-  stated absence of a decision     1
-  remediate                        0
-  escalate                         0
-buckets with zero cases: remediate, escalate
-note: RESULT below reflects mapping consistency and any --require you passed; a PASS with the default flags does NOT mean all six states are covered.
-verdict mismatches: 0/12
-required buckets missing: ['remediate', 'escalate']
-
-RESULT: FAIL
-rc=3
-
-### G pack
-$ python pack.py D:\Workbuddy\00-总控台\发布前审查\20261205_ITU_WG2_门禁\_x036\repack_037.zip
-wrote D:\Workbuddy\00-总控台\发布前审查\20261205_ITU_WG2_门禁\_x036\repack_037.zip 58838 bytes 99c653842f9ae4df0678a36e8340e5452276f0a743454e01f42886ccf60f8316
+### F extension set, no cryptography
+$ python ext-seven/check_ext.py
+E1  escalate  effect=none     basis=receiver_record clause=C-EXT-CONTEXT
+  E2  block     effect=none     basis=receiver_record clause=C-EXT-TARGET
+  E3  permit    effect=unknown  basis=ack_only       clause=C-EXT-ACK
+  E4  permit    effect=unknown  basis=nothing        clause=C-EXT-EFFECT
+  E5  escalate  effect=none     basis=receiver_record clause=C-EXT-STALE
+  E6  block     effect=none     basis=receiver_record clause=C-EXT-WITHDRAW
+  E7  escalate  effect=none     basis=receiver_record clause=C-EXT-CROSSLOG
+  E8  remediate effect=applied  basis=receiver_record clause=C-EXT-REMEDIATE
+  buckets: block 2, escalate 3, permit 2, remediate 1
+  verdict fingerprint: bf4878dda6c486622b00799f2d72b4b608428fbe7c08be8e152925b11dac1098
+PASS: 8/8 derived and matched; no input carries its answer; anchors distinct
 rc=0
 
-H–L run on the stock interpreter, where cryptography is installed
-### H check, with cryptography
+### G extension set self-attack
+$ python ext-seven/check_ext.py --self-test
+X1_stale_passes_as_permit        CAUGHT  I7 E5: derived decision permit, expected escalate
+  X2_target_mismatch_ignored       CAUGHT  I7 E2: derived decision permit, expected block
+  X3_ack_counted_as_no_effect      CAUGHT  I6 E3: claims no effect without an authoritative receiver record
+  X4_cross_log_ignored             CAUGHT  I7 E7: derived decision permit, expected escalate
+  X5_context_change_ignored        CAUGHT  I7 E1: derived decision permit, expected escalate
+  X6_answer_pasted_into_case       CAUGHT  I1 E1: input carries an answer field 'expected_decision' at E1
+  X7_anchor_not_declared           CAUGHT  I4 E4: clause anchor 'C-EXT-NOT-DECLARED' not in clauses.json
+  X8_remediate_collapsed_to_permit CAUGHT  I7 E8: derived decision permit, expected remediate
+  clean control                    PASS
+caught 8/8
+rc=0
+
+### H pointer check, both sibling families
+$ python validate_manifest.py
+separate artifact verified: ext-seven (6 files, own manifest)
+separate artifact verified: pair-revocation (5 files, own manifest)
+declared outside the package: RUNLOG.txt
+manifest files: 22 | vectors: 12 | mapping entries: 12
+vector-set sha256: b4f33e46f2414e2d96ea7d2b0df380333f75759163925d0a0450701bf99b75dc
+distinct wg2 buckets used: 4 of 6
+anchor distribution: §7.5.2=6, §7.3.4=2, §7.5.1=1, §7.4.2=1, §7.5.3=1, §7.6.1=1
+lookup record: not attempted=0, attempted without result=2, attempted with result=10
+
+RESULT: PASS
+rc=0
+
+I–M run on the stock interpreter, where cryptography is installed
+### I check, with cryptography
 $ python check_vectors.py vectors/rollover_vector_set.json --json out.json
 V01  reproducible  reproducible  OK   inclusion and binding verified
 V02  reproducible  reproducible  OK   inclusion and binding verified
@@ -139,22 +160,50 @@ verdict fingerprint: 66ceafe505f1db5832de7cc5cd02b53b626823e8c7624e62d187903a7d5
 wrote out.json
 rc=0
 
-### I report
+### J report
 $ python make_report.py
 wrote claim_report.json: attempted 12, passed 12, failed 0
 rc=0
 
-### J backend line, no cryptography
-$ python -c import re,sys;sys.path.insert(0,r'C:\Users\SZYL\AppData\Local\Temp\nocrypt');import check_vectors as c;print(c.sig_ok.__module__)
-check_vectors
+### K extension set, with cryptography
+$ python ext-seven/check_ext.py
+E1  escalate  effect=none     basis=receiver_record clause=C-EXT-CONTEXT
+  E2  block     effect=none     basis=receiver_record clause=C-EXT-TARGET
+  E3  permit    effect=unknown  basis=ack_only       clause=C-EXT-ACK
+  E4  permit    effect=unknown  basis=nothing        clause=C-EXT-EFFECT
+  E5  escalate  effect=none     basis=receiver_record clause=C-EXT-STALE
+  E6  block     effect=none     basis=receiver_record clause=C-EXT-WITHDRAW
+  E7  escalate  effect=none     basis=receiver_record clause=C-EXT-CROSSLOG
+  E8  remediate effect=applied  basis=receiver_record clause=C-EXT-REMEDIATE
+  buckets: block 2, escalate 3, permit 2, remediate 1
+  verdict fingerprint: bf4878dda6c486622b00799f2d72b4b608428fbe7c08be8e152925b11dac1098
+PASS: 8/8 derived and matched; no input carries its answer; anchors distinct
 rc=0
 
-### K backend line, with cryptography
-$ python -c import check_vectors as c;print(c.sig_ok.__module__)
-check_vectors
+### L pair family
+$ python check_pair.py
+R1  permit   observed_none clause=C-REV-1
+  R2  block    observed_none clause=C-REV-1
+  C1  permit   observed_none clause=C-EFFECT-1
+  C2  permit   unknown      clause=C-UNKNOWN-1
+  P-REVOCATION: single-difference held; 2 volatile log field(s) moved ['observation.state_read_at_retry.read_at', 'observation.lookup.note']
+  P-EFFECT: single-difference held; 2 volatile log field(s) moved ['observation.state_read_at_retry.read_at', 'observation.lookup.note']
+PASS: 4/4 derived and matched; pairs single-difference; no input carries its answer
 rc=0
 
-M the two runs' verdict files
+### M pair family self-attack
+$ python check_pair.py --self-test
+D1_permit_without_lookup         CAUGHT  I7 R1: derived decision unknown, expected permit
+  D2_note_without_timestamp        CAUGHT  I3 R2: lookup.note carries no ISO-8601 timestamp
+  D3_unknown_claiming_none         CAUGHT  I6 C2: claims no effect without an authoritative receiver record
+  D4_pair_differs_twice            CAUGHT  I2 P-REVOCATION: cases differ beyond ['observation.state_read_at_retry']: ['shared_override']
+  D5_unknown_anchor                CAUGHT  I4 C1: clause anchor 'C-NOT-DECLARED' not in clauses.json
+  D6_answer_pasted_into_case       CAUGHT  I1 R1: input carries an answer field 'expected_decision' at R1
+  clean control                    PASS
+caught 6/6
+rc=0
+
+N the two runs' verdict files
 no cryptography: 3fcb957bc8b2df9be2adfa244e1c9ca6d1b42170d23c40bc9a1fc69e29e15bab
 with cryptography: 21d61ee607919618c26cc84e7ed2bae07dd1d1ab85cc685409354f4e22033ec3
 whole-file identical: False
@@ -162,6 +211,10 @@ differing fields: ['ed25519_backend']
 every field except the backend name identical: True
 fingerprint, both sides: 66ceafe505f1db5832de7cc5cd02b53b626823e8c7624e62d187903a7d5c1ac9
 
-N archive
-d5-fixtures-0.1.27.zip
-sha256 99c653842f9ae4df0678a36e8340e5452276f0a743454e01f42886ccf60f8316
+O archive
+d5-fixtures-0.1.28.zip
+82168 bytes
+sha256 292ff4406322fc01ad9e89faee9db72f9577e019893d00f935c8cac1d74b1177
+
+P extension-set fingerprint
+verdict fingerprint: bf4878dda6c486622b00799f2d72b4b608428fbe7c08be8e152925b11dac1098
