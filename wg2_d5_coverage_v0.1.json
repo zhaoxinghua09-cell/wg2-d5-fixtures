@@ -1,6 +1,6 @@
 {
  "artifact": "wg2-d5-candidate-fixture-subset",
- "version": "0.1.7",
+ "version": "0.1.13",
  "generated_on": "2026-12-05",
  "contributor_status": "contributor, not editor; self-run only, not third-party tested",
  "source_vector_set": {
@@ -109,9 +109,9 @@
    "local_verdict": "rejected",
    "wg2_outcome": "block",
    "reason": "rotation record and audit record disagree on policy",
-   "reason_anchor": "FG-TIDA-WG2-004 §7.6.3",
-   "anchor_basis": "two records naming different policy versions fail the requirement that prior and subsequent values stay recoverable and attributable",
-   "anchor_status": "proposed by contributor; group to confirm"
+   "reason_anchor": "FG-TIDA-WG2-004 §7.5.2",
+   "anchor_basis": "the two records name different policy versions for the same period, so a party who did not take part cannot establish which version governed; the requirement that the record settle that question is what the case fails",
+   "anchor_status": "proposed by contributor; group to confirm (moved from §7.6.3 at the WG2 D5 editor's suggestion, 2026-12-06)"
   },
   {
    "vector_id": "V11",
@@ -150,6 +150,6 @@
   "V14 escalate: decision escalates, release authority approves, release recorded; negative control where delegation is revoked between authorization and execution and the release must not take effect"
  ],
  "boundary_statement": "Local self-run only. Third-party re-run is not claimed. Fixtures are versioned; changes to expected outcomes go to a changelog.",
- "anchor_note": "Anchors name a clause of FG-TIDA-WG2-004 §7 and carry a basis sentence saying why the clause applies to this case. A clause anchor without a basis is rejected. Anchors are marked proposed: the contributor asserts the correspondence, the group confirms it, and the mark is removed only then.",
+ "anchor_note": "anchors are the contributor's reading of FG-TIDA-WG2-004 §7, not the group's; each entry carries the sentence that made us choose it. V10 was moved from §7.6.3 to §7.5.2 on the WG2 D5 editor's reading: the failing fact is that two records disagree on which policy governed, and that is a record-sufficiency question rather than a recoverability one.",
  "gap_register": "gaps.json — checked by validate_manifest.py check 8; an empty bucket without an entry fails"
 }
