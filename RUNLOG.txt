@@ -1,65 +1,169 @@
-=== d5-fixtures 0.1.26 — published run log ===
-This file is not a member of the package. It carries the package digest, the digest of
-manifest.json itself (which cannot list its own digest), and the A-L readings.
+d5-fixtures 0.1.27 run log
+recorded 2026-12-06T08:4x+08:00
+package: D:\Workbuddy\00-总控台\发布前审查\20261205_ITU_WG2_门禁\_x036\d5-fixtures-0.1.27
 
-package: d5-fixtures-0.1.26.zip 54927 bytes
-package sha256: 8fc1e091edccc0dfc3cf1652934eff5fc810d499d1ef230080408947da5caab7
-manifest.json sha256: 88c74dd67b81dec0aa1fc2cb02651df01562b52eee9028b8a35c404b3743df11
-
-=== 0.1.26 runlog 2026-12-06T06:29:45+08:00 ===
-package: d5-fixtures-0.1.26.zip 54927 B
-8fc1e091edccc0dfc3cf1652934eff5fc810d499d1ef230080408947da5caab7
-
---- A validate_manifest (twenty numbered blocks) ---
-manifest files: 20 | vectors: 12 | mapping entries: 12
+A–G run with a PYTHONPATH directory holding a cryptography.py that raises ImportError
+### A self-check, no cryptography
+$ python validate_manifest.py
+declared outside the package: RUNLOG.txt
+manifest files: 22 | vectors: 12 | mapping entries: 12
+vector-set sha256: b4f33e46f2414e2d96ea7d2b0df380333f75759163925d0a0450701bf99b75dc
+distinct wg2 buckets used: 4 of 6
 anchor distribution: §7.5.2=6, §7.3.4=2, §7.5.1=1, §7.4.2=1, §7.5.3=1, §7.6.1=1
 lookup record: not attempted=0, attempted without result=2, attempted with result=10
-RESULT: PASS
-rcA=0
---- B audit_defects (clean control + twenty-nine) ---
-RESULT: PASS (caught 29/29, clean control PASS)
-rcB=0
-D28/D29: D26 caught      - V05: lookup_note does not name the source it claims  | D27 caught      - V09: lookup_note carries neither an ISO-8601 timesta | D28 caught      - V05: lookup_note carries neither an ISO-8601 timesta
---- C check_vectors ---
-12/12 matched, 0 mismatched
-rcC=0
---- D make_report ---
-independent_reproduction=False | attempted=12 passed=12 failed=0
-rcD=0
---- E second_opinion (second code path, same author) ---
-second path: 10 agreed, 0 disagreed, 2 out of reach
-rcE=0
---- F coverage ---
-verdict mismatches: 0/12
-rcF=0
---- G --require remediate,escalate (expected 3) ---
-required buckets missing: ['remediate', 'escalate']
-rcG=3
---- H timestamp inside the source (round-7 hole; expected 3) ---
-  - V05: lookup_note carries neither an ISO-8601 timestamp nor a status/return code outside the source string; the time of the lookup is a fact about the note, not part of the name of what was asked (red team round 7)
-rcH=3
---- I source kept, return code removed (expected 3) ---
-declared outside the package: RUNLOG.txt
-rcI=3
---- J test_separation ---
-RESULT: PASS
-rcJ=0
---- K build_vectors in place (byte-identical rebuild) ---
-wrote D:\Workbuddy\00-总控台\发布前审查\20261205_ITU_WG2_门禁\_x035\_work\pkg\vectors\rollover_vector_set.json 22323 bytes
-rcK=0
---- L check_claims ---
-RESULT: PASS (10 claims, 10 matched)
-rcL=0
---- M README rewritten with CRLF, digests updated (expected 3) ---
-  - README.md: CRLF (or a lone CR) in a shipped text file; the file would hash differently on another platform, which is exactly how 0.1.23's rebuild claim turned out to hold on one machine only
-rcM=3
---- N verdict fingerprint (one line two machines can compare) ---
+
+PROBLEMS (1):
+  - unlisted file present: out_nocrypt.json
+
+RESULT: FAIL
+rc=3
+
+### B check, no cryptography
+$ python check_vectors.py vectors/rollover_vector_set.json --json out_nocrypt.json
+V01  reproducible  reproducible  OK   inclusion and binding verified
+V02  reproducible  reproducible  OK   inclusion and binding verified
+V03  reproducible  reproducible  OK   policy uibc-reg-policy/1.0.0 digest b8c37f1832206782
+V04  reproducible  reproducible  OK   signature verified under archived key snapshot
+V05  not-reproducible not-reproducible OK   no archived public key snapshot for key_id K1
+V06  rejected      rejected      OK   statement policy_digest != audited registration_policy.digest
+V07  rejected      rejected      OK   inclusion path does not reproduce the recorded root
+V08  rejected      rejected      OK   issuer signature does not verify
+V09  untested      untested      OK   no rotation record covers this issuer key
+V10  rejected      rejected      OK   rotation record and audit record disagree on the post-rotation policy
+V11  reproducible  reproducible  OK   inclusion and binding verified
+V12  rejected      rejected      OK   statement policy_digest != audited registration_policy.digest
+
 verdict fingerprint: 66ceafe505f1db5832de7cc5cd02b53b626823e8c7624e62d187903a7d5c1ac9
-rcN=0
---- N2 S4 (two dirs, two hash seeds) ---
+12/12 matched, 0 mismatched
+wrote out_nocrypt.json
+rc=0
+
+### C ed25519 vectors
+$ python test_ed25519.py
+vector 1 PASS
+  vector 1 mutated-message rejected
+  vector 2 PASS
+  vector 2 mutated-message rejected
+  vector 3 PASS
+  vector 3 mutated-message rejected
+  malleability (S>=L) rejected
+fails 0
+rc=0
+
+### D audit, no cryptography
+$ python audit_defects.py
+defect catalogue: 30 entries
+  C1  CLEAN-FAILED package as shipped: rc=3
+  D1  caught      - wg2_d5_coverage_v0.1.json: sha256 fcf3d0647b9e on disk, 68bcea7fbfa2 in manifest
+  D2  caught      - coverage_wg2.py: 4515 bytes on disk, 4514 in manifest
+  D3  caught      - vectors/rollover_vector_set.json: 20781 bytes on disk, 22323 in manifest
+  D4  caught      - wg2_d5_coverage_v0.1.json: 11080 bytes on disk, 11081 in manifest
+  D5  caught      - unlisted file present: notes.txt
+  D6  caught      
+  D7  caught      - gaps.json: 1612 bytes on disk, 2533 in manifest
+  D8  caught      - gaps.json: 2332 bytes on disk, 2533 in manifest
+  D9  caught      - not_part_of_package RUNLOG.txt points outside the declared external record
+  D10 caught      - unlisted file present: out_nocrypt.json
+  D11 caught      - unlisted file present: out_nocrypt.json
+  D12 caught      - unlisted file present: out_nocrypt.json
+  D13 caught-by-digest - not_part_of_package declares GHOST.txt as living in the package, and it is not present here: a
+  D14 caught      - unlisted file present: out_nocrypt.json
+  D15 caught-by-digest - unlisted file present: out_nocrypt.json
+  D16 caught      - missing file: ../08_ledger.json
+  D17 caught      - unlisted file present: out_nocrypt.json
+  D18 caught      - unlisted file present: out_nocrypt.json
+  D19 caught      - unlisted file present: out_nocrypt.json
+  D20 caught      - unlisted file present: out_nocrypt.json
+  D21 caught      - unlisted file present: out_nocrypt.json
+  D22 caught      - claim 'files': the README does not contain 'manifest files: 22'; the prose and the package dis
+  D23 caught      - unlisted file present: out_nocrypt.json
+  D24 caught      - unlisted file present: out_nocrypt.json
+  D25 caught      - unlisted file present: out_nocrypt.json
+  D26 caught      - unlisted file present: out_nocrypt.json
+  D27 caught      - unlisted file present: out_nocrypt.json
+  D28 caught      - unlisted file present: out_nocrypt.json
+  D29 caught      - README.md: CRLF (or a lone CR) in a shipped text file; the file would hash differently on anot
+
+RESULT: FAIL (caught 29/29, clean control FAILED)
+rc=0
+
+### E separation, no cryptography
+$ python test_separation.py
+S1 static: checker does not reference builder
+S2 checker without the builder present: 12/12 matched rc=0
+S3 rebuild byte-identical: yes (b4f33e46f241)
 S4 verdict fingerprint, two dirs and two hash seeds: same (66ceafe505f1)
 S4 cross-machine line: verdict fingerprint: 66ceafe505f1db5832de7cc5cd02b53b626823e8c7624e62d187903a7d5c1ac9
-rcN2=0
+RESULT: PASS
+rc=0
 
-manifest.json sha256: 88c74dd67b81dec0aa1fc2cb02651df01562b52eee9028b8a35c404b3743df11
-package files (manifest): 20
+### F coverage --require remediate,escalate (expected rc=3: registered gap)
+$ python coverage_wg2.py out_nocrypt.json wg2_d5_coverage_v0.1.json --require remediate,escalate
+vectors: 12 | mapping entries: 12
+wg2 counts (all six buckets, zeros included):
+  permit                           5
+  block                            5
+  indeterminate                    1
+  stated absence of a decision     1
+  remediate                        0
+  escalate                         0
+buckets with zero cases: remediate, escalate
+note: RESULT below reflects mapping consistency and any --require you passed; a PASS with the default flags does NOT mean all six states are covered.
+verdict mismatches: 0/12
+required buckets missing: ['remediate', 'escalate']
+
+RESULT: FAIL
+rc=3
+
+### G pack
+$ python pack.py D:\Workbuddy\00-总控台\发布前审查\20261205_ITU_WG2_门禁\_x036\repack_037.zip
+wrote D:\Workbuddy\00-总控台\发布前审查\20261205_ITU_WG2_门禁\_x036\repack_037.zip 57928 bytes 6e3a4590bbfc45df60bb8323bdfa5c11bc992562be0daff2095e4a8679b360ee
+rc=0
+
+H–L run on the stock interpreter, where cryptography is installed
+### H check, with cryptography
+$ python check_vectors.py vectors/rollover_vector_set.json --json out.json
+V01  reproducible  reproducible  OK   inclusion and binding verified
+V02  reproducible  reproducible  OK   inclusion and binding verified
+V03  reproducible  reproducible  OK   policy uibc-reg-policy/1.0.0 digest b8c37f1832206782
+V04  reproducible  reproducible  OK   signature verified under archived key snapshot
+V05  not-reproducible not-reproducible OK   no archived public key snapshot for key_id K1
+V06  rejected      rejected      OK   statement policy_digest != audited registration_policy.digest
+V07  rejected      rejected      OK   inclusion path does not reproduce the recorded root
+V08  rejected      rejected      OK   issuer signature does not verify
+V09  untested      untested      OK   no rotation record covers this issuer key
+V10  rejected      rejected      OK   rotation record and audit record disagree on the post-rotation policy
+V11  reproducible  reproducible  OK   inclusion and binding verified
+V12  rejected      rejected      OK   statement policy_digest != audited registration_policy.digest
+
+verdict fingerprint: 66ceafe505f1db5832de7cc5cd02b53b626823e8c7624e62d187903a7d5c1ac9
+12/12 matched, 0 mismatched
+wrote out.json
+rc=0
+
+### I report
+$ python make_report.py
+wrote claim_report.json: attempted 12, passed 12, failed 0
+rc=0
+
+### J backend line, no cryptography
+$ python -c import re,sys;sys.path.insert(0,r'C:\Users\SZYL\AppData\Local\Temp\nocrypt');import check_vectors as c;print(c.sig_ok.__module__)
+check_vectors
+rc=0
+
+### K backend line, with cryptography
+$ python -c import check_vectors as c;print(c.sig_ok.__module__)
+check_vectors
+rc=0
+
+M the two runs' verdict files
+no cryptography: 3fcb957bc8b2df9be2adfa244e1c9ca6d1b42170d23c40bc9a1fc69e29e15bab
+with cryptography: 21d61ee607919618c26cc84e7ed2bae07dd1d1ab85cc685409354f4e22033ec3
+whole-file identical: False
+differing fields: ['ed25519_backend']
+every field except the backend name identical: True
+fingerprint, both sides: 66ceafe505f1db5832de7cc5cd02b53b626823e8c7624e62d187903a7d5c1ac9
+
+N archive
+d5-fixtures-0.1.27.zip
+sha256 6e3a4590bbfc45df60bb8323bdfa5c11bc992562be0daff2095e4a8679b360ee
