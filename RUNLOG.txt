@@ -1,0 +1,54 @@
+=== 0.1.13 runlog, published copy ===
+This is the file manifest.json points at for its own digest. It is not listed in the package's
+files array, because a log inside the package could not describe the package containing it.
+
+=== 0.1.13 runlog 2026-12-06T00:35:47+08:00 ===
+package: d5-fixtures-0.1.13.zip 33174 B
+12beaf3a3de9c925ae7e10d34f1b885a7f4077e4f57d2cf5633cfa05f1cdf536
+
+--- A validate_manifest (eleven checks) ---
+RESULT: PASS
+rcA=0
+--- B audit_defects (clean control + twelve) ---
+
+RESULT: PASS (caught 12/12, clean control PASS)
+rcB=0
+--- C check_vectors ---
+12/12 matched, 0 mismatched
+rcC=0
+--- D make_report (eqr-conformance-03 §18 fields) ---
+wrote claim_report.json: attempted 12, passed 12, failed 0
+rcD=0
+validator with the report present: RESULT: PASS rc=0
+report keys: profile_id, conformance_claim_level, vector_corpus_sha256, implementation_sha256, runner, environment, execution, independent_reproduction, note
+independent_reproduction=False | attempted=12 passed=12 failed=0
+--- E coverage ---
+RESULT: PASS
+rcE=0
+--- F --require remediate,escalate (expected non-zero) ---
+required buckets missing: ['remediate', 'escalate']
+rcF=3
+--- G cryptography absent (expected 5) ---
+missing dependency: cryptography_absent_xyz
+rcG=5
+--- H one number changed in the manifest (expected 3) ---
+
+rcH=3
+--- I bridge as external record (expected 3) ---
+  - external_record points at the internal bridge, which a third party cannot fetch
+rcI=3
+--- J clean control deleted, digest kept consistent (expected 3) ---
+  - the defect catalogue has no clean control: an auditor that rejects everything would score the same as one that is right
+rcJ=3
+--- K independence claimed, no attestation (expected 3) ---
+  - claim_report says independent_reproduction=true but no attestations/third_party_rerun.json names the third party
+rcK=3
+--- L test_separation (S1 static, S2 without builder, S3 rebuild) ---
+S1 static: checker does not reference builder
+S2 checker without the builder present: 12/12 matched rc=0
+S3 rebuild byte-identical: yes (5bed2d2bc647)
+RESULT: PASS
+rcL=0
+
+manifest.json sha256: 7d36f65c601abe910bc2a57b6e31719c6e5b5e770b2274eb78743a46efbe2d26
+package files (manifest): 15
