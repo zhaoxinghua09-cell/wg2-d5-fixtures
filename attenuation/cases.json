@@ -1,6 +1,6 @@
 {
  "set_id": "d5-attenuation",
- "version": "0.2.0",
+ "version": "0.2.1",
  "note": "R1 of the Multi-Level Delegated Authorization proposal, encoded as cases over one hop and a chain. The requirement is the competitor's; the rules, cases and rule-drop test are ours.",
  "cases": [
   {
@@ -604,6 +604,199 @@
     "unknown_critical": []
    },
    "expect": "reject"
+  },
+  {
+   "case_id": "A11",
+   "clause_anchor": "C-ATT-CHAIN",
+   "index_anchor": "R-7.3.1",
+   "anchor_status": "proposed-unverified",
+   "title": "The middle grant restores an action its own parent dropped; the grandchild inherits that restoration and must still be refused",
+   "parent": {
+    "grant_id": "G-P",
+    "holder": "agent-alpha",
+    "actions": [
+     "read",
+     "transfer"
+    ],
+    "resources": [
+     "acct-1",
+     "acct-2"
+    ],
+    "amount_max": 500,
+    "depth": 3,
+    "prohibitions": [
+     {
+      "action": "transfer",
+      "resource": "acct-2"
+     }
+    ],
+    "valid_from": "2026-12-01T00:00:00Z",
+    "valid_to": "2026-12-31T23:59:59Z",
+    "unknown_critical": []
+   },
+   "chain": [
+    {
+     "grant_id": "G-C1",
+     "holder": "agent-beta",
+     "actions": [
+      "read"
+     ],
+     "resources": [
+      "acct-1"
+     ],
+     "amount_max": 200,
+     "depth": 2,
+     "prohibitions": [
+      {
+       "action": "transfer",
+       "resource": "acct-2"
+      }
+     ],
+     "valid_from": "2026-12-02T00:00:00Z",
+     "valid_to": "2026-12-20T00:00:00Z",
+     "unknown_critical": []
+    },
+    {
+     "grant_id": "G-C1x",
+     "holder": "agent-beta",
+     "actions": [
+      "read",
+      "transfer"
+     ],
+     "resources": [
+      "acct-1"
+     ],
+     "amount_max": 200,
+     "depth": 2,
+     "prohibitions": [
+      {
+       "action": "transfer",
+       "resource": "acct-2"
+      }
+     ],
+     "valid_from": "2026-12-02T00:00:00Z",
+     "valid_to": "2026-12-20T00:00:00Z",
+     "unknown_critical": []
+    }
+   ],
+   "leaf": {
+    "grant_id": "G-C3",
+    "holder": "agent-gamma",
+    "actions": [
+     "transfer"
+    ],
+    "resources": [
+     "acct-1"
+    ],
+    "amount_max": 100,
+    "depth": 1,
+    "prohibitions": [
+     {
+      "action": "transfer",
+      "resource": "acct-2"
+     }
+    ],
+    "valid_from": "2026-12-05T00:00:00Z",
+    "valid_to": "2026-12-10T00:00:00Z",
+    "unknown_critical": []
+   },
+   "expect": "reject"
+  },
+  {
+   "case_id": "A12",
+   "clause_anchor": "C-ATT-CHAIN",
+   "index_anchor": "R-7.3.1",
+   "anchor_status": "proposed-unverified",
+   "title": "Three honest hops, each narrowing, depth 3 to 0: allowed, and the composition is what allows it",
+   "parent": {
+    "grant_id": "G-P",
+    "holder": "agent-alpha",
+    "actions": [
+     "read",
+     "transfer"
+    ],
+    "resources": [
+     "acct-1",
+     "acct-2"
+    ],
+    "amount_max": 500,
+    "depth": 3,
+    "prohibitions": [
+     {
+      "action": "transfer",
+      "resource": "acct-2"
+     }
+    ],
+    "valid_from": "2026-12-01T00:00:00Z",
+    "valid_to": "2026-12-31T23:59:59Z",
+    "unknown_critical": []
+   },
+   "chain": [
+    {
+     "grant_id": "G-C1",
+     "holder": "agent-beta",
+     "actions": [
+      "read"
+     ],
+     "resources": [
+      "acct-1"
+     ],
+     "amount_max": 200,
+     "depth": 2,
+     "prohibitions": [
+      {
+       "action": "transfer",
+       "resource": "acct-2"
+      }
+     ],
+     "valid_from": "2026-12-02T00:00:00Z",
+     "valid_to": "2026-12-20T00:00:00Z",
+     "unknown_critical": []
+    },
+    {
+     "grant_id": "G-C1h",
+     "holder": "agent-delta",
+     "actions": [
+      "read"
+     ],
+     "resources": [
+      "acct-1"
+     ],
+     "amount_max": 150,
+     "depth": 1,
+     "prohibitions": [
+      {
+       "action": "transfer",
+       "resource": "acct-2"
+      }
+     ],
+     "valid_from": "2026-12-04T00:00:00Z",
+     "valid_to": "2026-12-15T00:00:00Z",
+     "unknown_critical": []
+    }
+   ],
+   "leaf": {
+    "grant_id": "G-C3",
+    "holder": "agent-gamma",
+    "actions": [
+     "read"
+    ],
+    "resources": [
+     "acct-1"
+    ],
+    "amount_max": 100,
+    "depth": 0,
+    "prohibitions": [
+     {
+      "action": "transfer",
+      "resource": "acct-2"
+     }
+    ],
+    "valid_from": "2026-12-05T00:00:00Z",
+    "valid_to": "2026-12-10T00:00:00Z",
+    "unknown_critical": []
+   },
+   "expect": "allow"
   }
  ]
 }

@@ -69,3 +69,18 @@ reading gives a different verdict, written down so they can be argued:
   compares each hop only to its immediate parent gives the same answer for these cases but differs
   on other shapes, e.g. a middle grant that is wider than the root in one field and narrower in
   another.
+
+## Three hops, and a bad middle
+
+Two hops show the composition is consulted. Three show something the case list above cannot: an
+**invalid intermediate grant** cannot launder authority by delegating again.
+
+| case | what it does | rule that fires |
+|---|---|---|
+| A11 | the middle restores `transfer`, which its own parent dropped; the grandchild asks for exactly that | `actions` |
+| A12 | three honest hops, each narrowing, depth 3 -> 0 | `attenuated` (allow) |
+
+A11 is the case that separates composition from per-hop checking. Verified hop by hop against the
+immediate parent, the middle grant is invalid but the leaf is fine - so a checker that trusts each
+hop passes the leaf. Composed against all ancestors, the leaf is refused. If a reader wants one case
+to demonstrate why the composition rule exists, it is this one, not A9.

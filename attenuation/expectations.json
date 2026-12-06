@@ -1,5 +1,5 @@
 {
- "version": "0.2.0",
+ "version": "0.2.1",
  "expectations": {
   "A1": {
    "decision": "allow",
@@ -49,6 +49,16 @@
   "A10": {
    "decision": "reject",
    "rule": "resources",
+   "clause_anchor": "C-ATT-CHAIN"
+  },
+  "A11": {
+   "decision": "reject",
+   "rule": "actions",
+   "clause_anchor": "C-ATT-CHAIN"
+  },
+  "A12": {
+   "decision": "allow",
+   "rule": "attenuated",
    "clause_anchor": "C-ATT-CHAIN"
   }
  }

@@ -1,5 +1,5 @@
 {
- "version": "0.2.0",
+ "version": "0.2.1",
  "clauses": {
   "C-ATT-ATTENUATION": {
    "text": "Every child grant authorizes no more than its parent for the same operation and context. A verifier that cannot establish the subset relationship rejects.",
@@ -30,7 +30,7 @@
    "owner": "same, R1 (envelope covers resources and service audiences)"
   },
   "C-ATT-CHAIN": {
-   "text": "Across more than one hop the parent for a comparison is the composed envelope of all ancestors, not the root. Otherwise authority that an intermediate grant witheld is recovered by reaching further down the chain.",
+   "text": "Across more than one hop the parent for a comparison is the composed envelope of all ancestors, not the root. Otherwise authority that an intermediate grant witheld is recovered by reaching further down the chain. A grant that restores what an ancestor withheld is itself invalid; a descendant that inherits the restoration is refused on the composed envelope.",
    "owner": "derived from the same R1; the composition rule is our reading, stated for argument"
   }
  }

@@ -1,7 +1,7 @@
 {
  "artifact": "uibc-rollover-vectors / WG2 D5 fixture subset",
- "version": "0.1.35",
- "generated_at": "2026-12-06T18:05:00+08:00",
+ "version": "0.1.36",
+ "generated_at": "2026-12-06T19:00:00+08:00",
  "spec_ref": {
   "contribution": "FG-TIDA-WG2-004",
   "contribution_version": "0.5",
@@ -16,18 +16,18 @@
   },
   {
    "path": "README.md",
-   "bytes": 30561,
-   "sha256": "890878078438caf5c264559d634990508d51d4a9b2513dd53cbf9cd0ea63111f"
+   "bytes": 31464,
+   "sha256": "04705e625b0775ccc3384cb0f86a6a39abe224256bc30ba40ec3290db240441e"
   },
   {
    "path": "attenuation/README.md",
-   "bytes": 3817,
-   "sha256": "759778d769992ccc5d13f039b7158d6816ac228281a681893b7909ecf7b71d43"
+   "bytes": 4654,
+   "sha256": "c40e13a3192a6ddd3cc2b771e38023a68b7ccdb8291c80072bdb16b7c4821816"
   },
   {
    "path": "attenuation/cases.json",
-   "bytes": 12658,
-   "sha256": "8f29bb50ef98ec14dada5b9df4952499c092a0ccd6ee985a4979700cdd3a7ad5"
+   "bytes": 16559,
+   "sha256": "f00eafc9517d32f07349acf1d1dac9b73f88d87192f21500b07cd62c80cc9f11"
   },
   {
    "path": "attenuation/check_attenuation.py",
@@ -36,13 +36,13 @@
   },
   {
    "path": "attenuation/clauses.json",
-   "bytes": 2086,
-   "sha256": "27cf657ddce33b430c0650bfa26f6fddcccbb8bc65d79349b036af102fa7dba4"
+   "bytes": 2233,
+   "sha256": "77045858f3b6c4a3818f455079cad320df2d56cb90a5c849382b6823578c2aea"
   },
   {
    "path": "attenuation/expectations.json",
-   "bytes": 1046,
-   "sha256": "9393bed2920efc3660f78e6918471433253932c0eee9f487a9004ffcaf96d4f8"
+   "bytes": 1242,
+   "sha256": "eefecb43ca8a9727478bafb2fa9fb087456ea7ae15f563a7757d0f19d45576a2"
   },
   {
    "path": "attenuation/make_manifest.py",
@@ -52,12 +52,12 @@
   {
    "path": "attenuation/manifest.json",
    "bytes": 1127,
-   "sha256": "a9e311fc80872791f000ad4be3399ec757ac14959f91acd26b57c0d5ac3778b8"
+   "sha256": "3c77e4556bff73271d1387745799c2e89be8dd200b5f9e09d122e0d0dc664654"
   },
   {
    "path": "attenuation/verdict_fingerprint.txt",
-   "bytes": 760,
-   "sha256": "31c4fac83ac2d817800b748f838423e09629b644de1722784a1443ae9e6dec83"
+   "bytes": 896,
+   "sha256": "c741c275fd8c826aadb3949e26ec923f5ca85f54620260c0a79ad886b1209327"
   },
   {
    "path": "audit_defects.py",
@@ -246,7 +246,7 @@
   {
    "name": "attn-check",
    "command": "python attenuation/check_attenuation.py",
-   "requires": "stdlib only; ten attenuation cases over seven rules, three of them two-hop, their own fingerprint"
+   "requires": "stdlib only; twelve attenuation cases over seven rules, five of them chained, their own fingerprint"
   },
   {
    "name": "attn-self-test",
@@ -281,7 +281,7 @@
   },
   {
    "dir": "attenuation",
-   "case": "delegation attenuation (10 cases over 7 rules, incl. two-hop chain cases; R1 of the Multi-Level Delegated Authorization proposal)"
+   "case": "delegation attenuation (12 cases over 7 rules; one-, two- and three-hop chains; R1 of the Multi-Level Delegated Authorization proposal)"
   }
  ]
 }

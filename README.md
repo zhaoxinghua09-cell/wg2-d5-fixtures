@@ -402,3 +402,19 @@ control over its own scope, not just over the rules it lists.
 
 Attenuation fingerprint `24fd5f30...` -> `550100c3...`: the cases changed, so the fingerprint must.
 Ten cases, seven rules, eight clauses, three of the cases two-hop.
+
+## 0.1.36 - a bad hop in the middle
+
+A11 exists because two hops do not settle the question. The middle grant in A11 restores `transfer`,
+which its own parent had dropped. Verified hop by hop against the immediate parent, that middle
+grant is invalid but the leaf is fine, so a checker that trusts each hop passes the leaf. Verified
+against the composed envelope of all ancestors, the leaf is refused.
+
+That is the case that separates composition from per-hop checking, and it is the one to hand a
+reader who wants to see why the composition rule exists - not A9, which two hops already catch.
+
+A12 is the counterpart: three honest hops, depth 3 to 0, allowed. It exists so the three-hop
+machinery has a passing case and not only a failing one.
+
+Twelve cases, seven rules, eight clauses. `composition` now flips three cases (A9, A10, A11).
+Attenuation fingerprint moves `550100c3...` -> `2278ff7e...`.
