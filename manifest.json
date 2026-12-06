@@ -1,7 +1,7 @@
 {
  "artifact": "uibc-rollover-vectors / WG2 D5 fixture subset",
- "version": "0.1.43",
- "generated_at": "2026-12-06T17:45:00+08:00",
+ "version": "0.1.44",
+ "generated_at": "2026-12-06T19:10:00+08:00",
  "spec_ref": {
   "contribution": "FG-TIDA-WG2-004",
   "contribution_version": "0.5",
@@ -21,8 +21,8 @@
   },
   {
    "path": "README.md",
-   "bytes": 41484,
-   "sha256": "3c02669f945bac1e0099338d6285f71658bdf96b05cab73a31076bd134a6ad29"
+   "bytes": 42907,
+   "sha256": "aa3f4e037e37a2398a4dceeddbd7a3855d6178d53d4ac910d515f7ab336d3d31"
   },
   {
    "path": "attenuation/README.md",
@@ -76,8 +76,8 @@
   },
   {
    "path": "build_vectors.py",
-   "bytes": 8838,
-   "sha256": "4a9bfb490ac5ef3aa06310344aa9d06f6ff0d0b23afafed2b366b51b5dcf3577"
+   "bytes": 8913,
+   "sha256": "cb77bd2cc8db067403c627279c2e9b4988648d964feb24be4ff429ee42b3235b"
   },
   {
    "path": "check_claims.py",
@@ -116,8 +116,8 @@
   },
   {
    "path": "ed25519_pure.py",
-   "bytes": 2972,
-   "sha256": "ec259e64d29e1f43bd486a30169db16d5f116811b78b6ef50cff2e62c1c53306"
+   "bytes": 4948,
+   "sha256": "fce6ca1d44422926d00a0f8faadbc7e1d528d1cf6801e1df717b45774b25b9da"
   },
   {
    "path": "ext-seven/second_opinion_ext.py",
@@ -181,8 +181,8 @@
   },
   {
    "path": "test_ed25519.py",
-   "bytes": 2091,
-   "sha256": "deac39b3311775e492fab7ecd4907e3b29d5ef43d3d17c924c640ff873f181ec"
+   "bytes": 3461,
+   "sha256": "eedfbb940507629c0edb98355af571d8dcb4fc229239b003c866f50316deee45"
   },
   {
    "path": "test_separation.py",

@@ -7,12 +7,12 @@ import hashlib, json, os, sys
 try:
     from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
     from cryptography.hazmat.primitives import serialization
-except ImportError as _e:
-    import sys as _s
-    _s.stderr.write("missing dependency: %s\n" % _e.name)
-    _s.stderr.write("this command needs the third-party package 'cryptography'; "
-                    "the manifest entry_points record it under requires\n")
-    _s.exit(5)
+    _BACKEND = "cryptography"
+except ImportError:
+    Ed25519PrivateKey = None
+    _BACKEND = "ed25519_pure (standard library only)"
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import ed25519_pure
 
 
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "vectors")
@@ -28,7 +28,11 @@ def sha(b):
 
 
 def keypair(seed):
-    sk = Ed25519PrivateKey.from_private_bytes(hashlib.sha256(seed.encode()).digest())
+    raw = hashlib.sha256(seed.encode()).digest()
+    if Ed25519PrivateKey is None:
+        sk = ed25519_pure.Signer(raw)
+        return sk, sk.public_bytes().hex()
+    sk = Ed25519PrivateKey.from_private_bytes(raw)
     pub = sk.public_key().public_bytes(serialization.Encoding.Raw, serialization.PublicFormat.Raw)
     return sk, pub.hex()
 

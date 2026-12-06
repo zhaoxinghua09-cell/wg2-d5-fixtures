@@ -1,10 +1,17 @@
-"""Ed25519 signature verification, pure Python, no third-party packages.
+"""Ed25519 signing and verification, pure Python, no third-party packages.
 
-RFC 8032 section 5.1.7 verification, written out so that the fixture package can
-be checked on a machine that has no `cryptography` installed. It verifies only;
-it does not sign, and it does not claim to be constant time. For a checker whose
-job is to reject a forged signature, that is the right trade: a slow verifier
-that always gives the same answer beats a fast one that is not installed.
+RFC 8032 sections 5.1.5, 5.1.6 and 5.1.7 written out, so that the fixture package can be
+checked *and rebuilt* on a machine that has no `cryptography` installed. Verification came
+first (0.1.27); signing followed in 0.1.44 because `build_vectors.py` still exited 5 without
+the library while the README said "no third-party packages".
+
+Signing here is deterministic - RFC 8032 derives the nonce from the key and the message, so the
+same seed and message give the same 64 bytes on every machine and every backend. That is what
+lets a rebuild be compared byte for byte rather than merely checked.
+
+It is not constant time, and it is not a general-purpose crypto library: it signs the fixture
+keys this package owns. A verifier that is slow but always answers beats one that is fast and
+not installed; the same trade applies to the signer that produces the vectors it verifies.
 
 Checked against RFC 8032 section 7.1 test vectors by test_ed25519.py.
 """
@@ -91,6 +98,57 @@ def _decode_point(b):
     if x is None:
         return None
     return (x, y, 1, x * y % P)
+
+
+def _encode_point(Pt):
+    X, Y, Z, _ = Pt
+    zi = _inv(Z)
+    x, y = X * zi % P, Y * zi % P
+    b = bytearray(y.to_bytes(32, "little"))
+    b[31] |= (x & 1) << 7
+    return bytes(b)
+
+
+def public_key(seed):
+    """Derive the 32-byte public key from a 32-byte private seed (RFC 8032 5.1.5)."""
+    if len(seed) != 32:
+        raise ValueError("seed must be 32 bytes")
+    h = hashlib.sha512(seed).digest()
+    a = int.from_bytes(h[:32], "little")
+    a &= (1 << 254) - 8
+    a |= 1 << 254
+    return _encode_point(_mul(a, G))
+
+
+def sign(seed, message):
+    """Sign `message` with a 32-byte seed (RFC 8032 5.1.6). Deterministic: same input, same bytes."""
+    if len(seed) != 32:
+        raise ValueError("seed must be 32 bytes")
+    h = hashlib.sha512(seed).digest()
+    a = int.from_bytes(h[:32], "little")
+    a &= (1 << 254) - 8
+    a |= 1 << 254
+    prefix = h[32:]
+    pub = _encode_point(_mul(a, G))
+    r = int.from_bytes(hashlib.sha512(prefix + message).digest(), "little") % L
+    Rs = _encode_point(_mul(r, G))
+    k = int.from_bytes(hashlib.sha512(Rs + pub + message).digest(), "little") % L
+    S = (r + k * a) % L
+    return Rs + S.to_bytes(32, "little")
+
+
+class Signer:
+    """Same four calls the `cryptography` object offers, so callers need no branch."""
+
+    def __init__(self, seed):
+        self.seed = seed
+        self.public = public_key(seed)
+
+    def public_bytes(self):
+        return self.public
+
+    def sign(self, message):
+        return sign(self.seed, message)
 
 
 def verify(public_key, signature, message):

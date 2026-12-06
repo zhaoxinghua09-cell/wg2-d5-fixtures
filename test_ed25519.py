@@ -46,5 +46,31 @@ ok3 = E.verify(bytes.fromhex(pk), bytes(s_hi), bytes.fromhex(msg))
 print("  malleability (S>=L) %s" % ("rejected" if not ok3 else "ACCEPTED (wrong)"))
 fails += 0 if not ok3 else 1
 
+# RFC 8032 7.1: the seeds that produce the vectors above. Signing is deterministic, so the
+# signature bytes must match exactly - not merely verify.
+SEEDS = [
+    ("9d61b19deffd5a60ba844af492ec2cc44449c5697b326919703bac031cae7f60", "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a"),
+    ("4ccd089b28ff96da9db6c346ec114e0f5b8a319f35aba624da8cf6ed4fb8a6fb", "3d4017c3e843895a92b70aa74d1b7ebc9c982ccf2ec4968cc0cd55f12af4660c"),
+    ("c5aa8df43f9f837bedb7442f31dcb7b166d38535076f094b85ce3a2e0b4458f7", "fc51cd8e6218a1a38da47ed00230f0580816ed13ba3303ac5deb911548908025"),
+]
+
+for i, (seed, pk_expect) in enumerate(SEEDS, 1):
+    pk, msg, sig = VECTORS[i - 1]
+    got_pub = E.public_key(bytes.fromhex(seed)).hex()
+    okp = got_pub == pk_expect
+    print("  seed %d public key %s" % (i, "PASS" if okp else "FAIL"))
+    fails += 0 if okp else 1
+
+    got_sig = E.sign(bytes.fromhex(seed), bytes.fromhex(msg)).hex()
+    oks = got_sig == sig
+    print("  seed %d signature byte-for-byte %s" % (i, "PASS" if oks else "FAIL"))
+    fails += 0 if oks else 1
+
+# signing is deterministic: the same inputs twice must give the same 64 bytes
+seed = bytes.fromhex(SEEDS[1][0])
+a, b = E.sign(seed, b"determinism"), E.sign(seed, b"determinism")
+print("  deterministic re-sign %s" % ("PASS" if a == b == E.sign(seed, b"determinism") else "FAIL"))
+fails += 0 if a == b else 1
+
 print("fails", fails)
 sys.exit(0 if fails == 0 else 1)
