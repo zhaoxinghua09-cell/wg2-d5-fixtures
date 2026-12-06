@@ -51,7 +51,7 @@ def build():
     for rel in listed():
         files[rel] = {"bytes": os.path.getsize(os.path.join(HERE, rel)),
                       "sha256": sha(os.path.join(HERE, rel))}
-    man = {"set_id": "wg2-d5-attenuation", "version": "0.1.0",
+    man = {"set_id": "wg2-d5-attenuation", "version": "0.2.0",
            "coverage": "every file in this directory except manifest.json",
            "text_newlines": "LF only; the parent package's audit checks every file for CR",
            "total_bytes": sum(v["bytes"] for v in files.values()), "files": files}

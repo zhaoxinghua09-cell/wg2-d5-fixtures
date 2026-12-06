@@ -1,9 +1,9 @@
-"""Attenuation checker: R1 as a decision procedure with six rules, each shown to be load-bearing.
+"""Attenuation checker: R1 as a decision procedure, over one hop and over a chain.
 
 Rules run in a fixed order and each names itself in the verdict, so a rejection says which rule
-fired rather than only that something failed. `--self-test` deletes one rule at a time and requires
-some case to flip: a rule that can be removed without changing any verdict is not a rule, it is a
-comment.
+fired rather than only that something failed. `--self-test` deletes one rule at a time - including
+the composition rule itself - and requires some case to flip: a rule that can be removed without
+changing a verdict is not a rule, it is a comment.
 """
 import argparse
 import hashlib
@@ -12,31 +12,59 @@ import os
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-RULES = ["unknown_critical", "depth", "actions", "resources", "amount", "prohibition"]
+RULES = ["unknown_critical", "depth", "actions", "resources", "amount", "prohibition", "composition"]
 
 
 def load(name):
     return json.loads(open(os.path.join(HERE, name), "rb").read().decode("utf-8"))
 
 
-def ts(s):
-    return s
+def compose(chain, root):
+    """Fold the ancestors into one envelope: intersection of what each permits, union of what each
+    forbids, tightest amount, tightest window. This is the object a grandchild must be compared to."""
+    env = dict(root)
+    env["prohibitions"] = list(root.get("prohibitions", []))
+    for step in chain:
+        env["actions"] = [a for a in env["actions"] if a in step["actions"]]
+        env["resources"] = [r for r in env["resources"] if r in step["resources"]]
+        env["amount_max"] = min(env["amount_max"], step["amount_max"])
+        env["depth"] = min(env["depth"], step["depth"])
+        env["valid_from"] = max(env["valid_from"], step["valid_from"])
+        env["valid_to"] = min(env["valid_to"], step["valid_to"])
+        for p in step.get("prohibitions", []):
+            if p not in env["prohibitions"]:
+                env["prohibitions"].append(p)
+        env["unknown_critical"] = env.get("unknown_critical", []) + step.get("unknown_critical", [])
+    return env
 
 
-def derive(parent, ch, skip=()):
+def envelope_of(case, skip=()):
+    """The parent a case is judged against: the root when there is no chain, the composition otherwise."""
+    if "chain" not in case:
+        return case["parent"]
+    if "composition" in skip:
+        return case["parent"]
+    return compose(case["chain"], case["parent"])
+
+
+def subject_of(case):
+    return case["leaf"] if "chain" in case else case["child"]
+
+
+def derive(case, skip=()):
     """Return (decision, rule). First failing rule wins; order is part of the answer."""
-    if "unknown_critical" not in skip and ch.get("unknown_critical"):
+    parent = envelope_of(case, skip)
+    ch = subject_of(case)
+    if "unknown_critical" not in skip and (ch.get("unknown_critical") or parent.get("unknown_critical")):
         return "reject", "unknown_critical"
     if "depth" not in skip:
         if not isinstance(ch.get("depth"), int) or ch["depth"] >= parent["depth"] or ch["depth"] < 0:
             return "reject", "depth"
     if "actions" not in skip:
-        extra = [a for a in ch.get("actions", []) if a not in parent["actions"]]
-        if extra:
+        if [a for a in ch.get("actions", []) if a not in parent["actions"]]:
             return "reject", "actions"
     if "resources" not in skip:
-        extra = [r for r in ch.get("resources", []) if r not in parent["resources"]]
-        if extra:
+        if [r for r in ch.get("resources", []) if r not in parent["resources"]]:
             return "reject", "resources"
     if "amount" not in skip:
         if not isinstance(ch.get("amount_max"), int) or ch["amount_max"] > parent["amount_max"]:
@@ -54,7 +82,7 @@ def derive(parent, ch, skip=()):
 def fingerprint(cases):
     lines = []
     for c in cases:
-        d, r = derive(c["parent"], c["child"])
+        d, r = derive(c)
         lines.append("%s|%s|%s" % (c["case_id"], d, r))
     lines.sort()
     return hashlib.sha256("\n".join(lines).encode()).hexdigest()
@@ -65,20 +93,30 @@ def check_structure(cases, clauses, expectations):
     ids = [c["case_id"] for c in cases]
     if len(set(ids)) != len(ids):
         errs.append("duplicate case ids")
+    keys = ("actions", "resources", "amount_max", "depth", "prohibitions", "valid_from", "valid_to")
     for c in cases:
         if c["clause_anchor"] not in clauses:
             errs.append("%s: clause %s not declared" % (c["case_id"], c["clause_anchor"]))
-        if c["expect"] not in ("allow", "reject"):
+        if c.get("expect") not in ("allow", "reject"):
             errs.append("%s: expect must be allow or reject" % c["case_id"])
-        for k in ("actions", "resources", "amount_max", "depth", "prohibitions", "valid_from", "valid_to"):
-            if k not in c["parent"] or k not in c["child"]:
-                errs.append("%s: envelope missing %s" % (c["case_id"], k))
-        blob = json.dumps({k: v for k, v in c.items() if k not in ("expect",)},
-                          ensure_ascii=False)
+        envs = [c["parent"]] + list(c.get("chain", []))
+        if "chain" in c:
+            envs.append(c["leaf"])
+        elif "leaf" in c:
+            errs.append("%s: leaf without a chain" % c["case_id"])
+        else:
+            envs.append(c["child"])
+        for e in envs:
+            for k in keys:
+                if k not in e:
+                    errs.append("%s: envelope missing %s" % (c["case_id"], k))
+        blob = json.dumps({k: v for k, v in c.items() if k != "expect"}, ensure_ascii=False)
         if '"expect"' in blob or '"decision"' in blob:
             errs.append("%s: input carries its own answer" % c["case_id"])
     if len({c["clause_anchor"] for c in cases}) < 4:
-        errs.append("fewer than four distinct clause anchors: the cases cannot be separating one rule from another")
+        errs.append("fewer than four distinct clause anchors: rules cannot be separated")
+    if not any("chain" in c for c in cases):
+        errs.append("no chained case: the multi-level property is asserted, not tested")
     for cid in ids:
         if cid not in expectations:
             errs.append("%s: no expectation entry" % cid)
@@ -86,13 +124,14 @@ def check_structure(cases, clauses, expectations):
 
 
 def main():
-    ap = argparse.ArgumentParser(description="Attenuation family: R1 as six rules, six cases")
+    ap = argparse.ArgumentParser(description="Attenuation family: R1 over one hop and over a chain")
     ap.add_argument("--self-test", action="store_true",
-                    help="drop one rule at a time; every rule must change at least one verdict")
+                    help="drop one rule at a time (including composition); each must change a verdict")
     ap.add_argument("--fingerprint", action="store_true")
     a = ap.parse_args()
 
-    cases = load("cases.json")["cases"]
+    data = load("cases.json")
+    cases = data["cases"]
     clauses = load("clauses.json")["clauses"]
     exp = load("expectations.json")["expectations"]
 
@@ -105,12 +144,14 @@ def main():
 
     bad = 0
     for c in cases:
-        d, r = derive(c["parent"], c["child"])
+        d, r = derive(c)
         e = exp[c["case_id"]]
         ok = d == e["decision"] and r == e["rule"]
         bad += 0 if ok else 1
-        print("  %-3s %-6s rule=%-16s clause=%s %s" %
-              (c["case_id"], d, r, c["clause_anchor"], "" if ok else "MISMATCH wants %s/%s" % (e["decision"], e["rule"])))
+        hops = 1 + len(c.get("chain", []))
+        print("  %-4s %-6s rule=%-16s clause=%-16s hops=%d %s" %
+              (c["case_id"], d, r, c["clause_anchor"], hops,
+               "" if ok else "MISMATCH wants %s/%s" % (e["decision"], e["rule"])))
 
     print("  fingerprint: %s" % fingerprint(cases))
     if a.fingerprint:
@@ -120,20 +161,21 @@ def main():
         print("  -- rule drop --")
         dead = []
         for rule in RULES:
-            flipped = 0
+            flipped = []
             for c in cases:
-                d0, _ = derive(c["parent"], c["child"])
-                d1, _ = derive(c["parent"], c["child"], skip=(rule,))
+                d0, _ = derive(c)
+                d1, _ = derive(c, skip=(rule,))
                 if d0 != d1:
-                    flipped += 1
-            print("  %-16s flips %d case(s)%s" % (rule, flipped, "" if flipped else "  <- decorative"))
+                    flipped.append(c["case_id"])
+            print("  %-16s flips %d case(s)%s" %
+                  (rule, len(flipped), ("  " + ",".join(flipped)) if flipped else "  <- decorative"))
             if not flipped:
                 dead.append(rule)
         if dead:
             print("DEAD RULES: %s" % ", ".join(dead))
             print("RESULT: FAIL")
             return 1
-        print("  clean control: all six rules load-bearing")
+        print("  clean control: all %d rules load-bearing" % len(RULES))
 
     print("RESULT: %s (%d/%d matched)" % ("PASS" if not bad else "FAIL", len(cases) - bad, len(cases)))
     return 0 if not bad else 1

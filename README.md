@@ -377,3 +377,28 @@ Attenuation fingerprint `24fd5f30...`; main twelve, pair and ext untouched.
 Also corrected: the `ext-check` entry still said "eight extension cases" after 0.1.33 made it
 nine. The linter did not catch it because it does not read prose in `requires`; `check_claims.py`
 does now, which is why it is a separate line in this version rather than a silent edit.
+
+## 0.1.35 - the chain
+
+0.1.34 put R1 into cases, one hop at a time. The proposal that states R1 calls itself *multi-level*,
+and one hop is where a checker can be confidently wrong: a grandchild can satisfy every rule
+against the root while exceeding what its own parent granted. Twelve of the last twenty-four hours
+were spent finding that our set had no chain at all; leaving the checker single-step would have
+been the same mistake one layer down.
+
+So the parent of a grandchild is now the **composed** envelope of its ancestors - intersection of
+what each permits, union of what each forbids, tightest amount and window:
+
+- **A8** a properly narrowed grandchild (100, `acct-1`, depth 1) is allowed.
+- **A9** the grandchild asks for 300: above its parent's 200, below the root's 500.
+- **A10** the grandchild reaches `acct-2`, which its parent withheld but the root covers.
+
+A9 and A10 pass every check run against the root. That is the whole argument: without composition,
+an intermediate grant's restriction is recoverable by delegating one more hop.
+
+`--self-test` gained a seventh entry, `composition`, and it flips A9 and A10. A rule-drop list that
+skipped it would have passed while testing nothing about chains - so the self-test counts as a
+control over its own scope, not just over the rules it lists.
+
+Attenuation fingerprint `24fd5f30...` -> `550100c3...`: the cases changed, so the fingerprint must.
+Ten cases, seven rules, eight clauses, three of the cases two-hop.

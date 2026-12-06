@@ -1,5 +1,5 @@
 {
- "version": "0.1.0",
+ "version": "0.2.0",
  "clauses": {
   "C-ATT-ATTENUATION": {
    "text": "Every child grant authorizes no more than its parent for the same operation and context. A verifier that cannot establish the subset relationship rejects.",
@@ -17,10 +17,6 @@
    "text": "An inherited prohibition survives narrowing: a narrower positive permission list does not erase it.",
    "owner": "same, R1 ('shall not erase an inherited prohibition')"
   },
-  "C-ATT-RESOURCES": {
-   "text": "The child's resource set is a subset of the parent's; a resource outside the parent's coverage is not attenuated into existence.",
-   "owner": "same, R1 (envelope covers resources and service audiences)"
-  },
   "C-ATT-CRITICAL": {
    "text": "An unknown constraint marked critical causes rejection. Only constraints the verifier understands are treated as absent.",
    "owner": "same, R1 ('reject unknown critical constraints ... or a subset it cannot establish')"
@@ -28,6 +24,14 @@
   "C-ATT-DEPTH": {
    "text": "Remaining permitted depth decreases at each step; a step that does not decrease it is not a step.",
    "owner": "same, R1 ('remaining permitted depth shall decrease at each delegation step')"
+  },
+  "C-ATT-RESOURCES": {
+   "text": "The child's resource set is a subset of the parent's; a resource outside the parent's coverage is not attenuated into existence.",
+   "owner": "same, R1 (envelope covers resources and service audiences)"
+  },
+  "C-ATT-CHAIN": {
+   "text": "Across more than one hop the parent for a comparison is the composed envelope of all ancestors, not the root. Otherwise authority that an intermediate grant witheld is recovered by reaching further down the chain.",
+   "owner": "derived from the same R1; the composition rule is our reading, stated for argument"
   }
  }
 }

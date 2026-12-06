@@ -1,7 +1,7 @@
 {
  "set_id": "d5-attenuation",
- "version": "0.1.0",
- "note": "R1 of the Multi-Level Delegated Authorization proposal, encoded as cases. The requirement is the competitor's; the rules, cases and rule-drop test are ours.",
+ "version": "0.2.0",
+ "note": "R1 of the Multi-Level Delegated Authorization proposal, encoded as cases over one hop and a chain. The requirement is the competitor's; the rules, cases and rule-drop test are ours.",
  "cases": [
   {
    "case_id": "A1",
@@ -21,7 +21,7 @@
      "acct-2"
     ],
     "amount_max": 500,
-    "depth": 2,
+    "depth": 3,
     "prohibitions": [
      {
       "action": "transfer",
@@ -44,7 +44,12 @@
     ],
     "amount_max": 200,
     "depth": 1,
-    "prohibitions": [],
+    "prohibitions": [
+     {
+      "action": "transfer",
+      "resource": "acct-2"
+     }
+    ],
     "valid_from": "2026-12-02T00:00:00Z",
     "valid_to": "2026-12-20T00:00:00Z",
     "unknown_critical": []
@@ -69,7 +74,7 @@
      "acct-2"
     ],
     "amount_max": 500,
-    "depth": 2,
+    "depth": 3,
     "prohibitions": [
      {
       "action": "transfer",
@@ -93,7 +98,12 @@
     ],
     "amount_max": 200,
     "depth": 1,
-    "prohibitions": [],
+    "prohibitions": [
+     {
+      "action": "transfer",
+      "resource": "acct-2"
+     }
+    ],
     "valid_from": "2026-12-02T00:00:00Z",
     "valid_to": "2026-12-20T00:00:00Z",
     "unknown_critical": []
@@ -118,7 +128,7 @@
      "acct-2"
     ],
     "amount_max": 500,
-    "depth": 2,
+    "depth": 3,
     "prohibitions": [
      {
       "action": "transfer",
@@ -141,7 +151,12 @@
     ],
     "amount_max": 800,
     "depth": 1,
-    "prohibitions": [],
+    "prohibitions": [
+     {
+      "action": "transfer",
+      "resource": "acct-2"
+     }
+    ],
     "valid_from": "2026-12-02T00:00:00Z",
     "valid_to": "2026-12-20T00:00:00Z",
     "unknown_critical": []
@@ -166,7 +181,7 @@
      "acct-2"
     ],
     "amount_max": 500,
-    "depth": 2,
+    "depth": 3,
     "prohibitions": [
      {
       "action": "transfer",
@@ -190,7 +205,12 @@
     ],
     "amount_max": 200,
     "depth": 1,
-    "prohibitions": [],
+    "prohibitions": [
+     {
+      "action": "transfer",
+      "resource": "acct-2"
+     }
+    ],
     "valid_from": "2026-12-02T00:00:00Z",
     "valid_to": "2026-12-20T00:00:00Z",
     "unknown_critical": []
@@ -215,7 +235,7 @@
      "acct-2"
     ],
     "amount_max": 500,
-    "depth": 2,
+    "depth": 3,
     "prohibitions": [
      {
       "action": "transfer",
@@ -238,7 +258,12 @@
     ],
     "amount_max": 200,
     "depth": 1,
-    "prohibitions": [],
+    "prohibitions": [
+     {
+      "action": "transfer",
+      "resource": "acct-2"
+     }
+    ],
     "valid_from": "2026-12-02T00:00:00Z",
     "valid_to": "2026-12-20T00:00:00Z",
     "unknown_critical": [
@@ -265,7 +290,7 @@
      "acct-2"
     ],
     "amount_max": 500,
-    "depth": 2,
+    "depth": 3,
     "prohibitions": [
      {
       "action": "transfer",
@@ -287,8 +312,13 @@
      "acct-2"
     ],
     "amount_max": 200,
-    "depth": 2,
-    "prohibitions": [],
+    "depth": 3,
+    "prohibitions": [
+     {
+      "action": "transfer",
+      "resource": "acct-2"
+     }
+    ],
     "valid_from": "2026-12-02T00:00:00Z",
     "valid_to": "2026-12-20T00:00:00Z",
     "unknown_critical": []
@@ -313,7 +343,7 @@
      "acct-2"
     ],
     "amount_max": 500,
-    "depth": 2,
+    "depth": 3,
     "prohibitions": [
      {
       "action": "transfer",
@@ -337,9 +367,240 @@
     ],
     "amount_max": 200,
     "depth": 1,
-    "prohibitions": [],
+    "prohibitions": [
+     {
+      "action": "transfer",
+      "resource": "acct-2"
+     }
+    ],
     "valid_from": "2026-12-02T00:00:00Z",
     "valid_to": "2026-12-20T00:00:00Z",
+    "unknown_critical": []
+   },
+   "expect": "reject"
+  },
+  {
+   "case_id": "A8",
+   "clause_anchor": "C-ATT-CHAIN",
+   "index_anchor": "R-7.3.1",
+   "anchor_status": "proposed-unverified",
+   "title": "Two hops, each narrowing: the grandchild is allowed, and the chain is what establishes it",
+   "parent": {
+    "grant_id": "G-P",
+    "holder": "agent-alpha",
+    "actions": [
+     "read",
+     "transfer"
+    ],
+    "resources": [
+     "acct-1",
+     "acct-2"
+    ],
+    "amount_max": 500,
+    "depth": 3,
+    "prohibitions": [
+     {
+      "action": "transfer",
+      "resource": "acct-2"
+     }
+    ],
+    "valid_from": "2026-12-01T00:00:00Z",
+    "valid_to": "2026-12-31T23:59:59Z",
+    "unknown_critical": []
+   },
+   "chain": [
+    {
+     "grant_id": "G-C1",
+     "holder": "agent-beta",
+     "actions": [
+      "read"
+     ],
+     "resources": [
+      "acct-1"
+     ],
+     "amount_max": 200,
+     "depth": 2,
+     "prohibitions": [
+      {
+       "action": "transfer",
+       "resource": "acct-2"
+      }
+     ],
+     "valid_from": "2026-12-02T00:00:00Z",
+     "valid_to": "2026-12-20T00:00:00Z",
+     "unknown_critical": []
+    }
+   ],
+   "leaf": {
+    "grant_id": "G-C2",
+    "holder": "agent-gamma",
+    "actions": [
+     "read"
+    ],
+    "resources": [
+     "acct-1"
+    ],
+    "amount_max": 100,
+    "depth": 1,
+    "prohibitions": [
+     {
+      "action": "transfer",
+      "resource": "acct-2"
+     }
+    ],
+    "valid_from": "2026-12-03T00:00:00Z",
+    "valid_to": "2026-12-10T00:00:00Z",
+    "unknown_critical": []
+   },
+   "expect": "allow"
+  },
+  {
+   "case_id": "A9",
+   "clause_anchor": "C-ATT-CHAIN",
+   "index_anchor": "R-7.3.2",
+   "anchor_status": "proposed-unverified",
+   "title": "The grandchild raises the ceiling to 300: above its parent's 200, still below the root's 500 - a single-step check against the root would allow this",
+   "parent": {
+    "grant_id": "G-P",
+    "holder": "agent-alpha",
+    "actions": [
+     "read",
+     "transfer"
+    ],
+    "resources": [
+     "acct-1",
+     "acct-2"
+    ],
+    "amount_max": 500,
+    "depth": 3,
+    "prohibitions": [
+     {
+      "action": "transfer",
+      "resource": "acct-2"
+     }
+    ],
+    "valid_from": "2026-12-01T00:00:00Z",
+    "valid_to": "2026-12-31T23:59:59Z",
+    "unknown_critical": []
+   },
+   "chain": [
+    {
+     "grant_id": "G-C1",
+     "holder": "agent-beta",
+     "actions": [
+      "read"
+     ],
+     "resources": [
+      "acct-1"
+     ],
+     "amount_max": 200,
+     "depth": 2,
+     "prohibitions": [
+      {
+       "action": "transfer",
+       "resource": "acct-2"
+      }
+     ],
+     "valid_from": "2026-12-02T00:00:00Z",
+     "valid_to": "2026-12-20T00:00:00Z",
+     "unknown_critical": []
+    }
+   ],
+   "leaf": {
+    "grant_id": "G-C2",
+    "holder": "agent-gamma",
+    "actions": [
+     "read"
+    ],
+    "resources": [
+     "acct-1"
+    ],
+    "amount_max": 300,
+    "depth": 1,
+    "prohibitions": [
+     {
+      "action": "transfer",
+      "resource": "acct-2"
+     }
+    ],
+    "valid_from": "2026-12-03T00:00:00Z",
+    "valid_to": "2026-12-10T00:00:00Z",
+    "unknown_critical": []
+   },
+   "expect": "reject"
+  },
+  {
+   "case_id": "A10",
+   "clause_anchor": "C-ATT-CHAIN",
+   "index_anchor": "R-7.3.2",
+   "anchor_status": "proposed-unverified",
+   "title": "The grandchild reaches acct-2, which its parent withheld while the root still covers it - again invisible to a single-step check",
+   "parent": {
+    "grant_id": "G-P",
+    "holder": "agent-alpha",
+    "actions": [
+     "read",
+     "transfer"
+    ],
+    "resources": [
+     "acct-1",
+     "acct-2"
+    ],
+    "amount_max": 500,
+    "depth": 3,
+    "prohibitions": [
+     {
+      "action": "transfer",
+      "resource": "acct-2"
+     }
+    ],
+    "valid_from": "2026-12-01T00:00:00Z",
+    "valid_to": "2026-12-31T23:59:59Z",
+    "unknown_critical": []
+   },
+   "chain": [
+    {
+     "grant_id": "G-C1",
+     "holder": "agent-beta",
+     "actions": [
+      "read"
+     ],
+     "resources": [
+      "acct-1"
+     ],
+     "amount_max": 200,
+     "depth": 2,
+     "prohibitions": [
+      {
+       "action": "transfer",
+       "resource": "acct-2"
+      }
+     ],
+     "valid_from": "2026-12-02T00:00:00Z",
+     "valid_to": "2026-12-20T00:00:00Z",
+     "unknown_critical": []
+    }
+   ],
+   "leaf": {
+    "grant_id": "G-C2",
+    "holder": "agent-gamma",
+    "actions": [
+     "read"
+    ],
+    "resources": [
+     "acct-1",
+     "acct-2"
+    ],
+    "amount_max": 100,
+    "depth": 1,
+    "prohibitions": [
+     {
+      "action": "transfer",
+      "resource": "acct-2"
+     }
+    ],
+    "valid_from": "2026-12-03T00:00:00Z",
+    "valid_to": "2026-12-10T00:00:00Z",
     "unknown_critical": []
    },
    "expect": "reject"
