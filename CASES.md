@@ -8,18 +8,18 @@ the two disagree.
 
 | id | clause | what it asserts | expected |
 |---|---|---|---|
-| `V01` | — (none) | rotation前后的包含性：S-0001 在原树可验包含 | reproducible |
-| `V02` | — (none) | 轮换后日志继续增长：旧回执仍可验包含 | reproducible |
-| `V03` | — (none) | 轮换后审计员能指出当时使用的策略版本 | reproducible |
-| `V04` | — (none) | 轮换后重放签发者认证检查（密钥快照在档） | reproducible |
-| `V05` | — (none) | 轮换后无密钥快照：必须报不可复现，不得静默通过 | not-reproducible |
-| `V06` | — (none) | 伪造策略摘要（声称 1.0.0 但摘要为 2.0.0） | rejected |
-| `V07` | — (none) | 回执包含路径被篡改 | rejected |
-| `V08` | — (none) | 签发者签名由未登记密钥生成（包含性本身成立，只有签名这一关应拦下） | rejected |
-| `V09` | — (none) | 轮换记录缺失：该时段判为 untested，不得判 pass | untested |
-| `V10` | — (none) | 轮换记录与审计记录策略不一致 | rejected |
-| `V11` | — (none) | S-0002 在轮换后策略 2.0.0 下注册，可验 | reproducible |
-| `V12` | — (none) | 策略对象被改一个字节，摘要即不同（绑定有效性） | rejected |
+| `V01` | — (none) | inclusion across rotation: S-0001 verifies against the original tree | reproducible |
+| `V02` | — (none) | log keeps growing after rotation; the old receipt still verifies inclusion | reproducible |
+| `V03` | — (none) | after rotation the auditor can name the policy version in force | reproducible |
+| `V04` | — (none) | after rotation, replay issuer authentication (key snapshot on file) | reproducible |
+| `V05` | — (none) | after rotation with no key snapshot: must report not reproducible, never pass silently | not-reproducible |
+| `V06` | — (none) | forged policy digest (claims 1.0.0, digest is 2.0.0) | rejected |
+| `V07` | — (none) | the receipt's inclusion path is tampered with | rejected |
+| `V08` | — (none) | issuer signature made with an unregistered key (inclusion itself holds; only the signature check should stop it) | rejected |
+| `V09` | — (none) | rotation record missing: that period is untested, never a pass | untested |
+| `V10` | — (none) | rotation record and audit record disagree on the policy | rejected |
+| `V11` | — (none) | S-0002 registered under policy 2.0.0 after rotation; verifies | reproducible |
+| `V12` | — (none) | change one byte of the policy object and the digest changes (binding is effective) | rejected |
 
 ## pair-revocation (4 cases)
 

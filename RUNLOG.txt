@@ -1,15 +1,15 @@
-d5-fixtures 0.1.46 run log
-recorded 2026-12-06T11:33+0800
+d5-fixtures 0.1.50 run log
+recorded 2026-12-06T11:54+0800
 package root: this directory
-manifest.json sha256: ac07173c3c23b638a45d2321701e3e10fbf6c3ce92cbd3811e1565556d12eb8f
+manifest.json sha256: e88e00b18f2dc8b2b656c762fa61d15432c6378c999ab43fd3797a31cb563bd4
 manifest.json is deliberately not listed in its own files array; this line is its record.
 
 ### $ d5_lint.py . --run --twice
-d5_lint  D:\Workbuddy\00-总控台\发布前审查\20261205_ITU_WG2_门禁\_x076\d5-fixtures-0.1.49
+d5_lint  D:\Workbuddy\00-总控台\发布前审查\20261205_ITU_WG2_门禁\_x079
   artifact ./attenuation                              8 declared files verified
-  artifact ./ext-seven                                9 declared files verified
+  artifact ./ext-seven                               10 declared files verified
   artifact ./pair-revocation                          8 declared files verified
-  artifact .                                         42 declared files verified
+  artifact .                                         46 declared files verified
   ran ./lint                                                  exits [0, 0]
   ran ./self-check                                            exits [0, 0]
   ran ./audit-defects                                         exits [0, 0]
@@ -38,11 +38,11 @@ rc=0
 
 ### $ validate_manifest.py
 separate artifact verified: attenuation (8 files, own manifest)
-separate artifact verified: ext-seven (9 files, own manifest)
+separate artifact verified: ext-seven (10 files, own manifest)
 separate artifact verified: pair-revocation (8 files, own manifest)
 declared outside the package: RUNLOG.txt
-manifest files: 42 | vectors: 12 | mapping entries: 12
-vector-set sha256: b4f33e46f2414e2d96ea7d2b0df380333f75759163925d0a0450701bf99b75dc
+manifest files: 46 | vectors: 12 | mapping entries: 12
+vector-set sha256: 929089d2a8066ba1181a34b61d8cb246a6663e2a5884f553b23888aa8ba6add5
 distinct wg2 buckets used: 4 of 6
 anchor distribution: §7.5.2=6, §7.3.4=2, §7.5.1=1, §7.4.2=1, §7.5.3=1, §7.6.1=1
 lookup record: not attempted=0, attempted without result=2, attempted with result=10
@@ -51,7 +51,7 @@ RESULT: PASS
 rc=0
 
 ### $ check_changelog.py
-RESULT: PASS (changelog, history, index and manifest agree; 53 cases, 11 rows, 48 history entries)
+RESULT: PASS (changelog, history, index and manifest agree; 53 cases, 12 rows, 49 history entries)
 rc=0
 
 ### $ attenuation/check_attenuation.py --self-test
@@ -134,7 +134,7 @@ RESULT: PASS
 rc=0
 
 ### $ check_claims.py
-  files      found  manifest files: 42
+  files      found  manifest files: 46
   checks     found  21 checks with no third-party packages
   defects    found  29 entries plus a clean control
   controls   found  exactly 1 of them must pass
@@ -143,7 +143,7 @@ rc=0
   clauses    found  32 clauses of chapter 7
   mapping    found  mapping entries: 12
   anchors    found  anchor distribution: §7.5.2=6, §7.3.4=2, §7.4.2=1, §7.5.1=1, §7.5.3=1, §7.6.1=1
-  vsha       found  vector set b4f33e46f241
+  vsha       found  vector set 929089d2a806
 
 RESULT: PASS (10 claims, 10 matched)
 rc=0

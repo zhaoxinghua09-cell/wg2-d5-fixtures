@@ -1,86 +1,99 @@
-# 变更记录
+# Changelog
 
-宪章（`wg2-ibea-charter` §9）要求：**Fixtures will be versioned, and changes to expected outcomes will be listed in a changelog.** 这份文件就是那句话的执行件。0.1.45 之前，包里没有任何一版列出过「哪条案例的期望结论变过」——版本演进只写在 README 的叙述段里，读者要靠读故事去推断。
+The charter (`wg2-ibea-charter` section 9) requires: **Fixtures will be versioned, and changes to expected
+outcomes will be listed in a changelog.** This file is that sentence made executable. Before 0.1.45 no
+release listed which case's expected outcome had ever changed - version history lived in the README's
+narrative and readers had to infer it from the story.
 
-## 两条规则
+## Two rules
 
-1. **新增案例不算改判。** 加一条案例不改动任何既有案例的期望结论，只记 `+case`。
-2. **改既有案例的期望结论，必须单独成行**：旧值、新值、依据、生效版本。下面的「期望结论变更」一节此刻是空的，不是忘了填。
+1. **Adding a case is not a change of verdict.** A new case leaves every existing expectation untouched and
+   is recorded as `+case`.
+2. **Changing an existing expected outcome gets its own line**: old value, new value, ground, version in
+   force. The "expected-outcome changes" section below is empty right now, not unfilled.
 
-## 测量方式
+## How it was measured
 
-不是回忆，是把每一个留存压缩包解开、逐族读 `cases.json`、逐案取 `expect` 再比对。主集十二条读 `vectors/rollover_vector_set.json`。测量脚本留在维护侧（需要旧包，读者手上没有），结论落在本文件与 `history.json`。
+Not from memory: every retained archive was unpacked, each family's `cases.json` read, each case's `expect`
+taken and compared. The twelve main cases are read from `vectors/rollover_vector_set.json`. The measuring
+script stays on the maintainer's side (it needs the old packages, which readers do not have); the result
+lands here and in `history.json`.
 
-测得两件事：
+Two things came out:
 
-- **每案首现版本**（下表第三列），从 0.1.2 到 0.1.45，逐案可查。
-- **期望结论变更：零次。** 在能机械比对的族里（pair-revocation、ext-seven、attenuation 三族加主集），没有任何一条案例的 `expect` 在发布后被改过。变的只是覆盖面。
+- **First-appearance version per case** (third column below), from 0.1.2 to 0.1.49, checkable case by case.
+- **Expected-outcome changes: zero.** In every family that can be compared mechanically (pair-revocation,
+  ext-seven, attenuation, plus the main set) no case's `expect` was edited after publication. Only coverage
+  grew.
 
-这一点对评审者比版本号更有用：一份夹具集如果发布后反复改期望值，它测的其实是它自己的口味。我们的期望值一次没动。
+That is worth more to a reviewer than a version number: a fixture set that keeps editing its expectations
+after release is really testing its own taste. Ours has not moved once.
 
-## 逐案首现版本
+## First appearance, case by case
 
-| 案例 | 族 | 首现 | 期望结论变更 |
+| case | family | first appeared | expectation changed |
 |---|---|---|---|
-| V01 | 主集（轮换/分离） | 0.1.2 | 无 |
-| V02 | 主集（轮换/分离） | 0.1.2 | 无 |
-| V03 | 主集（轮换/分离） | 0.1.2 | 无 |
-| V04 | 主集（轮换/分离） | 0.1.2 | 无 |
-| V05 | 主集（轮换/分离） | 0.1.2 | 无 |
-| V06 | 主集（轮换/分离） | 0.1.2 | 无 |
-| V07 | 主集（轮换/分离） | 0.1.2 | 无 |
-| V08 | 主集（轮换/分离） | 0.1.2 | 无 |
-| V09 | 主集（轮换/分离） | 0.1.2 | 无 |
-| V10 | 主集（轮换/分离） | 0.1.2 | 无 |
-| V11 | 主集（轮换/分离） | 0.1.2 | 无 |
-| V12 | 主集（轮换/分离） | 0.1.2 | 无 |
-| C1 | pair-revocation | 0.1.28 | 无 |
-| C2 | pair-revocation | 0.1.28 | 无 |
-| R1 | pair-revocation | 0.1.28 | 无 |
-| R2 | pair-revocation | 0.1.28 | 无 |
-| E1 | ext-seven | 0.1.28 | 无 |
-| E2 | ext-seven | 0.1.28 | 无 |
-| E3 | ext-seven | 0.1.28 | 无 |
-| E4 | ext-seven | 0.1.28 | 无 |
-| E5 | ext-seven | 0.1.28 | 无 |
-| E6 | ext-seven | 0.1.28 | 无 |
-| E7 | ext-seven | 0.1.28 | 无 |
-| E8 | ext-seven | 0.1.28 | 无 |
-| E9 | ext-seven | 0.1.33 | 无 |
-| A1 | attenuation | 0.1.34 | 无 |
-| A10 | attenuation | 0.1.35 | 无 |
-| A11 | attenuation | 0.1.36 | 无 |
-| A12 | attenuation | 0.1.36 | 无 |
-| A13 | attenuation | 0.1.41 | 无 |
-| A14 | attenuation | 0.1.41 | 无 |
-| A15 | attenuation | 0.1.41 | 无 |
-| A16 | attenuation | 0.1.41 | 无 |
-| A17 | attenuation | 0.1.42 | 无 |
-| A18 | attenuation | 0.1.42 | 无 |
-| A19 | attenuation | 0.1.43 | 无 |
-| A2 | attenuation | 0.1.34 | 无 |
-| A20 | attenuation | 0.1.43 | 无 |
-| A21 | attenuation | 0.1.46 | 无 |
-| A23 | attenuation | 0.1.47 | 无 |
-| A26 | attenuation | 0.1.48 | 无 |
-| A28 | attenuation | 0.1.49 | 无 |
-| A27 | attenuation | 0.1.49 | 无 |
-| A25 | attenuation | 0.1.48 | 无 |
-| A24 | attenuation | 0.1.48 | 无 |
-| A22 | attenuation | 0.1.47 | 无 |
-| A3 | attenuation | 0.1.34 | 无 |
-| A4 | attenuation | 0.1.34 | 无 |
-| A5 | attenuation | 0.1.34 | 无 |
-| A6 | attenuation | 0.1.34 | 无 |
-| A7 | attenuation | 0.1.34 | 无 |
-| A8 | attenuation | 0.1.35 | 无 |
-| A9 | attenuation | 0.1.35 | 无 |
+| V01 | main (rollover/separation) | 0.1.2 | none |
+| V02 | main (rollover/separation) | 0.1.2 | none |
+| V03 | main (rollover/separation) | 0.1.2 | none |
+| V04 | main (rollover/separation) | 0.1.2 | none |
+| V05 | main (rollover/separation) | 0.1.2 | none |
+| V06 | main (rollover/separation) | 0.1.2 | none |
+| V07 | main (rollover/separation) | 0.1.2 | none |
+| V08 | main (rollover/separation) | 0.1.2 | none |
+| V09 | main (rollover/separation) | 0.1.2 | none |
+| V10 | main (rollover/separation) | 0.1.2 | none |
+| V11 | main (rollover/separation) | 0.1.2 | none |
+| V12 | main (rollover/separation) | 0.1.2 | none |
+| C1 | pair-revocation | 0.1.28 | none |
+| C2 | pair-revocation | 0.1.28 | none |
+| R1 | pair-revocation | 0.1.28 | none |
+| R2 | pair-revocation | 0.1.28 | none |
+| E1 | ext-seven | 0.1.28 | none |
+| E2 | ext-seven | 0.1.28 | none |
+| E3 | ext-seven | 0.1.28 | none |
+| E4 | ext-seven | 0.1.28 | none |
+| E5 | ext-seven | 0.1.28 | none |
+| E6 | ext-seven | 0.1.28 | none |
+| E7 | ext-seven | 0.1.28 | none |
+| E8 | ext-seven | 0.1.28 | none |
+| E9 | ext-seven | 0.1.33 | none |
+| A1 | attenuation | 0.1.34 | none |
+| A10 | attenuation | 0.1.35 | none |
+| A11 | attenuation | 0.1.36 | none |
+| A12 | attenuation | 0.1.36 | none |
+| A13 | attenuation | 0.1.41 | none |
+| A14 | attenuation | 0.1.41 | none |
+| A15 | attenuation | 0.1.41 | none |
+| A16 | attenuation | 0.1.41 | none |
+| A17 | attenuation | 0.1.42 | none |
+| A18 | attenuation | 0.1.42 | none |
+| A19 | attenuation | 0.1.43 | none |
+| A2 | attenuation | 0.1.34 | none |
+| A20 | attenuation | 0.1.43 | none |
+| A21 | attenuation | 0.1.46 | none |
+| A23 | attenuation | 0.1.47 | none |
+| A26 | attenuation | 0.1.48 | none |
+| A28 | attenuation | 0.1.49 | none |
+| A27 | attenuation | 0.1.49 | none |
+| A25 | attenuation | 0.1.48 | none |
+| A24 | attenuation | 0.1.48 | none |
+| A22 | attenuation | 0.1.47 | none |
+| A3 | attenuation | 0.1.34 | none |
+| A4 | attenuation | 0.1.34 | none |
+| A5 | attenuation | 0.1.34 | none |
+| A6 | attenuation | 0.1.34 | none |
+| A7 | attenuation | 0.1.34 | none |
+| A8 | attenuation | 0.1.35 | none |
+| A9 | attenuation | 0.1.35 | none |
 
-## 版本表
+## Version table
 
-`成员` = 压缩包内文件数（含各族的独立清单与索引；根 `manifest.json` 只列 39 项）；`cases` = 索引内案例数，`—` 表示该版尚未有索引。
+`members` = files inside the archive (including each family's own manifest and index; the root
+`manifest.json` lists its own member count separately); `cases` = cases in the index, `-` means that version
+had no index yet.
 
-| 版本 | 成员 | cases |
+| version | members | cases |
 |---|---|---|
 | 0.1.2 | 6 | — |
 | 0.1.3 | 11 | — |
@@ -130,22 +143,28 @@
 | 0.1.47 | 60 | 48 |
 | 0.1.48 | 60 | 51 |
 | 0.1.49 | 60 | 53 |
+| 0.1.50 | 64 | 53 |
 
+## Expected-outcome changes
 
-## 期望结论变更
-
-**空。** 自 0.1.2 至 0.1.49，没有任何一条案例的期望结论在发布后被修改。若将来要改，格式固定为：
+**Empty.** From 0.1.2 to 0.1.50 no case's expected outcome was edited after publication. If that ever
+changes, the format is fixed:
 
 ```
-0.1.NN  A21  旧 verdict=allow → 新 verdict=reject(rule=xxx)。理由：… 依据：…（引用具体条款或会议记录）
+0.1.NN  A21  old verdict=allow -> new verdict=reject(rule=xxx). Why: ... Ground: ... (cite the clause or minute)
 ```
 
-## 已提交版本
+## Submitted versions
 
-`FG-TIDA-WG2-016` v0.1 = **0.1.42**（43 案），tag `v0.1.42-submitted`，commit `ba197cf7`。0.1.43 起为提交后增量，不入提交主张。
+`FG-TIDA-WG2-016` v0.1 = **0.1.42** (43 cases), tag `v0.1.42-submitted`, commit `ba197cf7`. From 0.1.43 on these
+are post-submission increments and are not part of the submission claim.
 
-## 能怎么核
+## How to check this file
 
-`python check_changelog.py` 验四件：本表最新行必须等于 `manifest.json` 的版本；`index.json` 里每个案例编号都必须在本文件出现；本文件不出现索引里没有的编号；`history.json` 里每个版本都必须在本文件被点名。
+`python check_changelog.py` verifies four things: the newest row here equals `manifest.json`'s version; every
+case id in `index.json` appears in this file; this file names no id the index lacks; every version in
+`history.json` is named here.
 
-它验的是**包内自洽**，不验历史真伪——旧包不在包里，历史只能由留存工件核。它防的是变更记录真正的失败方式：与它所描述的包慢慢脱节。
+It checks **internal consistency**, not the truth of history - the old packages are not inside the package, so
+history can only be checked against retained artefacts. What it guards against is the real failure mode of a
+changelog: drifting away from the package it describes.

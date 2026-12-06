@@ -136,6 +136,21 @@ class Lint:
                     continue
                 self.add("L03", label + "/" + rel, "present but not declared")
 
+        # L14 one page per language: the public page is English, the Chinese copy is a separate .zh-CN file
+        main_readme = os.path.join(adir, "README.md")
+        if os.path.exists(main_readme):
+            body = open(main_readme, encoding="utf-8", errors="replace").read()
+            cjk = sum(1 for ch in body if "\u4e00" <= ch <= "\u9fff")
+            if cjk:
+                self.add("L14", label + "/README.md",
+                         "%d CJK characters; the public README is English only" % cjk)
+            zh_readme = os.path.join(adir, "README.zh-CN.md")
+            if os.path.exists(zh_readme):
+                if "README.zh-CN.md" not in declared and label.count("/") == 0:
+                    self.add("L14", label + "/README.zh-CN.md", "present but not declared")
+                if "README.md" not in open(zh_readme, encoding="utf-8", errors="replace").read():
+                    self.add("L14", label + "/README.zh-CN.md", "does not link back to README.md")
+
         # L05/L06/L07/L08/L13 on declared text files
         for p in sorted(declared):
             fp = os.path.join(adir, p)

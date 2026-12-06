@@ -1,0 +1,76 @@
+{
+ "note": "Self-run by the author of the set, in one session, on this machine. Not a third party's receipt: an unrelated reviewer's rerun is still the missing evidence (see gaps.json).",
+ "generated_at": "2026-12-06T11:42:50+08:00",
+ "command": "python check_vectors.py --json out.json",
+ "python": "3.13.18",
+ "platform": "win32",
+ "vector_set": {
+  "path": "vectors/rollover_vector_set.json",
+  "bytes": 22452,
+  "sha256": "929089d2a8066ba1181a34b61d8cb246a6663e2a5884f553b23888aa8ba6add5"
+ },
+ "results": [
+  {
+   "vector_id": "V01",
+   "expected": "reproducible",
+   "got": "reproducible"
+  },
+  {
+   "vector_id": "V02",
+   "expected": "reproducible",
+   "got": "reproducible"
+  },
+  {
+   "vector_id": "V03",
+   "expected": "reproducible",
+   "got": "reproducible"
+  },
+  {
+   "vector_id": "V04",
+   "expected": "reproducible",
+   "got": "reproducible"
+  },
+  {
+   "vector_id": "V05",
+   "expected": "not-reproducible",
+   "got": "not-reproducible"
+  },
+  {
+   "vector_id": "V06",
+   "expected": "rejected",
+   "got": "rejected"
+  },
+  {
+   "vector_id": "V07",
+   "expected": "rejected",
+   "got": "rejected"
+  },
+  {
+   "vector_id": "V08",
+   "expected": "rejected",
+   "got": "rejected"
+  },
+  {
+   "vector_id": "V09",
+   "expected": "untested",
+   "got": "untested"
+  },
+  {
+   "vector_id": "V10",
+   "expected": "rejected",
+   "got": "rejected"
+  },
+  {
+   "vector_id": "V11",
+   "expected": "reproducible",
+   "got": "reproducible"
+  },
+  {
+   "vector_id": "V12",
+   "expected": "rejected",
+   "got": "rejected"
+  }
+ ],
+ "matched": 12,
+ "total": 12
+}

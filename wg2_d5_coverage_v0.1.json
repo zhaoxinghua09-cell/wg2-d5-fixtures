@@ -9,7 +9,7 @@
   "path_or_ref": "payloads/rollover-vectors-v0.1.0.zip (sha256 79ca5a3f5ba0839fbe1f69d11c67facba736eb4daaff87c469c92f33d6c141ae)",
   "checker": "check_vectors.py (independent of builder)",
   "selfrun_result": "12/12 matched",
-  "sha256": "b4f33e46f2414e2d96ea7d2b0df380333f75759163925d0a0450701bf99b75dc"
+  "sha256": "929089d2a8066ba1181a34b61d8cb246a6663e2a5884f553b23888aa8ba6add5"
  },
  "target": {
   "deliverable": "FG-TIDA WG2 D5 - Shared evaluation fixtures (technical report with versioned fixture set)",

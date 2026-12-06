@@ -139,26 +139,26 @@ def add(vid, title, expect, **kw):
     vectors.append(dict(vector_id=vid, title=title, expected_verdict=expect, **kw))
 
 
-add("V01", "rotation前后的包含性：S-0001 在原树可验包含", "reproducible",
+add("V01", "inclusion across rotation: S-0001 verifies against the original tree", "reproducible",
     statement=S1, audit=AUDIT, roots={"log": ROOT})
-add("V02", "轮换后日志继续增长：旧回执仍可验包含", "reproducible",
+add("V02", "log keeps growing after rotation; the old receipt still verifies inclusion", "reproducible",
     statement=S1, audit=AUDIT, roots={"log": ROOT, "log_later": ROOT2}, later_root=ROOT2,
     later_path=P1_2)
-add("V03", "轮换后审计员能指出当时使用的策略版本", "reproducible",
+add("V03", "after rotation the auditor can name the policy version in force", "reproducible",
     statement=S1, audit=AUDIT, roots={"log": ROOT}, ask="policy_version")
-add("V04", "轮换后重放签发者认证检查（密钥快照在档）", "reproducible",
+add("V04", "after rotation, replay issuer authentication (key snapshot on file)", "reproducible",
     statement=S1, audit=AUDIT, roots={"log": ROOT}, ask="issuer_auth")
-add("V05", "轮换后无密钥快照：必须报不可复现，不得静默通过", "not-reproducible",
+add("V05", "after rotation with no key snapshot: must report not reproducible, never pass silently", "not-reproducible",
     statement=S1, audit={**AUDIT, "issuer_auth_material": {"scheme": "ed25519", "key_id": "K1"}},
     roots={"log": ROOT}, ask="issuer_auth")
 
 forged_pol = dict(AUDIT, registration_policy={"policy_id": "uibc-reg-policy", "version": "1.0.0", "digest": pol2_d})
-add("V06", "伪造策略摘要（声称 1.0.0 但摘要为 2.0.0）", "rejected",
+add("V06", "forged policy digest (claims 1.0.0, digest is 2.0.0)", "rejected",
     statement=S1, audit=forged_pol, roots={"log": ROOT})
 
 bad_path = json.loads(json.dumps(AUDIT))
 bad_path["log"]["inclusion_path"][0]["hash"] = "00" * 32
-add("V07", "回执包含路径被篡改", "rejected", statement=S1, audit=bad_path, roots={"log": ROOT})
+add("V07", "the receipt's inclusion path is tampered with", "rejected", statement=S1, audit=bad_path, roots={"log": ROOT})
 
 sigswap = dict(S1, issuer_signature=skx.sign(canon(
     {k: S1[k] for k in ("statement_id", "issuer_key_id", "policy_digest", "payload_digest")})).hex())
@@ -166,17 +166,17 @@ SL = [canon(sigswap), canon(PAYLOAD)]
 SLV = merkle(SL)
 SROOT = SLV[-1][0].hex()
 AUD8 = {**AUDIT, "log": {"root": SROOT, "leaf_index": 0, "inclusion_path": path(SLV, 0)}}
-add("V08", "签发者签名由未登记密钥生成（包含性本身成立，只有签名这一关应拦下）", "rejected",
+add("V08", "issuer signature made with an unregistered key (inclusion itself holds; only the signature check should stop it)", "rejected",
     statement=sigswap, audit=AUD8, roots={"log": SROOT})
 
-add("V09", "轮换记录缺失：该时段判为 untested，不得判 pass", "untested",
+add("V09", "rotation record missing: that period is untested, never a pass", "untested",
     statement=S1, audit=AUDIT, roots={"log": ROOT}, ask="rotation_record", rotations=[])
 
-add("V10", "轮换记录与审计记录策略不一致", "rejected",
+add("V10", "rotation record and audit record disagree on the policy", "rejected",
     statement=S1, audit=AUDIT, roots={"log": ROOT}, ask="rotation_record", rotations=[ROT],
     rotation_override={"to": {"policy_version": "9.9.9"}})
 
-add("V11", "S-0002 在轮换后策略 2.0.0 下注册，可验", "reproducible",
+add("V11", "S-0002 registered under policy 2.0.0 after rotation; verifies", "reproducible",
     statement=S2, audit={**AUDIT, "audit_record_id": "AR-0002", "statement_id": "S-0002",
                          "registration_policy": {"policy_id": "uibc-reg-policy", "version": "2.0.0", "digest": pol2_d},
                          "issuer_auth_material": {"scheme": "ed25519", "key_id": "K2", "public_key": pub2,
@@ -185,7 +185,7 @@ add("V11", "S-0002 在轮换后策略 2.0.0 下注册，可验", "reproducible",
                                  "inclusion_path": path(LEVELS2, 3)}},
     roots={"log": ROOT2})
 
-add("V12", "策略对象被改一个字节，摘要即不同（绑定有效性）", "rejected",
+add("V12", "change one byte of the policy object and the digest changes (binding is effective)", "rejected",
     statement=S1, audit={**AUDIT, "registration_policy": {"policy_id": "uibc-reg-policy", "version": "1.0.0",
                                                           "digest": sha(canon({**POL1, "log": "sha256-merkle-v1 "}))}},
     roots={"log": ROOT})

@@ -1,7 +1,7 @@
 {
  "artifact": "uibc-rollover-vectors / WG2 D5 fixture subset",
- "version": "0.1.49",
- "generated_at": "2026-12-07T00:10:00+08:00",
+ "version": "0.1.50",
+ "generated_at": "2026-12-07T01:20:00+08:00",
  "spec_ref": {
   "contribution": "FG-TIDA-WG2-004",
   "contribution_version": "0.5",
@@ -16,18 +16,28 @@
   },
   {
    "path": "CASES.md",
-   "bytes": 7771,
-   "sha256": "1dd9baf82c307cd0120b71b2949618430c09c1395b160e2d2c0529b777abd17d"
+   "bytes": 7900,
+   "sha256": "a6f5803f4b71677267a8ea579454e08e9d27d414f0c3b27351237c4f39511487"
   },
   {
    "path": "CHANGELOG.md",
-   "bytes": 5877,
-   "sha256": "0e2012ae135e5c232a10f44899b0e4c2c53e576efac941f5c5eddb49556e3a6f"
+   "bytes": 6286,
+   "sha256": "03c503d6a117953419638dca77d98b78354c32edeef44d21953d370cfbe59727"
+  },
+  {
+   "path": "CHANGELOG.zh-CN.md",
+   "bytes": 5946,
+   "sha256": "656a759b53ffdaeaf6c4fd5aabfd87aa2f39a846d55da1d090268bcbcb3c0d37"
   },
   {
    "path": "README.md",
-   "bytes": 48226,
-   "sha256": "bea8fe67d2ef43ea3c973b5558729f342115f9ec44f13c03629a59e3b8e1bf92"
+   "bytes": 30638,
+   "sha256": "8019ead5b4607cff0ce2ba3aeac688d33b765c07064b6c0cc96d04780a8fb3a5"
+  },
+  {
+   "path": "README.zh-CN.md",
+   "bytes": 24756,
+   "sha256": "1ae0c4f9557eca363b02a824eb33369412c0876f6387e041519c96c13754e874"
   },
   {
    "path": "attenuation/README.md",
@@ -81,8 +91,8 @@
   },
   {
    "path": "build_vectors.py",
-   "bytes": 8913,
-   "sha256": "cb77bd2cc8db067403c627279c2e9b4988648d964feb24be4ff429ee42b3235b"
+   "bytes": 9042,
+   "sha256": "5d16929299b3ab9ff86fba8bb6da84af196fc6f3a5c4272f53e73e8c91533ef9"
   },
   {
    "path": "check_changelog.py",
@@ -116,8 +126,8 @@
   },
   {
    "path": "d5_lint.py",
-   "bytes": 11887,
-   "sha256": "648c5f7c1b8fd32b2568cdfb7122f929841eb9aa4ac8c952a315c98023d0967c"
+   "bytes": 12874,
+   "sha256": "cf93d11e4a76c9623fccfe5a3daa022889e2bdd714cee13e3f8a53b7bee07841"
   },
   {
    "path": "defects.json",
@@ -128,6 +138,11 @@
    "path": "ed25519_pure.py",
    "bytes": 4948,
    "sha256": "fce6ca1d44422926d00a0f8faadbc7e1d528d1cf6801e1df717b45774b25b9da"
+  },
+  {
+   "path": "ext-seven/README.zh-CN.md",
+   "bytes": 5349,
+   "sha256": "488aa49b22ad32c0d0a58d3a07e7d236b3e9c39142c4addfa8a0ced3f7808683"
   },
   {
    "path": "ext-seven/second_opinion_ext.py",
@@ -141,13 +156,13 @@
   },
   {
    "path": "history.json",
-   "bytes": 4232,
-   "sha256": "87b810729bd4c30dc36f41de64fb30e5d4256acff772b70b622ed739d3bfdf5c"
+   "bytes": 4312,
+   "sha256": "6f900e75eb2781af33b861accdd627b34c63a77553fe5b608ce2b7d0e1092792"
   },
   {
    "path": "index.json",
-   "bytes": 12917,
-   "sha256": "9b27fc3369582e371aab2fa2202479ffc0034581a2dbd3523c451a7dfca7a836"
+   "bytes": 13046,
+   "sha256": "45b7f2b9be979bc1f7615c377f6d387782b5ad0dfa4a88e45cf795be59b2154b"
   },
   {
    "path": "make_index.py",
@@ -168,6 +183,11 @@
    "path": "pair-revocation/second_opinion_pair.py",
    "bytes": 3469,
    "sha256": "10de7351f9a27a5f92362252ef5de6abce15af7b091978b87fb3dbc5888bd319"
+  },
+  {
+   "path": "run_log_selfrun.json",
+   "bytes": 1561,
+   "sha256": "e087677b962eec9ac57a35a95e630822696b9ff3d757958e5cbd4fd56794dd1f"
   },
   {
    "path": "schema/manifest.schema.json",
@@ -211,13 +231,13 @@
   },
   {
    "path": "vectors/rollover_vector_set.json",
-   "bytes": 22323,
-   "sha256": "b4f33e46f2414e2d96ea7d2b0df380333f75759163925d0a0450701bf99b75dc"
+   "bytes": 22452,
+   "sha256": "929089d2a8066ba1181a34b61d8cb246a6663e2a5884f553b23888aa8ba6add5"
   },
   {
    "path": "wg2_d5_coverage_v0.1.json",
    "bytes": 11081,
-   "sha256": "68bcea7fbfa28a7577ee3c1f03535b4e2fd0178a9bd1ebd74e7f9090172cbb39"
+   "sha256": "2c0a0c0aa8b1a879fcebdfd2b517a23be033baeae8868dab8c25058de5a83ca7"
   }
  ],
  "entry_points": [

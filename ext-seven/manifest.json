@@ -3,11 +3,15 @@
  "version": "0.1.1",
  "coverage": "every file in this directory except manifest.json",
  "text_newlines": "LF only; every file above is checked for CR by the parent package's audit",
- "total_bytes": 44753,
+ "total_bytes": 50459,
  "files": {
   "README.md": {
-   "bytes": 5277,
-   "sha256": "64e744cf2eff760629b4fe96d1b18770b62bd57774c63e70735a388237673328"
+   "bytes": 5634,
+   "sha256": "078310402a31fb837795bb25773116b96e0b18433565ff5596adad742b4049ca"
+  },
+  "README.zh-CN.md": {
+   "bytes": 5349,
+   "sha256": "488aa49b22ad32c0d0a58d3a07e7d236b3e9c39142c4addfa8a0ced3f7808683"
   },
   "cases.json": {
    "bytes": 11681,

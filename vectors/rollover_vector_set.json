@@ -77,7 +77,7 @@
  "vectors": [
   {
    "vector_id": "V01",
-   "title": "rotation前后的包含性：S-0001 在原树可验包含",
+   "title": "inclusion across rotation: S-0001 verifies against the original tree",
    "expected_verdict": "reproducible",
    "statement": {
     "statement_id": "S-0001",
@@ -121,7 +121,7 @@
   },
   {
    "vector_id": "V02",
-   "title": "轮换后日志继续增长：旧回执仍可验包含",
+   "title": "log keeps growing after rotation; the old receipt still verifies inclusion",
    "expected_verdict": "reproducible",
    "statement": {
     "statement_id": "S-0001",
@@ -181,7 +181,7 @@
   },
   {
    "vector_id": "V03",
-   "title": "轮换后审计员能指出当时使用的策略版本",
+   "title": "after rotation the auditor can name the policy version in force",
    "expected_verdict": "reproducible",
    "statement": {
     "statement_id": "S-0001",
@@ -226,7 +226,7 @@
   },
   {
    "vector_id": "V04",
-   "title": "轮换后重放签发者认证检查（密钥快照在档）",
+   "title": "after rotation, replay issuer authentication (key snapshot on file)",
    "expected_verdict": "reproducible",
    "statement": {
     "statement_id": "S-0001",
@@ -271,7 +271,7 @@
   },
   {
    "vector_id": "V05",
-   "title": "轮换后无密钥快照：必须报不可复现，不得静默通过",
+   "title": "after rotation with no key snapshot: must report not reproducible, never pass silently",
    "expected_verdict": "not-reproducible",
    "statement": {
     "statement_id": "S-0001",
@@ -314,7 +314,7 @@
   },
   {
    "vector_id": "V06",
-   "title": "伪造策略摘要（声称 1.0.0 但摘要为 2.0.0）",
+   "title": "forged policy digest (claims 1.0.0, digest is 2.0.0)",
    "expected_verdict": "rejected",
    "statement": {
     "statement_id": "S-0001",
@@ -358,7 +358,7 @@
   },
   {
    "vector_id": "V07",
-   "title": "回执包含路径被篡改",
+   "title": "the receipt's inclusion path is tampered with",
    "expected_verdict": "rejected",
    "statement": {
     "statement_id": "S-0001",
@@ -402,7 +402,7 @@
   },
   {
    "vector_id": "V08",
-   "title": "签发者签名由未登记密钥生成（包含性本身成立，只有签名这一关应拦下）",
+   "title": "issuer signature made with an unregistered key (inclusion itself holds; only the signature check should stop it)",
    "expected_verdict": "rejected",
    "statement": {
     "statement_id": "S-0001",
@@ -442,7 +442,7 @@
   },
   {
    "vector_id": "V09",
-   "title": "轮换记录缺失：该时段判为 untested，不得判 pass",
+   "title": "rotation record missing: that period is untested, never a pass",
    "expected_verdict": "untested",
    "statement": {
     "statement_id": "S-0001",
@@ -488,7 +488,7 @@
   },
   {
    "vector_id": "V10",
-   "title": "轮换记录与审计记录策略不一致",
+   "title": "rotation record and audit record disagree on the policy",
    "expected_verdict": "rejected",
    "statement": {
     "statement_id": "S-0001",
@@ -556,7 +556,7 @@
   },
   {
    "vector_id": "V11",
-   "title": "S-0002 在轮换后策略 2.0.0 下注册，可验",
+   "title": "S-0002 registered under policy 2.0.0 after rotation; verifies",
    "expected_verdict": "reproducible",
    "statement": {
     "statement_id": "S-0002",
@@ -604,7 +604,7 @@
   },
   {
    "vector_id": "V12",
-   "title": "策略对象被改一个字节，摘要即不同（绑定有效性）",
+   "title": "change one byte of the policy object and the digest changes (binding is effective)",
    "expected_verdict": "rejected",
    "statement": {
     "statement_id": "S-0001",
