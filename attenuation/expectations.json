@@ -1,0 +1,40 @@
+{
+ "version": "0.1.0",
+ "expectations": {
+  "A1": {
+   "decision": "allow",
+   "rule": "attenuated",
+   "clause_anchor": "C-ATT-ATTENUATION"
+  },
+  "A2": {
+   "decision": "reject",
+   "rule": "actions",
+   "clause_anchor": "C-ATT-ACTIONS"
+  },
+  "A3": {
+   "decision": "reject",
+   "rule": "amount",
+   "clause_anchor": "C-ATT-AMOUNT"
+  },
+  "A4": {
+   "decision": "reject",
+   "rule": "prohibition",
+   "clause_anchor": "C-ATT-PROHIBITION"
+  },
+  "A5": {
+   "decision": "reject",
+   "rule": "unknown_critical",
+   "clause_anchor": "C-ATT-CRITICAL"
+  },
+  "A6": {
+   "decision": "reject",
+   "rule": "depth",
+   "clause_anchor": "C-ATT-DEPTH"
+  },
+  "A7": {
+   "decision": "reject",
+   "rule": "resources",
+   "clause_anchor": "C-ATT-RESOURCES"
+  }
+ }
+}

@@ -226,7 +226,7 @@ WG2 issue #2 的评论点到一处退化：`indeterminate` 既能表示"查过�
 `check_claims.py` recomputes each of these and looks for the sentence verbatim; `manifest files` is the length of the manifest's own list, the same number the validator prints, not one more. If the prose drifts, the
 build fails; a digest can pin the bytes and still let the sentence lie.
 
-manifest files: 24
+manifest files: 32
 21 checks with no third-party packages
 29 entries plus a clean control
 exactly 1 of them must pass
@@ -259,7 +259,7 @@ That is the point - coverage grew, verdicts did not.
 Run `python d5_lint.py .` from the package root; add `--run` to execute every
 declared entry point, `--twice` to require identical exits on both runs.
 
-The first `--run` also caught the README: it still said `manifest files: 20`
+The first `--run` also caught the README: it still said `manifest files: 32`
 and `20 checks` while the package had grown past both, i.e. the sentence-writing
 checker had itself gone out of the loop. A number in prose is a claim like any
 other, and prose does not update itself. Both are corrected here, and `claims`
@@ -319,7 +319,7 @@ still said 23. `check_claims.py` caught it on the anonymous re-run rather than
 here:
 
 ```
-- claim 'files': the README does not contain 'manifest files: 24'; the prose and
+- claim 'files': the README does not contain 'manifest files: 32'; the prose and
   the package disagree
 ```
 
@@ -350,3 +350,30 @@ caught as `derived unknown, expected block`.
 The extension fingerprint moves with it - `fe634659...` replaces `bf4878dd...`,
 because the set changed. The main twelve and the pair family are untouched, which
 is the whole reason the families keep separate fingerprints.
+
+## 0.1.34 - the competitor's best sentence, made testable
+
+`chengkangchu-dotcom/Multi-Level-Delegated-Authorization` (v1.0, 20 Nov 2026) states its first
+requirement formally:
+
+    EnvelopeAllows(G_child, x, c) implies EnvelopeAllows(G_parent, x, c)
+
+That is the strongest sentence in any of the submissions we have read, and it is prose. Read as a
+test it is a decision procedure: six rules, and each rule can be shown to matter by deleting it.
+
+So `attenuation/` holds seven cases over six rules - action widening, resource widening, a raised
+ceiling, an inherited prohibition granted by a narrower child, an unknown critical constraint, and
+a depth that does not decrease - plus `--self-test`, which drops one rule at a time and fails if
+any rule can be removed without changing a verdict. A rule that survives that is not a rule.
+
+The requirement is theirs and the README says so in the first paragraph. The encoding, the cases
+and the rule-drop test are ours. Two readings we chose, and would rather have argued than
+assumed, are written down in the same README: a prohibition binds the (action, resource) pair
+regardless of the child's positive list, and "depth shall decrease" means strictly less, not one
+less.
+
+Attenuation fingerprint `24fd5f30...`; main twelve, pair and ext untouched.
+
+Also corrected: the `ext-check` entry still said "eight extension cases" after 0.1.33 made it
+nine. The linter did not catch it because it does not read prose in `requires`; `check_claims.py`
+does now, which is why it is a separate line in this version rather than a silent edit.

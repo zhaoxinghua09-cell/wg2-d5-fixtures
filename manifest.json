@@ -1,7 +1,7 @@
 {
  "artifact": "uibc-rollover-vectors / WG2 D5 fixture subset",
- "version": "0.1.33",
- "generated_at": "2026-12-06T16:20:00+08:00",
+ "version": "0.1.34",
+ "generated_at": "2026-12-06T17:10:00+08:00",
  "spec_ref": {
   "contribution": "FG-TIDA-WG2-004",
   "contribution_version": "0.5",
@@ -16,8 +16,48 @@
   },
   {
    "path": "README.md",
-   "bytes": 27501,
-   "sha256": "cc2f5ae3b537952a663ab2bb75c9f8b99ac4264db2d7e85e56075205b0479e08"
+   "bytes": 29079,
+   "sha256": "298d7c53495ddd11885861493041d888ad4340800d047d6c16ca82cc8e0c2b54"
+  },
+  {
+   "path": "attenuation/README.md",
+   "bytes": 2961,
+   "sha256": "f7d939d16b3c32174f7a42e7ecc2fd1f55cc58a0b8f648d5309a4c69e5f6bc6d"
+  },
+  {
+   "path": "attenuation/cases.json",
+   "bytes": 7472,
+   "sha256": "dd1054ae2e644e147b33694f17103534d1c520cdf72636edeb3b1ef80fba21c2"
+  },
+  {
+   "path": "attenuation/check_attenuation.py",
+   "bytes": 5587,
+   "sha256": "b8611ac78b0142e99fdc75c20b175be2cc87a6922fa3314098645ffdb17d32eb"
+  },
+  {
+   "path": "attenuation/clauses.json",
+   "bytes": 1737,
+   "sha256": "c977912f4260417d0596cf726837a0836e98c86dfb2d6336c07c4166eba2b417"
+  },
+  {
+   "path": "attenuation/expectations.json",
+   "bytes": 754,
+   "sha256": "1d3ff6f6635cf36fccdafddd50a20ff33da4276a5be3fbc26f30a3ac59d02f24"
+  },
+  {
+   "path": "attenuation/make_manifest.py",
+   "bytes": 3029,
+   "sha256": "e2b77520ce96235a4a2f3b3da89c10c0575fbd697fb1ea8e087ebfa4fdc6c3f1"
+  },
+  {
+   "path": "attenuation/manifest.json",
+   "bytes": 1125,
+   "sha256": "552bc063d2c14946b0ba5a0244ef2391adae707bf8c3bc6d8bd96469a50d09df"
+  },
+  {
+   "path": "attenuation/verdict_fingerprint.txt",
+   "bytes": 485,
+   "sha256": "f942eb6324efab62d6f745247914ba8c2899ce41eac5a0ebdcdc7d0a13dd93c6"
   },
   {
    "path": "audit_defects.py",
@@ -196,12 +236,22 @@
   {
    "name": "ext-check",
    "command": "python ext-seven/check_ext.py",
-   "requires": "stdlib only; eight extension cases, their own fingerprint"
+   "requires": "stdlib only; nine extension cases, their own fingerprint"
   },
   {
    "name": "ext-self-test",
    "command": "python ext-seven/check_ext.py --self-test",
    "requires": "stdlib only; eight seeded defects, each must be caught"
+  },
+  {
+   "name": "attn-check",
+   "command": "python attenuation/check_attenuation.py",
+   "requires": "stdlib only; seven attenuation cases over six rules, their own fingerprint"
+  },
+  {
+   "name": "attn-self-test",
+   "command": "python attenuation/check_attenuation.py --self-test",
+   "requires": "stdlib only; drops one rule at a time and fails if any rule can be removed without changing a verdict"
   }
  ],
  "external_record": {
@@ -228,6 +278,10 @@
   {
    "dir": "ext-seven",
    "case": "extension set beyond the original twelve (9 cases, incl. never-attempted lookup)"
+  },
+  {
+   "dir": "attenuation",
+   "case": "delegation attenuation (7 cases over 6 rules; R1 of the Multi-Level Delegated Authorization proposal, rule-drop self-test)"
   }
  ]
 }

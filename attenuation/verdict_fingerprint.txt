@@ -1,0 +1,8 @@
+A1  allow  rule=attenuated       clause=C-ATT-ATTENUATION 
+  A2  reject rule=actions          clause=C-ATT-ACTIONS 
+  A3  reject rule=amount           clause=C-ATT-AMOUNT 
+  A4  reject rule=prohibition      clause=C-ATT-PROHIBITION 
+  A5  reject rule=unknown_critical clause=C-ATT-CRITICAL 
+  A6  reject rule=depth            clause=C-ATT-DEPTH 
+  A7  reject rule=resources        clause=C-ATT-RESOURCES 
+  fingerprint: 24fd5f30139c9b2b441856d623943a7be0faad23fbaa491bd6d052c79c07eafa

@@ -1,0 +1,37 @@
+{
+ "set_id": "wg2-d5-attenuation",
+ "version": "0.1.0",
+ "coverage": "every file in this directory except manifest.json",
+ "text_newlines": "LF only; the parent package's audit checks every file for CR",
+ "total_bytes": 22025,
+ "files": {
+  "README.md": {
+   "bytes": 2961,
+   "sha256": "f7d939d16b3c32174f7a42e7ecc2fd1f55cc58a0b8f648d5309a4c69e5f6bc6d"
+  },
+  "cases.json": {
+   "bytes": 7472,
+   "sha256": "dd1054ae2e644e147b33694f17103534d1c520cdf72636edeb3b1ef80fba21c2"
+  },
+  "check_attenuation.py": {
+   "bytes": 5587,
+   "sha256": "b8611ac78b0142e99fdc75c20b175be2cc87a6922fa3314098645ffdb17d32eb"
+  },
+  "clauses.json": {
+   "bytes": 1737,
+   "sha256": "c977912f4260417d0596cf726837a0836e98c86dfb2d6336c07c4166eba2b417"
+  },
+  "expectations.json": {
+   "bytes": 754,
+   "sha256": "1d3ff6f6635cf36fccdafddd50a20ff33da4276a5be3fbc26f30a3ac59d02f24"
+  },
+  "make_manifest.py": {
+   "bytes": 3029,
+   "sha256": "e2b77520ce96235a4a2f3b3da89c10c0575fbd697fb1ea8e087ebfa4fdc6c3f1"
+  },
+  "verdict_fingerprint.txt": {
+   "bytes": 485,
+   "sha256": "f942eb6324efab62d6f745247914ba8c2899ce41eac5a0ebdcdc7d0a13dd93c6"
+  }
+ }
+}

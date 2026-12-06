@@ -1,0 +1,33 @@
+{
+ "version": "0.1.0",
+ "clauses": {
+  "C-ATT-ATTENUATION": {
+   "text": "Every child grant authorizes no more than its parent for the same operation and context. A verifier that cannot establish the subset relationship rejects.",
+   "owner": "R1 of chengkangchu-dotcom/Multi-Level-Delegated-Authorization v1.0 (20 Nov 2026), proposed as an incubation work item; rule encoding here is ours"
+  },
+  "C-ATT-ACTIONS": {
+   "text": "The child's action set is a subset of the parent's. Nothing else is attenuated into existence.",
+   "owner": "same, R1 (envelope covers actions and resources)"
+  },
+  "C-ATT-AMOUNT": {
+   "text": "The child's ceiling does not exceed the parent's, and its validity window sits inside the parent's.",
+   "owner": "same, R1 (amounts, counts, time windows)"
+  },
+  "C-ATT-PROHIBITION": {
+   "text": "An inherited prohibition survives narrowing: a narrower positive permission list does not erase it.",
+   "owner": "same, R1 ('shall not erase an inherited prohibition')"
+  },
+  "C-ATT-RESOURCES": {
+   "text": "The child's resource set is a subset of the parent's; a resource outside the parent's coverage is not attenuated into existence.",
+   "owner": "same, R1 (envelope covers resources and service audiences)"
+  },
+  "C-ATT-CRITICAL": {
+   "text": "An unknown constraint marked critical causes rejection. Only constraints the verifier understands are treated as absent.",
+   "owner": "same, R1 ('reject unknown critical constraints ... or a subset it cannot establish')"
+  },
+  "C-ATT-DEPTH": {
+   "text": "Remaining permitted depth decreases at each step; a step that does not decrease it is not a step.",
+   "owner": "same, R1 ('remaining permitted depth shall decrease at each delegation step')"
+  }
+ }
+}
