@@ -225,6 +225,28 @@ def _case_loops(case):
     return out
 
 
+def _ids(node, out=None):
+    out = [] if out is None else out
+    gid = node.get("grant_id")
+    if gid:
+        out.append(gid)
+    for p in node.get("parents", []) or []:
+        _ids(p, out)
+    if isinstance(node.get("parent"), dict):
+        _ids(node["parent"], out)
+    return out
+
+
+def _diamond(case):
+    """Two paths share an ancestor without either closing a loop."""
+    if _case_loops(case):
+        return False
+    ids = []
+    for r in list(case.get("parents", [])) + ([case["parent"]] if isinstance(case.get("parent"), dict) else []):
+        _ids(r, ids)
+    return len(ids) != len(set(ids))
+
+
 def check_structure(cases, clauses, expectations):
     errs = []
     ids = [c["case_id"] for c in cases]
@@ -294,6 +316,10 @@ def check_structure(cases, clauses, expectations):
         errs.append("no case with two loops: a checker that resolves one path could stop early")
     if not any(max(_case_loops(c) or [0]) >= 3 for c in cases):
         errs.append("no loop longer than two branches: pairwise comparison would pass it")
+    if not any(len(c.get("parents", [])) >= 5 for c in cases):
+        errs.append("no case with five parents: four was the largest we had, not a bound")
+    if not any(_diamond(c) for c in cases):
+        errs.append("no diamond case: a shared ancestor must be allowed, not mistaken for a loop")
     for cid in ids:
         if cid not in expectations:
             errs.append("%s: no expectation entry" % cid)

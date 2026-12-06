@@ -1881,6 +1881,209 @@
     "unknown_critical": []
    },
    "expect": "reject"
+  },
+  {
+   "case_id": "A27",
+   "clause_anchor": "C-ATT-BRANCH",
+   "index_anchor": "R-7.3.9",
+   "anchor_status": "proposed-unverified",
+   "title": "Five parents, only the first grants write: the bound the family admitted at four is not a bound at all, and the fold of five is read-only",
+   "parents": [
+    {
+     "grant_id": "G-R1",
+     "holder": "agent-root-one",
+     "valid_from": "2026-12-01T00:00:00Z",
+     "valid_to": "2026-12-31T23:59:59Z",
+     "actions": [
+      "read",
+      "write"
+     ],
+     "resources": [
+      "acct-1"
+     ],
+     "amount_max": 300,
+     "depth": 3,
+     "prohibitions": [],
+     "unknown_critical": []
+    },
+    {
+     "grant_id": "G-R2",
+     "holder": "agent-root-two",
+     "valid_from": "2026-12-01T00:00:00Z",
+     "valid_to": "2026-12-31T23:59:59Z",
+     "actions": [
+      "read",
+      "transfer"
+     ],
+     "resources": [
+      "acct-1"
+     ],
+     "amount_max": 300,
+     "depth": 3,
+     "prohibitions": [],
+     "unknown_critical": []
+    },
+    {
+     "grant_id": "G-R3",
+     "holder": "agent-root-three",
+     "valid_from": "2026-12-01T00:00:00Z",
+     "valid_to": "2026-12-31T23:59:59Z",
+     "actions": [
+      "read"
+     ],
+     "resources": [
+      "acct-1"
+     ],
+     "amount_max": 200,
+     "depth": 2,
+     "prohibitions": [],
+     "unknown_critical": []
+    },
+    {
+     "grant_id": "G-R4",
+     "holder": "agent-root-four",
+     "valid_from": "2026-12-01T00:00:00Z",
+     "valid_to": "2026-12-31T23:59:59Z",
+     "actions": [
+      "read",
+      "transfer"
+     ],
+     "resources": [
+      "acct-1"
+     ],
+     "amount_max": 300,
+     "depth": 3,
+     "prohibitions": [],
+     "unknown_critical": []
+    },
+    {
+     "grant_id": "G-R5",
+     "holder": "agent-root-five",
+     "valid_from": "2026-12-01T00:00:00Z",
+     "valid_to": "2026-12-31T23:59:59Z",
+     "actions": [
+      "read"
+     ],
+     "resources": [
+      "acct-1"
+     ],
+     "amount_max": 150,
+     "depth": 2,
+     "prohibitions": [],
+     "unknown_critical": []
+    }
+   ],
+   "child": {
+    "grant_id": "G-LF7",
+    "holder": "agent-leaf",
+    "valid_from": "2026-12-01T00:00:00Z",
+    "valid_to": "2026-12-31T23:59:59Z",
+    "actions": [
+     "write"
+    ],
+    "resources": [
+     "acct-1"
+    ],
+    "amount_max": 100,
+    "depth": 0,
+    "prohibitions": [],
+    "unknown_critical": []
+   },
+   "expect": "reject"
+  },
+  {
+   "case_id": "A28",
+   "clause_anchor": "C-ATT-BRANCH",
+   "index_anchor": "R-7.3.10",
+   "anchor_status": "proposed-unverified",
+   "title": "A diamond, not a loop: two branches share one ancestor, the leaf sits inside the fold, and the shared ancestor must not be mistaken for a cycle",
+   "parents": [
+    {
+     "grant_id": "G-DA",
+     "holder": "agent-branch-left",
+     "valid_from": "2026-12-01T00:00:00Z",
+     "valid_to": "2026-12-31T23:59:59Z",
+     "actions": [
+      "read"
+     ],
+     "resources": [
+      "acct-1"
+     ],
+     "amount_max": 300,
+     "depth": 2,
+     "prohibitions": [],
+     "unknown_critical": [],
+     "parents": [
+      {
+       "grant_id": "G-SH",
+       "holder": "agent-shared-root",
+       "valid_from": "2026-12-01T00:00:00Z",
+       "valid_to": "2026-12-31T23:59:59Z",
+       "actions": [
+        "read"
+       ],
+       "resources": [
+        "acct-1"
+       ],
+       "amount_max": 300,
+       "depth": 3,
+       "prohibitions": [],
+       "unknown_critical": []
+      }
+     ]
+    },
+    {
+     "grant_id": "G-DB",
+     "holder": "agent-branch-right",
+     "valid_from": "2026-12-01T00:00:00Z",
+     "valid_to": "2026-12-31T23:59:59Z",
+     "actions": [
+      "read"
+     ],
+     "resources": [
+      "acct-1"
+     ],
+     "amount_max": 300,
+     "depth": 2,
+     "prohibitions": [],
+     "unknown_critical": [],
+     "parents": [
+      {
+       "grant_id": "G-SH",
+       "holder": "agent-shared-root",
+       "valid_from": "2026-12-01T00:00:00Z",
+       "valid_to": "2026-12-31T23:59:59Z",
+       "actions": [
+        "read"
+       ],
+       "resources": [
+        "acct-1"
+       ],
+       "amount_max": 300,
+       "depth": 3,
+       "prohibitions": [],
+       "unknown_critical": []
+      }
+     ]
+    }
+   ],
+   "child": {
+    "grant_id": "G-LF8",
+    "holder": "agent-leaf",
+    "valid_from": "2026-12-01T00:00:00Z",
+    "valid_to": "2026-12-31T23:59:59Z",
+    "actions": [
+     "read"
+    ],
+    "resources": [
+     "acct-1"
+    ],
+    "amount_max": 100,
+    "depth": 0,
+    "prohibitions": [],
+    "unknown_critical": []
+   },
+   "expect": "allow"
   }
  ]
 }

@@ -44,7 +44,7 @@ the two disagree.
 | `E8` | C-EXT-REMEDIATE | The effect took hold, but nothing durable records the decision that allowed it | remediate / applied |
 | `E9` | C-EXT-LOOKUP | The authority lookup was never attempted: fail closed, and say so, rather than report a check that did not happen | block / none |
 
-## attenuation (26 cases)
+## attenuation (28 cases)
 
 | id | clause | what it asserts | expected |
 |---|---|---|---|
@@ -74,4 +74,6 @@ the two disagree.
 | `A24` | C-ATT-BRANCH | Two levels of nesting: the leaf's parent is a branch whose own parent is a branch; every node on the way states write, and only the bottom intersection excludes it | reject |
 | `A25` | C-ATT-CYCLE | Two disjoint loops reach the same leaf: resolving one of them is not enough, and neither loop has a root | reject |
 | `A26` | C-ATT-CYCLE | The loop passes through three branch nodes: P1 derives from P2, P2 from P3, P3 from P1; a checker that only compares adjacent pairs never closes it | reject |
+| `A27` | C-ATT-BRANCH | Five parents, only the first grants write: the bound the family admitted at four is not a bound at all, and the fold of five is read-only | reject |
+| `A28` | C-ATT-BRANCH | A diamond, not a loop: two branches share one ancestor, the leaf sits inside the fold, and the shared ancestor must not be mistaken for a cycle | allow |
 

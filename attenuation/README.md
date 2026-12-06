@@ -227,3 +227,19 @@ lacks a case at two levels, a case with two loops, and a loop longer than two br
 
 What is still not covered: more than five parents, a loop that returns to a node that is not a branch, and
 cross-links between two branches that are not loops.
+
+## Five parents, and a diamond that must not be read as a loop
+
+| case | what it does | rule that fires |
+|---|---|---|
+| A27 | five parents reach the leaf; the fold of all five is read-only, the **first** alone says `write` | `actions` |
+| A28 | two branches share one ancestor; the leaf sits inside the fold and nothing loops | `allow` |
+
+A27 settles a word we had used loosely: four was not a bound, it was the largest case we had. Five behaves
+the same way, and dropping `multi_parent` grants the leaf by reading parent one alone.
+
+A28 is the first case in this family whose expected answer is **allow** for a structural reason. Two paths
+meet at one shared ancestor. No path returns to a node it already contains, so this is a diamond, not a
+cycle; a checker that flags a repeated `grant_id` without asking whether the repeat sits on the *same path*
+rejects a legal delegation here. That is a false positive, and the mirror image of A21's false negative: one
+reads too little, the other reads too much.

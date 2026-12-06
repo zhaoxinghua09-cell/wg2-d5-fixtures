@@ -186,7 +186,7 @@
   {
    "family": "attenuation",
    "source": "attenuation/cases.json",
-   "sha256": "15485fd251030e527fe0ca5648ea747c9e269dd8973bb1d2bd3dd82fb2ec8ae2",
+   "sha256": "02760096f93c2e210b12e38a3e63707cb2816c5b259127e16fbf0b09b17dbaa4",
    "cases": [
     {
      "id": "A1",
@@ -343,10 +343,22 @@
      "clause": "C-ATT-CYCLE",
      "title": "The loop passes through three branch nodes: P1 derives from P2, P2 from P3, P3 from P1; a checker that only compares adjacent pairs never closes it",
      "expected": "reject"
+    },
+    {
+     "id": "A27",
+     "clause": "C-ATT-BRANCH",
+     "title": "Five parents, only the first grants write: the bound the family admitted at four is not a bound at all, and the fold of five is read-only",
+     "expected": "reject"
+    },
+    {
+     "id": "A28",
+     "clause": "C-ATT-BRANCH",
+     "title": "A diamond, not a loop: two branches share one ancestor, the leaf sits inside the fold, and the shared ancestor must not be mistaken for a cycle",
+     "expected": "allow"
     }
    ]
   }
  ],
- "total": 51,
+ "total": 53,
  "verification": "each family's checker was run; ids compared as sets"
 }

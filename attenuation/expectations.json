@@ -130,6 +130,16 @@
    "decision": "reject",
    "rule": "acyclic",
    "why": "the loop is three branches long. Pairwise comparison of adjacent nodes finds nothing wrong; only carrying the set of grant ids along the path closes it"
+  },
+  "A27": {
+   "decision": "reject",
+   "rule": "actions",
+   "why": "five paths reach the leaf; the fold of all five is read-only and only the first parent says write. Four was never a principled bound - it was the largest case we had"
+  },
+  "A28": {
+   "decision": "allow",
+   "rule": "attenuated",
+   "why": "the shared ancestor is reached twice but no path returns to a node it already contains, so this is a diamond and not a cycle. A checker that flags repeated grant ids without checking the path would reject a legal delegation here"
   }
  }
 }

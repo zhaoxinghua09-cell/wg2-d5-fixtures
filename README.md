@@ -22,6 +22,16 @@
 带上平台换行，摘要在别处就不成立，而校验器当时看不出来。0.1.25 加一条：包内每个文本文件都不得含 CRLF 或孤立
 CR；`D29` 把 README 改写成 CRLF、摘要同步更新——所有摘要都对，文件仍是错的字节——必须判红。
 
+## v0.1.49：五个父节点，以及一个不能被当成环的菱形
+
+0.1.49 补两件事，一件是加宽，一件是**防误判**。
+
+A27：五个父到达叶子，五路求交是只读，只有第一条父说 `write`。它顺手把一句话钉住：四从来不是边界，只是我们当时最大的案子。
+
+A28：两条分支共用一个祖先，叶子落在折叠结果内，没有任何路径回到自己已有的节点——这是**菱形，不是环**。按「`grant_id` 重复即环」判的实现会把一个合法委托拒掉。这是 A21 的镜像错误：A21 罚读得太少，A28 罚读得太多。
+
+两案一起说明同一件事：结构规则的难点不在"更严"，在**该严的地方严、该放的地方放**。
+
 ## v0.1.48：两层嵌套、两个环、更长的环
 
 0.1.47 之后，缺口只剩"把已有形状各放大一步"：嵌套再深一层、环再多一个、环再长一截。0.1.48 三样各做一案。
@@ -634,8 +644,8 @@ that reads the first envelope cannot miss it. A20 puts it in the middle of a thr
 has to carry it upward, and a checker that validates only the envelopes it touches first never sees it.
 
 Ten rules, all ten load-bearing. `unknown_critical` now flips A5 and A20; `composition` flips four
-cases including A20. The second path agrees 26/26; the aggregate is
-`51 cases, 49 agreed, 2 out of reach, 0 disagreed, 0 skipped`.
+cases including A20. The second path agrees 28/28; the aggregate is
+`53 cases, 51 agreed, 2 out of reach, 0 disagreed, 0 skipped`.
 
 Attribution: R1 gives the subset sentence; the revocation half is read from R2 of the same proposal
 (identity and lifecycle), and that reading is ours. A19 as a fixture is ours.
