@@ -19,7 +19,7 @@ import subprocess
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-PRIORITY = ["acyclic", "unknown_critical", "depth", "actions", "resources", "amount",
+PRIORITY = ["acyclic", "revoked_ancestor", "unknown_critical", "depth", "actions", "resources", "amount",
             "prohibition"]
 
 
@@ -61,6 +61,8 @@ def verdict(case):
 
     if "cycle" in case:
         return "reject", "acyclic"
+    if any(n.get("revoked") for n in (case.get("chain") or [])):
+        return "reject", "revoked_ancestor"
     if leaf.get("unknown_critical") or env["unknown_critical"]:
         fails.add("unknown_critical")
     if not isinstance(leaf.get("depth"), int) or leaf["depth"] >= env["depth"] or leaf["depth"] < 0:

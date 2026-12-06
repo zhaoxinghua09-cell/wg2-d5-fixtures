@@ -558,3 +558,26 @@ second path agrees 18/18; the four-family aggregate is
 
 Neither shape is in R1. The proposal describes a chain; it does not describe three parents or a
 cycle - the family README says so, and `C-ATT-CYCLE` is marked ours with no external source.
+
+## 0.1.43 - a revoked ancestor, and an extension in the middle
+
+| case | what it does | rule |
+|---|---|---|
+| A19 | the middle grant was revoked on 2 December; every field of the leaf still sits inside it | `revoked_ancestor` |
+| A20 | three hops, and the **middle** carries an unknown critical extension | `unknown_critical` |
+
+A19 separates "compares fields" from "establishes the grant". Nothing about the leaf is wrong - actions,
+resources, amount, window, all inside the revoked parent. A checker that walks the chain field by field
+grants it, and that is precisely what revocation means: the fields do not change, the grant stops
+authorizing.
+
+A20 is the same trap one layer up. A5 puts the unknown critical extension at the root, where a checker
+that reads the first envelope cannot miss it. A20 puts it in the middle of a three-hop chain; composition
+has to carry it upward, and a checker that validates only the envelopes it touches first never sees it.
+
+Ten rules, all ten load-bearing. `unknown_critical` now flips A5 and A20; `composition` flips four
+cases including A20. The second path agrees 20/20; the aggregate is
+`45 cases, 43 agreed, 2 out of reach, 0 disagreed, 0 skipped`.
+
+Attribution: R1 gives the subset sentence; the revocation half is read from R2 of the same proposal
+(identity and lifecycle), and that reading is ours. A19 as a fixture is ours.

@@ -44,7 +44,7 @@ the two disagree.
 | `E8` | C-EXT-REMEDIATE | The effect took hold, but nothing durable records the decision that allowed it | remediate / applied |
 | `E9` | C-EXT-LOOKUP | The authority lookup was never attempted: fail closed, and say so, rather than report a check that did not happen | block / none |
 
-## attenuation (18 cases)
+## attenuation (20 cases)
 
 | id | clause | what it asserts | expected |
 |---|---|---|---|
@@ -66,4 +66,6 @@ the two disagree.
 | `A16` | C-ATT-BRANCH | Two parents agree on read/acct-1 up to 200 and 300; the agent asks for 150 - the one branching case that must be allowed, so the branch cases are not all refusals | allow |
 | `A17` | C-ATT-BRANCH | Three parents, only the first grants write; the agent asks for write - folding must be a fold, not a two-way comparison | reject |
 | `A18` | C-ATT-CYCLE | A delegates to B and B delegates back to A; the leaf asks for read within what the loop would permit - there is no root, so no envelope exists | reject |
+| `A19` | C-ATT-REVOKED | The parent's grant was revoked on 2 December; every field of the child still sits inside it, and a field-by-field checker grants it | reject |
+| `A20` | C-ATT-CRITICAL | The middle of a three-hop chain carries an unknown critical extension; the leaf sits inside every stated field | reject |
 

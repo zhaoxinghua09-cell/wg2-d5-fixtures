@@ -12,7 +12,7 @@ import os
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-RULES = ["acyclic", "unknown_critical", "depth", "actions", "resources", "amount", "prohibition",
+RULES = ["acyclic", "revoked_ancestor", "unknown_critical", "depth", "actions", "resources", "amount", "prohibition",
          "composition", "multi_parent"]
 
 
@@ -78,6 +78,10 @@ def derive(case, skip=()):
     """Return (decision, rule). First failing rule wins; order is part of the answer."""
     if "cycle" in case and "acyclic" not in skip:
         return "reject", "acyclic"
+    if "revoked_ancestor" not in skip:
+        for node in (case.get("chain", []) if "chain" in case else []):
+            if node.get("revoked"):
+                return "reject", "revoked_ancestor"
     parent = envelope_of(case, skip)
     ch = subject_of(case)
     if "unknown_critical" not in skip and (ch.get("unknown_critical") or parent.get("unknown_critical")):

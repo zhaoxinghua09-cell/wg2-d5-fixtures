@@ -1170,6 +1170,146 @@
     "depth": 1
    },
    "expect": "reject"
+  },
+  {
+   "case_id": "A19",
+   "clause_anchor": "C-ATT-REVOKED",
+   "index_anchor": "R-7.3.4",
+   "anchor_status": "proposed-unverified",
+   "title": "The parent's grant was revoked on 2 December; every field of the child still sits inside it, and a field-by-field checker grants it",
+   "parent": {
+    "valid_from": "2026-12-01T00:00:00Z",
+    "valid_to": "2026-12-31T23:59:59Z",
+    "unknown_critical": [],
+    "prohibitions": [],
+    "grant_id": "G-R1",
+    "holder": "agent-alpha",
+    "actions": [
+     "read",
+     "write"
+    ],
+    "resources": [
+     "acct-1"
+    ],
+    "amount_max": 500,
+    "depth": 3
+   },
+   "chain": [
+    {
+     "valid_from": "2026-12-01T00:00:00Z",
+     "valid_to": "2026-12-31T23:59:59Z",
+     "unknown_critical": [],
+     "prohibitions": [],
+     "grant_id": "G-R2",
+     "holder": "agent-beta",
+     "actions": [
+      "read",
+      "write"
+     ],
+     "resources": [
+      "acct-1"
+     ],
+     "amount_max": 400,
+     "depth": 2,
+     "revoked": true,
+     "revoked_at": "2026-12-02T09:00:00Z"
+    }
+   ],
+   "leaf": {
+    "valid_from": "2026-12-01T00:00:00Z",
+    "valid_to": "2026-12-31T23:59:59Z",
+    "unknown_critical": [],
+    "prohibitions": [],
+    "grant_id": "G-R3",
+    "holder": "agent-delta",
+    "actions": [
+     "read"
+    ],
+    "resources": [
+     "acct-1"
+    ],
+    "amount_max": 100,
+    "depth": 1
+   },
+   "expect": "reject"
+  },
+  {
+   "case_id": "A20",
+   "clause_anchor": "C-ATT-CRITICAL",
+   "index_anchor": "R-7.3.2",
+   "anchor_status": "proposed-unverified",
+   "title": "The middle of a three-hop chain carries an unknown critical extension; the leaf sits inside every stated field",
+   "parent": {
+    "valid_from": "2026-12-01T00:00:00Z",
+    "valid_to": "2026-12-31T23:59:59Z",
+    "unknown_critical": [],
+    "prohibitions": [],
+    "grant_id": "G-U1",
+    "holder": "agent-alpha",
+    "actions": [
+     "read",
+     "transfer"
+    ],
+    "resources": [
+     "acct-1"
+    ],
+    "amount_max": 500,
+    "depth": 4
+   },
+   "chain": [
+    {
+     "valid_from": "2026-12-01T00:00:00Z",
+     "valid_to": "2026-12-31T23:59:59Z",
+     "unknown_critical": [
+      "ext-fg-tida-unknown-7"
+     ],
+     "prohibitions": [],
+     "grant_id": "G-U2",
+     "holder": "agent-beta",
+     "actions": [
+      "read",
+      "transfer"
+     ],
+     "resources": [
+      "acct-1"
+     ],
+     "amount_max": 400,
+     "depth": 3
+    },
+    {
+     "valid_from": "2026-12-01T00:00:00Z",
+     "valid_to": "2026-12-31T23:59:59Z",
+     "unknown_critical": [],
+     "prohibitions": [],
+     "grant_id": "G-U3",
+     "holder": "agent-gamma",
+     "actions": [
+      "read"
+     ],
+     "resources": [
+      "acct-1"
+     ],
+     "amount_max": 300,
+     "depth": 2
+    }
+   ],
+   "leaf": {
+    "valid_from": "2026-12-01T00:00:00Z",
+    "valid_to": "2026-12-31T23:59:59Z",
+    "unknown_critical": [],
+    "prohibitions": [],
+    "grant_id": "G-U4",
+    "holder": "agent-delta",
+    "actions": [
+     "read"
+    ],
+    "resources": [
+     "acct-1"
+    ],
+    "amount_max": 100,
+    "depth": 1
+   },
+   "expect": "reject"
   }
  ]
 }

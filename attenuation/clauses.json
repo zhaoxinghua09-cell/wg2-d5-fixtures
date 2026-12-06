@@ -40,6 +40,10 @@
   "C-ATT-CYCLE": {
    "text": "A delegation graph that contains a cycle has no root, so no ancestor envelope can be established. A verifier that cannot name a chain back to a root rejects; it does not assume the loop is bounded.",
    "owner": "ours - no external source states this. R1 of the Multi-Level proposal assumes a chain and does not address cycles; the requirement is R1's first sentence applied to a shape it does not enumerate."
+  },
+  "C-ATT-REVOKED": {
+   "text": "A grant that has been revoked authorizes nothing, so no descendant can sit inside it. A verifier that establishes revocation rejects before comparing fields.",
+   "owner": "R1's subset sentence applied to a revoked parent; the revocation half is R2 of the same proposal (identity and lifecycle), read by us. Case A19 is ours."
   }
  }
 }

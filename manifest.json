@@ -1,7 +1,7 @@
 {
  "artifact": "uibc-rollover-vectors / WG2 D5 fixture subset",
- "version": "0.1.42",
- "generated_at": "2026-12-06T16:35:00+08:00",
+ "version": "0.1.43",
+ "generated_at": "2026-12-06T17:45:00+08:00",
  "spec_ref": {
   "contribution": "FG-TIDA-WG2-004",
   "contribution_version": "0.5",
@@ -16,38 +16,38 @@
   },
   {
    "path": "CASES.md",
-   "bytes": 5982,
-   "sha256": "f050ba8e516f546ae920b813df34641f380754eadb2220888d45b6ca98ca7a70"
+   "bytes": 6300,
+   "sha256": "843ccb20857e9c39be533946348ba6d11e53ca4d427613b143259d1c6198675b"
   },
   {
    "path": "README.md",
-   "bytes": 40109,
-   "sha256": "41a5c7494f8a1a850f154f787201b925770c7a2a8b6597ef2a4292db0593156c"
+   "bytes": 41484,
+   "sha256": "3c02669f945bac1e0099338d6285f71658bdf96b05cab73a31076bd134a6ad29"
   },
   {
    "path": "attenuation/README.md",
-   "bytes": 7504,
-   "sha256": "15c3007856a92c5aa4ff450e1cade64d53584e4a509dcf1baa0335dc6b69edf1"
+   "bytes": 8788,
+   "sha256": "21789557d960eb375e82da097a5e831e2e27a33bb57a9bef52600179350dbeef"
   },
   {
    "path": "attenuation/cases.json",
-   "bytes": 24934,
-   "sha256": "35f343eb31fc1e23f76a4a7b8defed5d5ca7d2d08ddf1b6941181fbe9f5ea914"
+   "bytes": 28001,
+   "sha256": "0a7b9e557e0d0e75c375270360b7a6462cf95bbce918b8be1326f9dc62d168c1"
   },
   {
    "path": "attenuation/check_attenuation.py",
-   "bytes": 9849,
-   "sha256": "396bea293f229245273b80d0af82e20815006a60563f4cb7631e5da03d15fc4f"
+   "bytes": 10068,
+   "sha256": "4e5dc926d2eccbb8dbe2bd70091e382100790a7a9bb42d52b1e6787bea930eab"
   },
   {
    "path": "attenuation/clauses.json",
-   "bytes": 3251,
-   "sha256": "b5201bc3ecd47bfd5656bac942051d1cf1b2533f288ebbc4c515c7d87b19d9c3"
+   "bytes": 3616,
+   "sha256": "4c22822a08ff6d9e6d1709e2d79e2d6be9e982a2091e26cf4bd4a7aa1b3c294b"
   },
   {
    "path": "attenuation/expectations.json",
-   "bytes": 1846,
-   "sha256": "9c02f1225278b357294baf9dd7ee3ae65f93c1270517f7402e53ab4bb28056da"
+   "bytes": 2063,
+   "sha256": "96117c5c6ef9b3362d5a0b4244f35cb1244e870151cc73533d31f3bad7c698e3"
   },
   {
    "path": "attenuation/make_manifest.py",
@@ -56,18 +56,18 @@
   },
   {
    "path": "attenuation/manifest.json",
-   "bytes": 1261,
-   "sha256": "79d1df05fb5aefba5a0d4fd28258d3284743f034679d44bc0447c69db439ec93"
+   "bytes": 1262,
+   "sha256": "26553a8e315601af7e43629c6934cdcb0ac64688497d45bd544fd3150c75c178"
   },
   {
    "path": "attenuation/second_opinion_attn.py",
-   "bytes": 4964,
-   "sha256": "5ddfa4b806c0a4e1a60d3a66e98038f066c4efebac33c587074ed5ae718ee792"
+   "bytes": 5093,
+   "sha256": "5677990e977ed3fdee5bafe44b3d2a27117f478e8207fec2d273ad3107ba44e6"
   },
   {
    "path": "attenuation/verdict_fingerprint.txt",
-   "bytes": 1305,
-   "sha256": "c2e90ba91a5802b3a433c458001c56c61ebbf9db429547fec93cb9ec2445c541"
+   "bytes": 1441,
+   "sha256": "f6365266e254b2f1d497b967fc9f36ce2622e89166d68c38ffc9eb15dceabdf7"
   },
   {
    "path": "audit_defects.py",
@@ -131,8 +131,8 @@
   },
   {
    "path": "index.json",
-   "bytes": 10438,
-   "sha256": "878eac1301ad41e8b041b9d7a32307b9b2bfd799af41473b69fadfae99212787"
+   "bytes": 10894,
+   "sha256": "d1e12f310fc5aba484531cc3e4d2e1f1b8401be1f188c6607f5eaf50193ace00"
   },
   {
    "path": "make_index.py",

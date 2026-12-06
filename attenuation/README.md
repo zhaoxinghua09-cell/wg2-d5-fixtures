@@ -132,3 +132,24 @@ predicate runs. Drop it and the checker folds the loop, computes an envelope, an
 which is the failure, and it is silent.
 
 Nine rules now. The self-test drops each one; A17 flips with `multi_parent`, A18 flips with `acyclic`.
+
+## A revoked ancestor, and an extension in the middle
+
+| case | what it does | rule that fires |
+|---|---|---|
+| A19 | the middle grant was revoked on 2 December; every field of the leaf still sits inside it | `revoked_ancestor` |
+| A20 | a three-hop chain where the **middle** carries an unknown critical extension | `unknown_critical` |
+
+A19 is the case that separates "compares fields" from "establishes the grant". Nothing about the leaf
+is wrong: actions, resources, amount and window are all inside the revoked parent's. A checker that
+walks the chain and compares field by field grants it - and that is what revocation means, the fields
+do not change, the grant stops authorizing.
+
+A20 is the same idea one layer up: A5 puts the unknown critical extension at the root, where a checker
+that reads the first envelope cannot miss it. A20 puts it in the middle. Composition must carry it
+upward; a checker that validates only the envelopes it happens to touch first never sees it.
+
+Ten rules. `revoked_ancestor` is load-bearing on A19 alone; `unknown_critical` now flips A5 and A20.
+
+Attribution: R1 gives the subset sentence, and the revocation half is read from R2 (identity and
+lifecycle) of the same proposal - our reading, not a quoted requirement. A19 as a fixture is ours.

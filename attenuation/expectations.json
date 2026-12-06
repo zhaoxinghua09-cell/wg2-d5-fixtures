@@ -90,6 +90,16 @@
    "decision": "reject",
    "rule": "acyclic",
    "clause_anchor": "C-ATT-CYCLE"
+  },
+  "A19": {
+   "decision": "reject",
+   "rule": "revoked_ancestor",
+   "clause_anchor": "C-ATT-REVOKED"
+  },
+  "A20": {
+   "decision": "reject",
+   "rule": "unknown_critical",
+   "clause_anchor": "C-ATT-CRITICAL"
   }
  }
 }

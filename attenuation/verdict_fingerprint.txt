@@ -16,4 +16,6 @@ A1   allow  rule=attenuated       clause=C-ATT-ATTENUATION hops=1
   A16  allow  rule=attenuated       clause=C-ATT-BRANCH     hops=1 
   A17  reject rule=actions          clause=C-ATT-BRANCH     hops=1 
   A18  reject rule=acyclic          clause=C-ATT-CYCLE      hops=1 
-  fingerprint: 624bc1c2cc4bc88b8b7639c717fef27b54f5b61b1ad8558643c458091ed6e37b
+  A19  reject rule=revoked_ancestor clause=C-ATT-REVOKED    hops=2 
+  A20  reject rule=unknown_critical clause=C-ATT-CRITICAL   hops=3 
+  fingerprint: 74f9a69c243a2fa561db00807251769e394208a58b7f2b3a2677623287cc5b1b

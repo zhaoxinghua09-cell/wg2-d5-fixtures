@@ -186,7 +186,7 @@
   {
    "family": "attenuation",
    "source": "attenuation/cases.json",
-   "sha256": "35f343eb31fc1e23f76a4a7b8defed5d5ca7d2d08ddf1b6941181fbe9f5ea914",
+   "sha256": "0a7b9e557e0d0e75c375270360b7a6462cf95bbce918b8be1326f9dc62d168c1",
    "cases": [
     {
      "id": "A1",
@@ -295,10 +295,22 @@
      "clause": "C-ATT-CYCLE",
      "title": "A delegates to B and B delegates back to A; the leaf asks for read within what the loop would permit - there is no root, so no envelope exists",
      "expected": "reject"
+    },
+    {
+     "id": "A19",
+     "clause": "C-ATT-REVOKED",
+     "title": "The parent's grant was revoked on 2 December; every field of the child still sits inside it, and a field-by-field checker grants it",
+     "expected": "reject"
+    },
+    {
+     "id": "A20",
+     "clause": "C-ATT-CRITICAL",
+     "title": "The middle of a three-hop chain carries an unknown critical extension; the leaf sits inside every stated field",
+     "expected": "reject"
     }
    ]
   }
  ],
- "total": 43,
+ "total": 45,
  "verification": "each family's checker was run; ids compared as sets"
 }
