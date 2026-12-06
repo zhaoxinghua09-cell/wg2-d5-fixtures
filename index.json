@@ -186,7 +186,7 @@
   {
    "family": "attenuation",
    "source": "attenuation/cases.json",
-   "sha256": "d1c7674da34e15b910de99f88a2fc73869ba3ec08e2d87db6d8b7a0841a71ca3",
+   "sha256": "54970f5bc6de4a0835f02679ec7038a154bfff3b3bd8e4d29e1ea14170759fd0",
    "cases": [
     {
      "id": "A1",
@@ -313,10 +313,22 @@
      "clause": "C-ATT-BRANCH",
      "title": "The parent is itself a branch: it states write for itself, but the fold of its own two parents drops write, so the leaf asking for write is outside the authority it inherits",
      "expected": "reject"
+    },
+    {
+     "id": "A22",
+     "clause": "C-ATT-BRANCH",
+     "title": "Four parents, only the first grants write: the intersection of all four is read-only, and a checker that takes the first parent as the envelope grants the leaf",
+     "expected": "reject"
+    },
+    {
+     "id": "A23",
+     "clause": "C-ATT-CYCLE",
+     "title": "The loop closes through a branch: P1's parent is P2 and P2's parent is P1, so no root exists and the leaf's fields being inside both nodes proves nothing",
+     "expected": "reject"
     }
    ]
   }
  ],
- "total": 46,
+ "total": 48,
  "verification": "each family's checker was run; ids compared as sets"
 }

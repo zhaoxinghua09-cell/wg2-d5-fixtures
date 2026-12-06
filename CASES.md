@@ -44,7 +44,7 @@ the two disagree.
 | `E8` | C-EXT-REMEDIATE | The effect took hold, but nothing durable records the decision that allowed it | remediate / applied |
 | `E9` | C-EXT-LOOKUP | The authority lookup was never attempted: fail closed, and say so, rather than report a check that did not happen | block / none |
 
-## attenuation (21 cases)
+## attenuation (23 cases)
 
 | id | clause | what it asserts | expected |
 |---|---|---|---|
@@ -69,4 +69,6 @@ the two disagree.
 | `A19` | C-ATT-REVOKED | The parent's grant was revoked on 2 December; every field of the child still sits inside it, and a field-by-field checker grants it | reject |
 | `A20` | C-ATT-CRITICAL | The middle of a three-hop chain carries an unknown critical extension; the leaf sits inside every stated field | reject |
 | `A21` | C-ATT-BRANCH | The parent is itself a branch: it states write for itself, but the fold of its own two parents drops write, so the leaf asking for write is outside the authority it inherits | reject |
+| `A22` | C-ATT-BRANCH | Four parents, only the first grants write: the intersection of all four is read-only, and a checker that takes the first parent as the envelope grants the leaf | reject |
+| `A23` | C-ATT-CYCLE | The loop closes through a branch: P1's parent is P2 and P2's parent is P1, so no root exists and the leaf's fields being inside both nodes proves nothing | reject |
 

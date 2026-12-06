@@ -180,3 +180,25 @@ chained and cyclic cases.
 
 What this still does not cover: more than one nested level, more than one cycle, and a cycle that runs
 *through* a branch. Those remain listed as gaps rather than claimed.
+
+## Four parents, and a loop through a branch
+
+| case | what it does | rule that fires |
+|---|---|---|
+| A22 | four parents reach the leaf; the fold of all four is read-only, the **first** one alone says `write` | `actions` |
+| A23 | P1's parent is P2 and P2's parent is P1: there is no root, and every field of the leaf fits inside both | `acyclic` |
+
+A22 is the multi-parent bound the family admitted but never tested past three. It is aimed at the same
+shortcut as A21 from the other side: A21 punishes stopping at the first layer, A22 punishes stopping at
+the first parent. Drop `multi_parent` and the checker reads parent one alone and grants the leaf.
+
+A23 is a loop that closes through a branch rather than through the flat `cycle` key. No root exists, so
+the envelope is undefined - not narrow, undefined. A field-by-field checker sees every leaf field inside
+every node it touches, and grants. The recursion added for A21 finds it because the same `grant_id`
+reappears along one path; the flat `cycle` key never sees it.
+
+Both code paths agree: 23/23. The self-test now shows `acyclic` flipping A18 and A23, `multi_parent`
+flipping five cases including A22. Ten rules, all load-bearing.
+
+What is still not covered: more than one nested level, a loop that passes through more than one branch,
+and more than four parents.

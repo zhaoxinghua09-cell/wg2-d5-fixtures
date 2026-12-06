@@ -61,20 +61,23 @@ def _fold(env, step):
     return env
 
 
-def resolve(node, seen=()):
+def resolve(node, seen=(), allow_cycle=False):
     """The envelope a node actually holds - recursing into a parent that is itself a branch.
 
     This is the whole difference between reading a delegation graph and reading its first layer. A
     parent that is itself a branch holds only what the fold of *its* parents gave it; its own stated
     fields are its claim, not its authority. A checker that treats the branch node as an opaque
     envelope reads the claim as if it were the authority.
+
+    allow_cycle exists only so the self-test can drop the acyclic rule and still have an envelope to
+    compare against: with the rule gone, the loop's last node is taken at its own word.
     """
     gid = node.get("grant_id")
     if gid and gid in seen:
-        return {"__cycle__": True}
+        return _norm(node) if allow_cycle else {"__cycle__": True}
     seen2 = seen + (gid,) if gid else seen
     if "parents" in node:
-        parts = [resolve(p, seen2) for p in node["parents"]]
+        parts = [resolve(p, seen2, allow_cycle) for p in node["parents"]]
         if any("__cycle__" in p for p in parts):
             return {"__cycle__": True}
         env = dict(parts[0])
@@ -83,7 +86,7 @@ def resolve(node, seen=()):
         return env
     if "parent" in node:
         inner = node["parent"]
-        base = resolve(inner, seen2) if ("parents" in inner or "parent" in inner) else _norm(inner)
+        base = resolve(inner, seen2, allow_cycle) if ("parents" in inner or "parent" in inner) else _norm(inner)
         if "__cycle__" in base:
             return {"__cycle__": True}
         return compose([_norm(s) for s in node.get("chain", [])], base)
@@ -92,6 +95,7 @@ def resolve(node, seen=()):
 
 def envelope_of(case, skip=()):
     """The parent a case is judged against: the root when there is no chain, the composition otherwise."""
+    loop_ok = "acyclic" in skip
     if "cycle" in case:
         # No root exists, so this envelope is not a legitimate one. It is computed anyway, so that
         # dropping the acyclic rule has something to compare against and the self-test can show the
@@ -100,15 +104,15 @@ def envelope_of(case, skip=()):
     if "parents" in case:
         if "multi_parent" in skip:
             return case["parents"][0]
-        env = resolve(case["parents"][0])
+        env = resolve(case["parents"][0], (), loop_ok)
         for step in case["parents"][1:]:
-            env = _fold(env, resolve(step))
+            env = _fold(env, resolve(step, (), loop_ok))
         return env
     if "chain" not in case:
-        return resolve(case["parent"])
+        return resolve(case["parent"], (), loop_ok)
     if "composition" in skip:
         return case["parent"]
-    return compose(case["chain"], resolve(case["parent"]))
+    return compose(case["chain"], resolve(case["parent"], (), loop_ok))
 
 
 def subject_of(case):
@@ -158,6 +162,29 @@ def fingerprint(cases):
         lines.append("%s|%s|%s" % (c["case_id"], d, r))
     lines.sort()
     return hashlib.sha256("\n".join(lines).encode()).hexdigest()
+
+
+def _walk(node, stack=(), out=None):
+    """Depth-first over the ancestor edges, reporting whether a grant_id repeats along one path."""
+    out = [] if out is None else out
+    gid = node.get("grant_id")
+    if gid and gid in stack:
+        return True
+    stack = stack + (gid,) if gid else stack
+    found = False
+    for p in node.get("parents", []) or []:
+        found = _walk(p, stack, out) or found
+    if isinstance(node.get("parent"), dict):
+        found = _walk(node["parent"], stack, out) or found
+    return found
+
+
+def _nested_cycle(case):
+    """A loop that closes through a branch, rather than the flat `cycle` key."""
+    roots = list(case.get("parents", []))
+    if isinstance(case.get("parent"), dict):
+        roots.append(case["parent"])
+    return any(_walk(r) for r in roots)
 
 
 def check_structure(cases, clauses, expectations):
@@ -219,6 +246,10 @@ def check_structure(cases, clauses, expectations):
         errs.append("no cyclic case: the acyclic rule is asserted, not tested")
     if not any(isinstance(c.get("parent"), dict) and "parents" in c["parent"] for c in cases):
         errs.append("no nested-branch case: reading only the first layer is asserted against, not tested")
+    if not any(len(c.get("parents", [])) > 3 for c in cases):
+        errs.append("no case with more than three parents: the multi-parent bound is asserted, not tested")
+    if not any(_nested_cycle(c) for c in cases if "cycle" not in c):
+        errs.append("no cycle through a branch: acyclic is tested only on a flat loop")
     for cid in ids:
         if cid not in expectations:
             errs.append("%s: no expectation entry" % cid)

@@ -22,6 +22,18 @@
 带上平台换行，摘要在别处就不成立，而校验器当时看不出来。0.1.25 加一条：包内每个文本文件都不得含 CRLF 或孤立
 CR；`D29` 把 README 改写成 CRLF、摘要同步更新——所有摘要都对，文件仍是错的字节——必须判红。
 
+## v0.1.47：四个父节点，以及穿过分支的环
+
+0.1.46 补了「父节点本身是分支」，0.1.47 补掉同一段里剩下的两格：**四父**与**穿过分支的环**。
+
+A22：四条路径到达叶子，四条求交是只读，只有第一条父单独说 `write`。它和 A21 是同一个捷径的两面——A21 罚「只读一层」，A22 罚「只取第一个父」。抽掉 `multi_parent`，检查器就只看第一个父并放行。
+
+A23：P1 的父是 P2，P2 的父是 P1。没有根，所以包络不是「很窄」，而是**未定义**；逐字段比对的检查器会看到叶子每个字段都落在它碰到的每个节点里，于是放行。A21 引入的递归能抓到它，因为同一路径上 `grant_id` 复现。
+
+两条路径 23/23 一致。自测里 `acyclic` 现在翻 A18 与 A23，`multi_parent` 翻五案含 A22。十规则全承重。
+
+仍未覆盖：多于一层嵌套、穿过一个以上分支的环、多于四个父。
+
 ## v0.1.46：父节点本身也是分支——浅读一层会放行的那种
 
 0.1.46 补的是本族最后一个结构形态：**父节点自己就是分支**。叶子的 `write` 在分支节点自述的动作里，在它两个父节点里只有一个有；它真正持有的是两条路径的交集，`write` 不在其中。
@@ -608,8 +620,8 @@ that reads the first envelope cannot miss it. A20 puts it in the middle of a thr
 has to carry it upward, and a checker that validates only the envelopes it touches first never sees it.
 
 Ten rules, all ten load-bearing. `unknown_critical` now flips A5 and A20; `composition` flips four
-cases including A20. The second path agrees 21/21; the aggregate is
-`46 cases, 44 agreed, 2 out of reach, 0 disagreed, 0 skipped`.
+cases including A20. The second path agrees 23/23; the aggregate is
+`48 cases, 46 agreed, 2 out of reach, 0 disagreed, 0 skipped`.
 
 Attribution: R1 gives the subset sentence; the revocation half is read from R2 of the same proposal
 (identity and lifecycle), and that reading is ours. A19 as a fixture is ours.

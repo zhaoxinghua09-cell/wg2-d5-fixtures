@@ -1,7 +1,7 @@
 {
  "artifact": "uibc-rollover-vectors / WG2 D5 fixture subset",
- "version": "0.1.46",
- "generated_at": "2026-12-06T21:30:00+08:00",
+ "version": "0.1.47",
+ "generated_at": "2026-12-06T22:20:00+08:00",
  "spec_ref": {
   "contribution": "FG-TIDA-WG2-004",
   "contribution_version": "0.5",
@@ -16,33 +16,33 @@
   },
   {
    "path": "CASES.md",
-   "bytes": 6510,
-   "sha256": "d7587a4ac348fa9d6686463a7531e5d41221c077016ef048699a57d74ba99012"
+   "bytes": 6895,
+   "sha256": "c5cb85f9f799da93548a0420144bf21c326b9108924a216db1e645160a68c370"
   },
   {
    "path": "CHANGELOG.md",
-   "bytes": 5555,
-   "sha256": "d5a7a0a1c6ea88ccb6a11cec64a68034e75a1cad593c8f6b0d8e9c6307f0a5d3"
+   "bytes": 5650,
+   "sha256": "95bebe8e5af4d8269b38ef80fbf6f684d42ce347ade3411a4d452ce81f6f0275"
   },
   {
    "path": "README.md",
-   "bytes": 45600,
-   "sha256": "8b5f928e73076cd43fa54378b577df93e53f1667b113cf4dcb2e6faf2a6877c7"
+   "bytes": 46568,
+   "sha256": "e71394e8be225b53362755c54f35e6c6f7dfb8c8f967cd6e6b892ff9cd2d9c40"
   },
   {
    "path": "attenuation/README.md",
-   "bytes": 10404,
-   "sha256": "f642932e9fa2eba302e63f80fdab5a51dd2558632ce0d33148c25d22a1acb01d"
+   "bytes": 11733,
+   "sha256": "7912058f6c3492e2dcaa5ca88012c646695e1e27c4f3e2db7597d712c4dfc3d3"
   },
   {
    "path": "attenuation/cases.json",
-   "bytes": 29799,
-   "sha256": "d1c7674da34e15b910de99f88a2fc73869ba3ec08e2d87db6d8b7a0841a71ca3"
+   "bytes": 33612,
+   "sha256": "54970f5bc6de4a0835f02679ec7038a154bfff3b3bd8e4d29e1ea14170759fd0"
   },
   {
    "path": "attenuation/check_attenuation.py",
-   "bytes": 12551,
-   "sha256": "e9462fc2a475120a20514c759155c3ae3a71ac421f59cac0d117c7c5cd46fecf"
+   "bytes": 14031,
+   "sha256": "cc84c0171ac709fc63fdd395e89074df003770663dfc9496008688382464518f"
   },
   {
    "path": "attenuation/clauses.json",
@@ -51,8 +51,8 @@
   },
   {
    "path": "attenuation/expectations.json",
-   "bytes": 2349,
-   "sha256": "2f08a0ace3fc67bbb01ecda17a4948d1d950a309873fee67df165310f05b0f4d"
+   "bytes": 2862,
+   "sha256": "b4e0a72a90c91f5b7fc51556e79505ed4a05f32422184e1d2b93475ec5a27732"
   },
   {
    "path": "attenuation/make_manifest.py",
@@ -62,7 +62,7 @@
   {
    "path": "attenuation/manifest.json",
    "bytes": 1263,
-   "sha256": "b59a475cd5e591c93ca74d1cb5ed132338acdb7a71d7821544450011f4cf81b9"
+   "sha256": "6c10ebf9471ce413cb85e26927aff4e04ea7cc75a22257ea15d7e370857565bc"
   },
   {
    "path": "attenuation/second_opinion_attn.py",
@@ -71,8 +71,8 @@
   },
   {
    "path": "attenuation/verdict_fingerprint.txt",
-   "bytes": 1509,
-   "sha256": "eca3ac7b7936707e7c0c8e0868fdcfdec509989afadad2f004d3f198e2c91962"
+   "bytes": 1645,
+   "sha256": "ecae25917e94bb7e03a2f9a083952e3e50c3e989a495924e3907270ef0bd0b2b"
   },
   {
    "path": "audit_defects.py",
@@ -141,13 +141,13 @@
   },
   {
    "path": "history.json",
-   "bytes": 3906,
-   "sha256": "d1fdd0b6621e8a7b7e79e4b0468eaf684b469773f9ceb262218c3ab81a33e22b"
+   "bytes": 4011,
+   "sha256": "770d7485add683c56e903f93ae9226ec6c0d86d1a03004f1c1685d1972770bfb"
   },
   {
    "path": "index.json",
-   "bytes": 11173,
-   "sha256": "bc6328ce4db56eac02e67ca4bf737144f599dd0c34490176be577270e4b4d32c"
+   "bytes": 11696,
+   "sha256": "c21e444126e6952748c3bc367801144eed4c17bd0c3be49663dcb2ffeff6ff62"
   },
   {
    "path": "make_index.py",
@@ -310,7 +310,7 @@
   {
    "name": "attn-check",
    "command": "python attenuation/check_attenuation.py",
-   "requires": "stdlib only; 21 attenuation cases over ten rules: chains, branch composition, a nested branch, a cycle; their own fingerprint",
+   "requires": "stdlib only; 23 attenuation cases over ten rules: chains, branch composition, a nested branch, four parents, a loop through a branch; their own fingerprint",
    "checks": ""
   },
   {
@@ -322,7 +322,7 @@
   {
    "name": "attn-second-opinion",
    "command": "python attenuation/second_opinion_attn.py --compare",
-   "requires": "stdlib only; a second implementation over the 21 attenuation cases, resolves nested branches independently, reports n/n agreed; same author, not a third party",
+   "requires": "stdlib only; a second implementation over the 23 attenuation cases, resolves nested branches and nested loops independently; same author, not a third party",
    "checks": ""
   },
   {
@@ -384,7 +384,7 @@
   },
   {
    "dir": "attenuation",
-   "case": "delegation attenuation (21 cases over 10 rules; one-, two- and three-hop chains, branch composition, a parent that is itself a branch, one cycle; R1 of the Multi-Level Delegated Authorization proposal)"
+   "case": "delegation attenuation (23 cases over 10 rules; chains, branch composition, a parent that is itself a branch, four parents, a loop through a branch; R1 of the Multi-Level Delegated Authorization proposal)"
   }
  ]
 }

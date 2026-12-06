@@ -1,11 +1,11 @@
 d5-fixtures 0.1.46 run log
-recorded 2026-12-06T11:04+0800
+recorded 2026-12-06T11:20+0800
 package root: this directory
-manifest.json sha256: a81e7ed140a0ab24fdf55a3f3c2db54830617cbb33783efa6da27d8c2b53ad13
+manifest.json sha256: 87ea512ef3bfdcfb20c260875acb85070fcc231c325a120e2a541da03120104a
 manifest.json is deliberately not listed in its own files array; this line is its record.
 
 ### $ d5_lint.py . --run --twice
-d5_lint  D:\Workbuddy\00-总控台\发布前审查\20261205_ITU_WG2_门禁\_x067\d5-fixtures-0.1.46
+d5_lint  D:\Workbuddy\00-总控台\发布前审查\20261205_ITU_WG2_门禁\_x070\d5-fixtures-0.1.47
   artifact ./attenuation                              8 declared files verified
   artifact ./ext-seven                                9 declared files verified
   artifact ./pair-revocation                          8 declared files verified
@@ -51,7 +51,7 @@ RESULT: PASS
 rc=0
 
 ### $ check_changelog.py
-RESULT: PASS (changelog, history, index and manifest agree; 46 cases, 8 rows, 45 history entries)
+RESULT: PASS (changelog, history, index and manifest agree; 48 cases, 9 rows, 46 history entries)
 rc=0
 
 ### $ attenuation/check_attenuation.py --self-test
@@ -76,20 +76,22 @@ rc=0
   A19  reject rule=revoked_ancestor clause=C-ATT-REVOKED    hops=2 
   A20  reject rule=unknown_critical clause=C-ATT-CRITICAL   hops=3 
   A21  reject rule=actions          clause=C-ATT-BRANCH     hops=2 
-  fingerprint: d58340ce5a9daf5fec20d8e3b2a66863df07cbcccaa3d21f9b0223fab43e66e2
+  A22  reject rule=actions          clause=C-ATT-BRANCH     hops=1 
+  A23  reject rule=acyclic          clause=C-ATT-CYCLE      hops=2 
+  fingerprint: d9d65bac98192d0427454769e2c0307f1d5b2ad674ac49cdbf37054d4637003d
   -- rule drop --
-  acyclic          flips 1 case(s)  A18
+  acyclic          flips 2 case(s)  A18,A23
   revoked_ancestor flips 1 case(s)  A19
   unknown_critical flips 2 case(s)  A5,A20
   depth            flips 1 case(s)  A6
-  actions          flips 5 case(s)  A2,A11,A13,A17,A21
+  actions          flips 6 case(s)  A2,A11,A13,A17,A21,A22
   resources        flips 3 case(s)  A7,A10,A14
   amount           flips 2 case(s)  A3,A9
   prohibition      flips 2 case(s)  A4,A15
   composition      flips 4 case(s)  A9,A10,A11,A20
-  multi_parent     flips 4 case(s)  A13,A14,A15,A17
+  multi_parent     flips 5 case(s)  A13,A14,A15,A17,A22
   clean control: all 10 rules load-bearing
-RESULT: PASS (21/21 matched)
+RESULT: PASS (23/23 matched)
 rc=0
 
 ### $ attenuation/second_opinion_attn.py --compare
@@ -114,8 +116,10 @@ rc=0
   A19  reject revoked_ancestor
   A20  reject unknown_critical
   A21  reject actions         
-  fingerprint: 178eee4d01b51afb33e98faec385dc0fede505f9660c4ea903c343f528ae92bb
-  compare: 21/21 agreed, 0 skipped
+  A22  reject actions         
+  A23  reject acyclic         
+  fingerprint: f1883605db24d737c3afb34c9e5cf51dd9d1c5fc651be2a6e135e4118430ff31
+  compare: 23/23 agreed, 0 skipped
 RESULT: PASS
 rc=0
 

@@ -105,6 +105,16 @@
    "decision": "reject",
    "rule": "actions",
    "why": "the branch node's own action list is a claim; what it holds is the intersection of its two parents, which excludes write. A checker that stops at the first layer reads the claim as authority and grants the leaf"
+  },
+  "A22": {
+   "decision": "reject",
+   "rule": "actions",
+   "why": "four paths reach the leaf and the fold of all four is read-only; the first parent alone says write, which is why taking one parent as the envelope is the failure this case targets"
+  },
+  "A23": {
+   "decision": "reject",
+   "rule": "acyclic",
+   "why": "the delegation graph has no root: P1 derives from P2 and P2 from P1. The leaf's fields happen to sit inside both, so a field-by-field checker grants it; the grant itself is undefined"
   }
  }
 }
