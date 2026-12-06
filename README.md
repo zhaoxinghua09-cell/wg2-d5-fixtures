@@ -226,7 +226,7 @@ WG2 issue #2 的评论点到一处退化：`indeterminate` 既能表示"查过�
 `check_claims.py` recomputes each of these and looks for the sentence verbatim; `manifest files` is the length of the manifest's own list, the same number the validator prints, not one more. If the prose drifts, the
 build fails; a digest can pin the bytes and still let the sentence lie.
 
-manifest files: 32
+manifest files: 33
 21 checks with no third-party packages
 29 entries plus a clean control
 exactly 1 of them must pass
@@ -259,7 +259,7 @@ That is the point - coverage grew, verdicts did not.
 Run `python d5_lint.py .` from the package root; add `--run` to execute every
 declared entry point, `--twice` to require identical exits on both runs.
 
-The first `--run` also caught the README: it still said `manifest files: 32`
+The first `--run` also caught the README: it still said `manifest files: 33`
 and `20 checks` while the package had grown past both, i.e. the sentence-writing
 checker had itself gone out of the loop. A number in prose is a claim like any
 other, and prose does not update itself. Both are corrected here, and `claims`
@@ -319,7 +319,7 @@ still said 23. `check_claims.py` caught it on the anonymous re-run rather than
 here:
 
 ```
-- claim 'files': the README does not contain 'manifest files: 32'; the prose and
+- claim 'files': the README does not contain 'manifest files: 33'; the prose and
   the package disagree
 ```
 
@@ -418,3 +418,26 @@ machinery has a passing case and not only a failing one.
 
 Twelve cases, seven rules, eight clauses. `composition` now flips three cases (A9, A10, A11).
 Attenuation fingerprint moves `550100c3...` -> `2278ff7e...`.
+
+## 0.1.37 - a second implementation, and how the claim is phrased
+
+The strongest comparison for this work is not another WG2 submission. `draft-davliatshin-oauth-
+attenuation-chains-report` (Nov 2026) ships a TypeScript verifier as an executable specification
+and reports its interop result as **"229 of 229 verdicts agree on the first run, 0 skipped, no check
+adjusted to a vector"**, against 229 JWS vectors pinned by SHA-256 from a third-party suite.
+`pagopa/wallet-conformance-test` numbers its tests (CI_063, CI_082b, CI_082i) so a disagreement can
+be cited line by line.
+
+That is the standard for a claim about verdicts, and we were not meeting it: one implementation,
+no second path, no report shape.
+
+`attenuation/second_opinion_attn.py` is a second implementation over the same twelve cases,
+deliberately built the other way round - it evaluates every predicate against the composed envelope
+and then reports the highest-priority failure, where the primary checker walks a rule list and
+returns at the first. Its report reads `compare: 12/12 agreed, 0 skipped`.
+
+What it is not, said in the file and here: **same author, same session**. Two implementations rule
+out a coding mistake in one of them. They do not rule out a shared misreading of R1, and they are
+not an independent re-run. The distinction is the same one we have been holding everywhere else,
+and inventing a stronger phrase for a weaker fact is exactly the failure this package is written
+against.

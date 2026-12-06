@@ -1,7 +1,7 @@
 {
  "artifact": "uibc-rollover-vectors / WG2 D5 fixture subset",
- "version": "0.1.36",
- "generated_at": "2026-12-06T19:00:00+08:00",
+ "version": "0.1.37",
+ "generated_at": "2026-12-06T19:40:00+08:00",
  "spec_ref": {
   "contribution": "FG-TIDA-WG2-004",
   "contribution_version": "0.5",
@@ -16,8 +16,8 @@
   },
   {
    "path": "README.md",
-   "bytes": 31464,
-   "sha256": "04705e625b0775ccc3384cb0f86a6a39abe224256bc30ba40ec3290db240441e"
+   "bytes": 32937,
+   "sha256": "21c7fa62f2d600d2205bd24a496fa24499f84ba44817a9e335ee1fb92f59d22d"
   },
   {
    "path": "attenuation/README.md",
@@ -51,8 +51,13 @@
   },
   {
    "path": "attenuation/manifest.json",
-   "bytes": 1127,
-   "sha256": "3c77e4556bff73271d1387745799c2e89be8dd200b5f9e09d122e0d0dc664654"
+   "bytes": 1260,
+   "sha256": "29d89d4bb895f2dedccd6b8abbe8d44693443b0d247ad00ec901d9c3f7cda4ba"
+  },
+  {
+   "path": "attenuation/second_opinion_attn.py",
+   "bytes": 4780,
+   "sha256": "db95a1a8e4095203b028b543c0700a2cdcc5abc15bf8f1300a9461170fd63318"
   },
   {
    "path": "attenuation/verdict_fingerprint.txt",
@@ -252,6 +257,11 @@
    "name": "attn-self-test",
    "command": "python attenuation/check_attenuation.py --self-test",
    "requires": "stdlib only; drops one rule at a time including the composition, and fails if any rule can be removed without changing a verdict"
+  },
+  {
+   "name": "attn-second-opinion",
+   "command": "python attenuation/second_opinion_attn.py --compare",
+   "requires": "stdlib only; a second implementation over the twelve attenuation cases, reports agreement in the n/n-agreed form; same author, not a third party"
   }
  ],
  "external_record": {
