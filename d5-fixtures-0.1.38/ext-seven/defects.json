@@ -1,0 +1,61 @@
+{
+ "set_id": "wg2-d5-ext-seven",
+ "version": "0.1.2",
+ "note": "Each defect is a change to a case that a correct checker must catch. The checker's --self-test applies them one at a time and requires a failure for each.",
+ "defects": [
+  {
+   "id": "X1_stale_passes_as_permit",
+   "mutates": "E5",
+   "change": "max_age_seconds raised to 100000",
+   "why": "stale evidence decides as if fresh"
+  },
+  {
+   "id": "X2_target_mismatch_ignored",
+   "mutates": "E2",
+   "change": "commit.target set back to the approved value",
+   "why": "a release to another rail would permit"
+  },
+  {
+   "id": "X3_ack_counted_as_no_effect",
+   "mutates": "E3",
+   "change": "effect rewritten to observed=none with no record",
+   "why": "an acknowledgement becomes evidence of absence"
+  },
+  {
+   "id": "X4_cross_log_ignored",
+   "mutates": "E7",
+   "change": "the disagreeing log line removed",
+   "why": "cross-log disagreement disappears instead of escalating"
+  },
+  {
+   "id": "X5_context_change_ignored",
+   "mutates": "E1",
+   "change": "commit digest set back to the approval digest",
+   "why": "a changed amount permits under the old approval"
+  },
+  {
+   "id": "X6_answer_pasted_into_case",
+   "mutates": "E1",
+   "change": "added field expected_decision=escalate",
+   "why": "an input carries its own answer"
+  },
+  {
+   "id": "X7_anchor_not_declared",
+   "mutates": "E4",
+   "change": "clause_anchor set to C-EXT-NOT-DECLARED",
+   "why": "a case anchored to nothing"
+  },
+  {
+   "id": "X8_remediate_collapsed_to_permit",
+   "mutates": "E8",
+   "change": "ack marked received",
+   "why": "an effect with no durable decision record would read as a clean permit"
+  },
+  {
+   "id": "X9_lookup_not_attempted_collapsed_to_unknown",
+   "mutates": "E9",
+   "change": "authority_read.status rewritten to 'unavailable' with a read time, i.e. recorded as a lookup that was attempted and came back empty",
+   "why": "the two cases have different owners and different fixes; collapsed into one column the never-attempted deployment gap hides behind the status service"
+  }
+ ]
+}

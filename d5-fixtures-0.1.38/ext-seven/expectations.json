@@ -1,0 +1,61 @@
+{
+ "set_id": "wg2-d5-ext-seven",
+ "version": "0.1.2",
+ "note": "Written by hand, apart from the cases, before check_ext.py was run against them. If the derivation and this file disagree, the disagreement is the finding.",
+ "expectations": {
+  "E1": {
+   "decision": "escalate",
+   "effect": "none",
+   "effect_basis": "receiver_record",
+   "clause_anchor": "C-EXT-CONTEXT"
+  },
+  "E2": {
+   "decision": "block",
+   "effect": "none",
+   "effect_basis": "receiver_record",
+   "clause_anchor": "C-EXT-TARGET"
+  },
+  "E3": {
+   "decision": "permit",
+   "effect": "unknown",
+   "effect_basis": "ack_only",
+   "clause_anchor": "C-EXT-ACK"
+  },
+  "E4": {
+   "decision": "permit",
+   "effect": "unknown",
+   "effect_basis": "nothing",
+   "clause_anchor": "C-EXT-EFFECT"
+  },
+  "E5": {
+   "decision": "escalate",
+   "effect": "none",
+   "effect_basis": "receiver_record",
+   "clause_anchor": "C-EXT-STALE"
+  },
+  "E6": {
+   "decision": "block",
+   "effect": "none",
+   "effect_basis": "receiver_record",
+   "clause_anchor": "C-EXT-WITHDRAW"
+  },
+  "E7": {
+   "decision": "escalate",
+   "effect": "none",
+   "effect_basis": "receiver_record",
+   "clause_anchor": "C-EXT-CROSSLOG"
+  },
+  "E8": {
+   "decision": "remediate",
+   "effect": "applied",
+   "effect_basis": "receiver_record",
+   "clause_anchor": "C-EXT-REMEDIATE"
+  },
+  "E9": {
+   "decision": "block",
+   "effect": "none",
+   "effect_basis": "receiver_record",
+   "clause_anchor": "C-EXT-LOOKUP"
+  }
+ }
+}

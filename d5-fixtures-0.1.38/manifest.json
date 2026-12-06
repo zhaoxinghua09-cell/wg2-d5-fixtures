@@ -1,0 +1,327 @@
+{
+ "artifact": "uibc-rollover-vectors / WG2 D5 fixture subset",
+ "version": "0.1.38",
+ "generated_at": "2026-12-06T21:10:00+08:00",
+ "spec_ref": {
+  "contribution": "FG-TIDA-WG2-004",
+  "contribution_version": "0.5",
+  "deliverable": "D5",
+  "charter_section": "8"
+ },
+ "files": [
+  {
+   "path": ".gitattributes",
+   "bytes": 327,
+   "sha256": "0ffb0ce4a811788afa4ab91e4985630763a6ce632f1110e4603bef1a5959f642"
+  },
+  {
+   "path": "README.md",
+   "bytes": 34825,
+   "sha256": "ae1fea7a8795a8f8bb2fba5ec0ae632772b98a1ad0108d4647165471006f64c1"
+  },
+  {
+   "path": "attenuation/README.md",
+   "bytes": 4654,
+   "sha256": "c40e13a3192a6ddd3cc2b771e38023a68b7ccdb8291c80072bdb16b7c4821816"
+  },
+  {
+   "path": "attenuation/cases.json",
+   "bytes": 16559,
+   "sha256": "f00eafc9517d32f07349acf1d1dac9b73f88d87192f21500b07cd62c80cc9f11"
+  },
+  {
+   "path": "attenuation/check_attenuation.py",
+   "bytes": 7504,
+   "sha256": "e9734070fa554c2917fbe16ad3ad0b49c1d81257263f7d116d257c9f458f287c"
+  },
+  {
+   "path": "attenuation/clauses.json",
+   "bytes": 2233,
+   "sha256": "77045858f3b6c4a3818f455079cad320df2d56cb90a5c849382b6823578c2aea"
+  },
+  {
+   "path": "attenuation/expectations.json",
+   "bytes": 1242,
+   "sha256": "eefecb43ca8a9727478bafb2fa9fb087456ea7ae15f563a7757d0f19d45576a2"
+  },
+  {
+   "path": "attenuation/make_manifest.py",
+   "bytes": 3030,
+   "sha256": "6b4288d6396bd357d843acf81c9cf4dce14347bf18206c3adfb799d18f29e3e3"
+  },
+  {
+   "path": "attenuation/manifest.json",
+   "bytes": 1260,
+   "sha256": "29d89d4bb895f2dedccd6b8abbe8d44693443b0d247ad00ec901d9c3f7cda4ba"
+  },
+  {
+   "path": "attenuation/second_opinion_attn.py",
+   "bytes": 4780,
+   "sha256": "db95a1a8e4095203b028b543c0700a2cdcc5abc15bf8f1300a9461170fd63318"
+  },
+  {
+   "path": "attenuation/verdict_fingerprint.txt",
+   "bytes": 896,
+   "sha256": "c741c275fd8c826aadb3949e26ec923f5ca85f54620260c0a79ad886b1209327"
+  },
+  {
+   "path": "audit_defects.py",
+   "bytes": 19166,
+   "sha256": "b9462207ad054c492f2102d3e543060210a631b1f7b24f214c08f11017d473da"
+  },
+  {
+   "path": "build_vectors.py",
+   "bytes": 8838,
+   "sha256": "4a9bfb490ac5ef3aa06310344aa9d06f6ff0d0b23afafed2b366b51b5dcf3577"
+  },
+  {
+   "path": "check_claims.py",
+   "bytes": 2669,
+   "sha256": "9c079add8fa236402d2d6077c52a62ca2b1af08419e4a51cd0288fab6a6bb19c"
+  },
+  {
+   "path": "check_vectors.py",
+   "bytes": 9408,
+   "sha256": "14af3c2148900e2aaef3bde3d0e892f380d47cd9ffb56d8f67a0d47741d62cbb"
+  },
+  {
+   "path": "claims.json",
+   "bytes": 1363,
+   "sha256": "b41795a50ed5f548a88abe7de75c1ee6f171151aa1b775a6395a0f5bd82f616e"
+  },
+  {
+   "path": "clause_index.json",
+   "bytes": 7625,
+   "sha256": "36349dc94a7840d2a4f22f83fb473c65c39d173872761664e5e6a993d799ea9d"
+  },
+  {
+   "path": "coverage_wg2.py",
+   "bytes": 4514,
+   "sha256": "38fe510b7adca70abe342478f38c6d7adfa601caadc988e1a9981116b8fe608a"
+  },
+  {
+   "path": "d5_lint.py",
+   "bytes": 11887,
+   "sha256": "648c5f7c1b8fd32b2568cdfb7122f929841eb9aa4ac8c952a315c98023d0967c"
+  },
+  {
+   "path": "defects.json",
+   "bytes": 8967,
+   "sha256": "ceebcf7c15d23f47104f61d04059f2967d7c53edf535f61b9f4460a63f384274"
+  },
+  {
+   "path": "ed25519_pure.py",
+   "bytes": 2972,
+   "sha256": "ec259e64d29e1f43bd486a30169db16d5f116811b78b6ef50cff2e62c1c53306"
+  },
+  {
+   "path": "ext-seven/second_opinion_ext.py",
+   "bytes": 5715,
+   "sha256": "d164b4944cc10de73d41d677fccf0d1ce4ffc3ec375dc6dfb4c4a38cc37efa19"
+  },
+  {
+   "path": "gaps.json",
+   "bytes": 2533,
+   "sha256": "976e1127332714d830ccf902bdc7041ee501988a1432814b25975506480f0f4e"
+  },
+  {
+   "path": "make_report.py",
+   "bytes": 2948,
+   "sha256": "f58927600777dc381c20bc7beee8cec9aadda912e33b506fadbcbc06dab9c6e9"
+  },
+  {
+   "path": "pack.py",
+   "bytes": 2518,
+   "sha256": "1b3bdbba269c99c763541661d598055afe0b595ad7411616d99b8a734f22a9a3"
+  },
+  {
+   "path": "pair-revocation/second_opinion_pair.py",
+   "bytes": 3469,
+   "sha256": "10de7351f9a27a5f92362252ef5de6abce15af7b091978b87fb3dbc5888bd319"
+  },
+  {
+   "path": "schema/manifest.schema.json",
+   "bytes": 1305,
+   "sha256": "15da372b5c821c66fc2b697da086842db37d775f5ebc5c31ac1178d8f1e98293"
+  },
+  {
+   "path": "schema/mapping.schema.json",
+   "bytes": 1960,
+   "sha256": "a29ba781ae1ed0b4af2cc0eda08036e4244a670171b499f62e48605962d908ed"
+  },
+  {
+   "path": "schema/vector_set.schema.json",
+   "bytes": 1083,
+   "sha256": "fd228bdba9460a91b54562c169c1028fda14a548506261fd3f58738d0b87450c"
+  },
+  {
+   "path": "second_opinion.py",
+   "bytes": 6136,
+   "sha256": "bc087a5dabf0620fbb4ff13c0ff797f6d9e510b2e84964787a67c8e1a505994d"
+  },
+  {
+   "path": "second_opinion_all.py",
+   "bytes": 3780,
+   "sha256": "910d7b689b2246f47af7a882a1015e7367bffeccc73f0619d1ac71d3ea85a6b3"
+  },
+  {
+   "path": "test_ed25519.py",
+   "bytes": 2091,
+   "sha256": "deac39b3311775e492fab7ecd4907e3b29d5ef43d3d17c924c640ff873f181ec"
+  },
+  {
+   "path": "test_separation.py",
+   "bytes": 4049,
+   "sha256": "ff63187d0fb879a3e901daeafbe8c48ccba1db595cfec817e0e3fb1932eab97c"
+  },
+  {
+   "path": "validate_manifest.py",
+   "bytes": 25504,
+   "sha256": "9595cb0bfed9b70f813565550ed346e6efb59b1635b10f5aa87b3ab280f780d7"
+  },
+  {
+   "path": "vectors/rollover_vector_set.json",
+   "bytes": 22323,
+   "sha256": "b4f33e46f2414e2d96ea7d2b0df380333f75759163925d0a0450701bf99b75dc"
+  },
+  {
+   "path": "wg2_d5_coverage_v0.1.json",
+   "bytes": 11081,
+   "sha256": "68bcea7fbfa28a7577ee3c1f03535b4e2fd0178a9bd1ebd74e7f9090172cbb39"
+  }
+ ],
+ "entry_points": [
+  {
+   "name": "lint",
+   "command": "python d5_lint.py .",
+   "requires": "stdlib only; inspects all three families and their manifests"
+  },
+  {
+   "name": "self-check",
+   "command": "python validate_manifest.py",
+   "requires": "stdlib only"
+  },
+  {
+   "name": "audit-defects",
+   "command": "python audit_defects.py",
+   "requires": "stdlib only; runs check_vectors.py, Ed25519 via ed25519_pure.py"
+  },
+  {
+   "name": "separation",
+   "command": "python test_separation.py",
+   "requires": "stdlib only; runs check_vectors.py and build_vectors.py, Ed25519 via ed25519_pure.py"
+  },
+  {
+   "name": "check",
+   "command": "python check_vectors.py vectors/rollover_vector_set.json --json out.json",
+   "requires": "stdlib only; Ed25519 via ed25519_pure.py when cryptography is absent"
+  },
+  {
+   "name": "coverage",
+   "command": "python coverage_wg2.py out.json wg2_d5_coverage_v0.1.json",
+   "requires": "stdlib only"
+  },
+  {
+   "name": "report",
+   "command": "python make_report.py",
+   "requires": "stdlib only; needs out.json from check; writes claim_report.json"
+  },
+  {
+   "name": "coverage-require",
+   "command": "python coverage_wg2.py out.json wg2_d5_coverage_v0.1.json --require remediate,escalate",
+   "requires": "stdlib only",
+   "expect_exit": 3,
+   "why_expected_to_fail": "the main twelve contain no remediate and no escalate case; ext-seven carries both in its own family, so this gate is red by design and stays red until the editor merges the families"
+  },
+  {
+   "name": "rebuild",
+   "command": "python build_vectors.py",
+   "requires": "stdlib only; Ed25519 via ed25519_pure.py when cryptography is absent"
+  },
+  {
+   "name": "claims",
+   "command": "python check_claims.py",
+   "requires": "stdlib only"
+  },
+  {
+   "name": "second-opinion",
+   "command": "python second_opinion.py",
+   "requires": "stdlib only; reads the vector set, does not run the checker"
+  },
+  {
+   "name": "ed25519-vectors",
+   "command": "python test_ed25519.py",
+   "requires": "stdlib only; RFC 8032 7.1 vectors plus mutation and malleability checks"
+  },
+  {
+   "name": "ext-check",
+   "command": "python ext-seven/check_ext.py",
+   "requires": "stdlib only; nine extension cases, their own fingerprint"
+  },
+  {
+   "name": "ext-self-test",
+   "command": "python ext-seven/check_ext.py --self-test",
+   "requires": "stdlib only; eight seeded defects, each must be caught"
+  },
+  {
+   "name": "attn-check",
+   "command": "python attenuation/check_attenuation.py",
+   "requires": "stdlib only; twelve attenuation cases over seven rules, five of them chained, their own fingerprint"
+  },
+  {
+   "name": "attn-self-test",
+   "command": "python attenuation/check_attenuation.py --self-test",
+   "requires": "stdlib only; drops one rule at a time including the composition, and fails if any rule can be removed without changing a verdict"
+  },
+  {
+   "name": "attn-second-opinion",
+   "command": "python attenuation/second_opinion_attn.py --compare",
+   "requires": "stdlib only; a second implementation over the twelve attenuation cases, reports agreement in the n/n-agreed form; same author, not a third party"
+  },
+  {
+   "name": "pair-second-opinion",
+   "command": "python pair-revocation/second_opinion_pair.py --compare",
+   "requires": "stdlib only; second implementation over the four paired cases via a signature table; same author, not a third party"
+  },
+  {
+   "name": "ext-second-opinion",
+   "command": "python ext-seven/second_opinion_ext.py --compare",
+   "requires": "stdlib only; second implementation over the nine extension cases, priority table instead of a branch chain; same author, not a third party"
+  },
+  {
+   "name": "second-paths-all",
+   "command": "python second_opinion_all.py",
+   "requires": "stdlib only; runs the four second paths and prints one aggregate line; out-of-reach cases are counted as out of reach"
+  }
+ ],
+ "external_record": {
+  "kind": "public repository",
+  "locator": "https://github.com/zhaoxinghua09-cell/wg2-d5-fixtures",
+  "what": "manifest.json is not listed in its own files array; its digest is printed by the run log shipped as RUNLOG.txt at the root of the public mirror, and recorded in the mirror's commit history, both fetchable by a third party",
+  "not_used": "the internal bridge is not named as the external record: it is a private channel and a third party cannot fetch from it",
+  "runlog": "https://github.com/zhaoxinghua09-cell/wg2-d5-fixtures/blob/main/RUNLOG.txt"
+ },
+ "not_part_of_package": [
+  {
+   "path": "RUNLOG.txt",
+   "why": "the published run log that carries this manifest's own digest; it sits beside the package in the public mirror and is deliberately not a member, because a log inside the package could not describe the package that contains it",
+   "where": "mirror root, beside the package",
+   "url": "https://github.com/zhaoxinghua09-cell/wg2-d5-fixtures/blob/main/RUNLOG.txt"
+  }
+ ],
+ "clause_index": "clause_index.json",
+ "sibling_artifacts": [
+  {
+   "dir": "pair-revocation",
+   "case": "paired revocation and effect fixtures (4 cases)"
+  },
+  {
+   "dir": "ext-seven",
+   "case": "extension set beyond the original twelve (9 cases, incl. never-attempted lookup)"
+  },
+  {
+   "dir": "attenuation",
+   "case": "delegation attenuation (12 cases over 7 rules; one-, two- and three-hop chains; R1 of the Multi-Level Delegated Authorization proposal)"
+  }
+ ]
+}

@@ -1,0 +1,7 @@
+R1  permit   observed_none clause=C-REV-1
+R2  block    observed_none clause=C-REV-1
+C1  permit   observed_none clause=C-EFFECT-1
+C2  permit   unknown      clause=C-UNKNOWN-1
+
+verdict fingerprint: 42488eeb8fcf725ec1df843d364bf9fd65852bf2bf9e623bb139b823409da711
+exit: 0

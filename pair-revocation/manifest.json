@@ -25,6 +25,10 @@
    "bytes": 3010,
    "sha256": "63a58235e6f7af9c03bec97c5ea15d10ecda78690e36488612ac4c85f5d4d81e"
   },
+  "second_opinion_pair.py": {
+   "bytes": 3469,
+   "sha256": "10de7351f9a27a5f92362252ef5de6abce15af7b091978b87fb3dbc5888bd319"
+  },
   "verdict_fingerprint.txt": {
    "bytes": 269,
    "sha256": "0facf6988996d2c82f4c46f22af82a80a1ee1360118d18a18c2affd3109da3f9"
@@ -32,6 +36,6 @@
  },
  "set_id": "wg2-d5-pair-revocation",
  "text_newlines": "LF only; checked on every run",
- "total_bytes": 23477,
+ "total_bytes": 26946,
  "version": "0.1.1"
 }

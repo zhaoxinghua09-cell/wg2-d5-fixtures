@@ -3,7 +3,7 @@
  "version": "0.1.1",
  "coverage": "every file in this directory except manifest.json",
  "text_newlines": "LF only; every file above is checked for CR by the parent package's audit",
- "total_bytes": 39038,
+ "total_bytes": 44753,
  "files": {
   "README.md": {
    "bytes": 5277,
@@ -32,6 +32,10 @@
   "make_manifest.py": {
    "bytes": 3322,
    "sha256": "fb0da47519aed2e70bbef2064f640986f969b45bc16cf8f1c6f23d405c12f047"
+  },
+  "second_opinion_ext.py": {
+   "bytes": 5715,
+   "sha256": "d164b4944cc10de73d41d677fccf0d1ce4ffc3ec375dc6dfb4c4a38cc37efa19"
   },
   "verdict_fingerprint.txt": {
    "bytes": 86,

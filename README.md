@@ -226,7 +226,7 @@ WG2 issue #2 的评论点到一处退化：`indeterminate` 既能表示"查过�
 `check_claims.py` recomputes each of these and looks for the sentence verbatim; `manifest files` is the length of the manifest's own list, the same number the validator prints, not one more. If the prose drifts, the
 build fails; a digest can pin the bytes and still let the sentence lie.
 
-manifest files: 33
+manifest files: 36
 21 checks with no third-party packages
 29 entries plus a clean control
 exactly 1 of them must pass
@@ -259,7 +259,7 @@ That is the point - coverage grew, verdicts did not.
 Run `python d5_lint.py .` from the package root; add `--run` to execute every
 declared entry point, `--twice` to require identical exits on both runs.
 
-The first `--run` also caught the README: it still said `manifest files: 33`
+The first `--run` also caught the README: it still said `manifest files: 36`
 and `20 checks` while the package had grown past both, i.e. the sentence-writing
 checker had itself gone out of the loop. A number in prose is a claim like any
 other, and prose does not update itself. Both are corrected here, and `claims`
@@ -319,7 +319,7 @@ still said 23. `check_claims.py` caught it on the anonymous re-run rather than
 here:
 
 ```
-- claim 'files': the README does not contain 'manifest files: 33'; the prose and
+- claim 'files': the README does not contain 'manifest files: 36'; the prose and
   the package disagree
 ```
 
@@ -441,3 +441,30 @@ out a coding mistake in one of them. They do not rule out a shared misreading of
 not an independent re-run. The distinction is the same one we have been holding everywhere else,
 and inventing a stronger phrase for a weaker fact is exactly the failure this package is written
 against.
+
+## 0.1.38 - a second path in every family
+
+After 0.1.37 only the attenuation family had a second implementation, which is the wrong family to
+single out: it is the one carrying our strongest claim. All four have one now, each written to a
+deliberately different route from its primary checker.
+
+| family | second path | route it takes instead | result |
+|---|---|---|---|
+| main twelve | `second_opinion.py` | recomputes binding, inclusion, rotation agreement from the raw set | 10 agreed, 2 out of reach (verdict turns on a signature this path does not verify), 0 disagreed |
+| `pair-revocation/` | `second_opinion_pair.py` | signature table on (lookup attempt, grant status), unknown branch refuses | 4/4 agreed, 0 skipped |
+| `ext-seven/` | `second_opinion_ext.py` | collects every satisfied condition then takes the highest priority; effect from a table keyed on (record, ack) | 9/9 agreed, 0 skipped |
+| `attenuation/` | `second_opinion_attn.py` | all predicates first, highest-priority failure; envelope folded leaf-to-root | 12/12 agreed, 0 skipped |
+
+`python second_opinion_all.py` prints the whole thing as one line:
+
+    second paths: 37 cases, 35 agreed, 2 out of reach, 0 disagreed, 0 skipped
+
+Two out of reach is reported as two out of reach. It is not folded into agreed, and no case is
+reclassified to make the line cleaner.
+
+What this does and does not buy, said in every one of the four files: four routes by **the same
+author in one session**. They catch a mistyped field, a branch in the wrong order, a rule that only
+fires because a default happened to be right. They do not catch a reading of the rules that all four
+routes share, and they are not an independent reproduction. `no check adjusted to a vector` is the
+phrase the IETF report uses; ours is `no case reclassified to make the line cleaner`, and both are
+claims about our own conduct, not about the world.

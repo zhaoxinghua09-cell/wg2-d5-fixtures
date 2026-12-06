@@ -1,0 +1,204 @@
+{
+ "artifact": "clause index of FG-TIDA-WG2-004 chapter 7 (Requirements)",
+ "why": "anchors in wg2_d5_coverage_v0.1.json name a clause; without a list of the clauses that exist, an anchor can name one that does not, and nothing notices",
+ "source": "d4_07_requirements.rst (chapter 7 of the contribution, as circulated in WG2)",
+ "source_sha256": "450e0fc05e32fb3be38d03b03b932061283f23699290666c39c703ec35fb4f31",
+ "transcribed_by": "contributor, mechanically, by the pattern '**R-7.x.y** text' — not by hand",
+ "count": 32,
+ "clauses": [
+  {
+   "clause": "R-7.1.1",
+   "section": "5.1 Determination",
+   "text_head": "A pair MUST be determined at a stated time and MUST be recorded with that time.",
+   "must": true
+  },
+  {
+   "clause": "R-7.1.2",
+   "section": "5.1 Determination",
+   "text_head": "A pair MUST carry a validity bound stating the period over which the determination is held to apply.",
+   "must": true
+  },
+  {
+   "clause": "R-7.1.3",
+   "section": "5.1 Determination",
+   "text_head": "Where the bound has elapsed, the pair MUST be re-determined before it is relied on, or the reliance MUST be reported as ",
+   "must": true
+  },
+  {
+   "clause": "R-7.1.3a",
+   "section": "5.1 Determination",
+   "text_head": "A determination is lapsed when the elapsed time since its determination time exceeds its validity bound. A report MUST c",
+   "must": true
+  },
+  {
+   "clause": "R-7.1.4",
+   "section": "5.1 Determination",
+   "text_head": "The bound MUST be declared by the party that determines the pair, and MUST be recoverable by a consumer that did not det",
+   "must": true
+  },
+  {
+   "clause": "R-7.2.1",
+   "section": "5.2 Evidence axis",
+   "text_head": "Axis E MUST distinguish at minimum the five values of Clause 3.1.",
+   "must": true
+  },
+  {
+   "clause": "R-7.2.2",
+   "section": "5.2 Evidence axis",
+   "text_head": "Where the value is E-verified, the method used MUST be named, and the name MUST identify the method rather than describe",
+   "must": true
+  },
+  {
+   "clause": "R-7.2.2a",
+   "section": "5.2 Evidence axis",
+   "text_head": "A method identifier conforms only if all of the following hold: it contains no whitespace; it is at most 40 characters; ",
+   "must": false
+  },
+  {
+   "clause": "R-7.2.3",
+   "section": "5.2 Evidence axis",
+   "text_head": "E-contradicted MUST be reportable as its own value and MUST NOT be reported as a low value on an ordered evidence scale.",
+   "must": true
+  },
+  {
+   "clause": "R-7.2.4",
+   "section": "5.2 Evidence axis",
+   "text_head": "E-absent MUST NOT be reported in a form that a consumer would read as an affirmative finding.",
+   "must": true
+  },
+  {
+   "clause": "R-7.3.1",
+   "section": "5.3 Authorization axis",
+   "text_head": "Axis A MUST distinguish at minimum the four values of Clause 3.2.",
+   "must": true
+  },
+  {
+   "clause": "R-7.3.2",
+   "section": "5.3 Authorization axis",
+   "text_head": "A-revoked and A-expired MUST be distinguishable.",
+   "must": true
+  },
+  {
+   "clause": "R-7.3.3",
+   "section": "5.3 Authorization axis",
+   "text_head": "A-suspended MUST be distinguishable from A-revoked, and MUST indicate whether resumption is possible.",
+   "must": true
+  },
+  {
+   "clause": "R-7.3.4",
+   "section": "5.3 Authorization axis",
+   "text_head": "Axis A MUST be determined at the time of the decision it supports.",
+   "must": true
+  },
+  {
+   "clause": "R-7.4.0",
+   "section": "5.4 Unavailability",
+   "text_head": "A determination is either **determined** or **unavailable**, and the two are exclusive.",
+   "must": false
+  },
+  {
+   "clause": "R-7.4.0a",
+   "section": "5.4 Unavailability",
+   "text_head": "When the reference record cannot be reached, the determination is unavailable. A report MUST NOT present a determined va",
+   "must": true
+  },
+  {
+   "clause": "R-7.4.1",
+   "section": "5.4 Unavailability",
+   "text_head": "An unavailable determination MUST be reportable as such, and MUST be distinguishable from every determined pair.",
+   "must": true
+  },
+  {
+   "clause": "R-7.4.2",
+   "section": "5.4 Unavailability",
+   "text_head": "A system that cannot reach the reference record MUST report an unavailable determination, and MUST NOT report either axi",
+   "must": true
+  },
+  {
+   "clause": "R-7.4.3",
+   "section": "5.4 Unavailability",
+   "text_head": "A decision taken while the record was unreachable MUST be distinguishable, in the record it leaves, from a decision take",
+   "must": true
+  },
+  {
+   "clause": "R-7.4.4",
+   "section": "5.4 Unavailability",
+   "text_head": "Where a system's policy is to proceed or to stop on an unavailable determination, that policy MUST be declared, and the ",
+   "must": true
+  },
+  {
+   "clause": "R-7.5.1",
+   "section": "5.5 Recording",
+   "text_head": "Each decision MUST record the version or recency of the pair it consulted.",
+   "must": true
+  },
+  {
+   "clause": "R-7.5.2",
+   "section": "5.5 Recording",
+   "text_head": "The record of a decision MUST be sufficient for a party who did not take part in it to establish which version of the pa",
+   "must": true
+  },
+  {
+   "clause": "R-7.5.3",
+   "section": "5.5 Recording",
+   "text_head": "A change to either axis MUST be observable at the consumer's next consultation, not solely through an event delivered to",
+   "must": true
+  },
+  {
+   "clause": "R-7.5.4",
+   "section": "5.5 Recording",
+   "text_head": "The record of a decision MUST be distinguishable from an acknowledgement that a check was performed. An acknowledgement ",
+   "must": true
+  },
+  {
+   "clause": "R-7.6.1",
+   "section": "5.6 Re-evaluation",
+   "text_head": "Re-evaluation MUST be triggered by named events. At minimum: new evidence for the same subject; a change to the version ",
+   "must": true
+  },
+  {
+   "clause": "R-7.6.2",
+   "section": "5.6 Re-evaluation",
+   "text_head": "Re-evaluation MUST NOT depend on the discretion of an operator without a declared criterion.",
+   "must": true
+  },
+  {
+   "clause": "R-7.6.3",
+   "section": "5.6 Re-evaluation",
+   "text_head": "Where re-evaluation changes a value, both the prior and the subsequent values MUST remain recoverable, with the times at",
+   "must": true
+  },
+  {
+   "clause": "R-7.6.4",
+   "section": "5.6 Re-evaluation",
+   "text_head": "Late-arriving evidence for a subject whose acts have already been decided MUST cause the earlier decisions to be re-exam",
+   "must": true
+  },
+  {
+   "clause": "R-7.7.1",
+   "section": "5.7 Acts already under way",
+   "text_head": "An act under way MUST be bounded, either by a maximum duration or by the continuation points at which it will consult th",
+   "must": true
+  },
+  {
+   "clause": "R-7.7.2",
+   "section": "5.7 Acts already under way",
+   "text_head": "At each declared continuation point, the act MUST record the pair that governs the following segment, so that the segmen",
+   "must": true
+  },
+  {
+   "clause": "R-7.7.3",
+   "section": "5.7 Acts already under way",
+   "text_head": "A change delivered to an act under way MUST be distinguishable, in the record, from a change that arrived after the act ",
+   "must": true
+  },
+  {
+   "clause": "R-7.7.4",
+   "section": "5.7 Acts already under way",
+   "text_head": "For work fanned out from one act: workers not yet started are separate acts to which the ordinary requirements apply; wo",
+   "must": true
+  }
+ ],
+ "clauses_sha256": "e8a26499fe7420362b8d0a7a734894128a7de4ac2e9b78a54ac15cb4b65bb73f",
+ "clauses_sha256_how": "sha256 over the UTF-8 bytes of one line per clause, 'id<TAB>text_head', in file order, joined with newlines: it makes an edit to a clause visible, and does not make the index trustworthy about the chapter"
+}

@@ -1,7 +1,7 @@
 {
  "artifact": "uibc-rollover-vectors / WG2 D5 fixture subset",
- "version": "0.1.37",
- "generated_at": "2026-12-06T19:40:00+08:00",
+ "version": "0.1.38",
+ "generated_at": "2026-12-06T21:10:00+08:00",
  "spec_ref": {
   "contribution": "FG-TIDA-WG2-004",
   "contribution_version": "0.5",
@@ -16,8 +16,8 @@
   },
   {
    "path": "README.md",
-   "bytes": 32937,
-   "sha256": "21c7fa62f2d600d2205bd24a496fa24499f84ba44817a9e335ee1fb92f59d22d"
+   "bytes": 34825,
+   "sha256": "ae1fea7a8795a8f8bb2fba5ec0ae632772b98a1ad0108d4647165471006f64c1"
   },
   {
    "path": "attenuation/README.md",
@@ -115,6 +115,11 @@
    "sha256": "ec259e64d29e1f43bd486a30169db16d5f116811b78b6ef50cff2e62c1c53306"
   },
   {
+   "path": "ext-seven/second_opinion_ext.py",
+   "bytes": 5715,
+   "sha256": "d164b4944cc10de73d41d677fccf0d1ce4ffc3ec375dc6dfb4c4a38cc37efa19"
+  },
+  {
    "path": "gaps.json",
    "bytes": 2533,
    "sha256": "976e1127332714d830ccf902bdc7041ee501988a1432814b25975506480f0f4e"
@@ -128,6 +133,11 @@
    "path": "pack.py",
    "bytes": 2518,
    "sha256": "1b3bdbba269c99c763541661d598055afe0b595ad7411616d99b8a734f22a9a3"
+  },
+  {
+   "path": "pair-revocation/second_opinion_pair.py",
+   "bytes": 3469,
+   "sha256": "10de7351f9a27a5f92362252ef5de6abce15af7b091978b87fb3dbc5888bd319"
   },
   {
    "path": "schema/manifest.schema.json",
@@ -148,6 +158,11 @@
    "path": "second_opinion.py",
    "bytes": 6136,
    "sha256": "bc087a5dabf0620fbb4ff13c0ff797f6d9e510b2e84964787a67c8e1a505994d"
+  },
+  {
+   "path": "second_opinion_all.py",
+   "bytes": 3780,
+   "sha256": "910d7b689b2246f47af7a882a1015e7367bffeccc73f0619d1ac71d3ea85a6b3"
   },
   {
    "path": "test_ed25519.py",
@@ -262,6 +277,21 @@
    "name": "attn-second-opinion",
    "command": "python attenuation/second_opinion_attn.py --compare",
    "requires": "stdlib only; a second implementation over the twelve attenuation cases, reports agreement in the n/n-agreed form; same author, not a third party"
+  },
+  {
+   "name": "pair-second-opinion",
+   "command": "python pair-revocation/second_opinion_pair.py --compare",
+   "requires": "stdlib only; second implementation over the four paired cases via a signature table; same author, not a third party"
+  },
+  {
+   "name": "ext-second-opinion",
+   "command": "python ext-seven/second_opinion_ext.py --compare",
+   "requires": "stdlib only; second implementation over the nine extension cases, priority table instead of a branch chain; same author, not a third party"
+  },
+  {
+   "name": "second-paths-all",
+   "command": "python second_opinion_all.py",
+   "requires": "stdlib only; runs the four second paths and prints one aggregate line; out-of-reach cases are counted as out of reach"
   }
  ],
  "external_record": {

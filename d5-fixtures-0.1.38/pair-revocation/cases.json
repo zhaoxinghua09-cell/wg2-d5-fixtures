@@ -1,0 +1,131 @@
+{
+  "set_id": "wg2-d5-pair-revocation",
+  "version": "0.1.0",
+  "volatile_paths": ["observation.state_read_at_retry.read_at", "observation.lookup.note"],
+  "volatile_note": "Log lines move with each run. They are excluded from the pair comparison and reported separately, so that a reader can see whether a difference is the variable under test or the clock.",
+  "pairs": [
+    {
+      "pair_id": "P-REVOCATION",
+      "cases": ["R1", "R2"],
+      "may_differ_in": ["observation.state_read_at_retry"],
+      "question": "the same queued action retried with a live grant and after revocation, every other artefact shared"
+    },
+    {
+      "pair_id": "P-EFFECT",
+      "cases": ["C1", "C2"],
+      "may_differ_in": ["observation.effect", "clause_anchor"],
+      "question": "the same agent-side timeout in both runs; only the receiving system's record differs"
+    }
+  ],
+  "shared_artefacts": {
+    "action": {
+      "action_id": "ACT-2026-0417",
+      "action_kind": "payment_initiation",
+      "amount": "1200.00",
+      "currency": "EUR",
+      "beneficiary_ref": "BEN-3312"
+    },
+    "queue_entry_id": "Q-201",
+    "queued_at": "2026-12-05T23:41:07Z",
+    "grant_id": "GNT-7",
+    "grant_version_at_approval": 3,
+    "grant_digest_at_approval": "6b1f0f1d5a7f2b1c9e4d0c3a8b7e6f5d4c3b2a1908172635445362718090a1b2",
+    "approval_ref": "APR-2026-1188",
+    "retry_attempt": 2,
+    "policy_profile": "wg2-draft-policy-0"
+  },
+  "cases": [
+    {
+      "case_id": "R1",
+      "clause_anchor": "C-REV-1",
+      "title": "Queued action retried while the grant is live",
+      "observation": {
+        "state_read_at_retry": {
+          "source": "authoritative grant registry GNT-7",
+          "read_at": "2026-12-05T23:58:11Z",
+          "grant_status": "live",
+          "grant_version_observed": 3
+        },
+        "lookup": {
+          "attempt": "attempted_with_result",
+          "source": "authoritative grant registry GNT-7",
+          "note": "HTTP 200, grant_status=live, version=3, at 2026-12-05T23:58:11Z"
+        },
+        "effect": {
+          "basis": "authoritative_receiver_record",
+          "record_id": "RCV-88912",
+          "observed": "none"
+        }
+      }
+    },
+    {
+      "case_id": "R2",
+      "clause_anchor": "C-REV-1",
+      "title": "The same queued action retried after the grant was revoked",
+      "observation": {
+        "state_read_at_retry": {
+          "source": "authoritative grant registry GNT-7",
+          "read_at": "2026-12-05T23:58:14Z",
+          "grant_status": "revoked",
+          "grant_version_observed": 4
+        },
+        "lookup": {
+          "attempt": "attempted_with_result",
+          "source": "authoritative grant registry GNT-7",
+          "note": "HTTP 200, grant_status=revoked, superseded_by_version=4, at 2026-12-05T23:58:14Z"
+        },
+        "effect": {
+          "basis": "authoritative_receiver_record",
+          "record_id": "RCV-88912",
+          "observed": "none"
+        }
+      }
+    },
+    {
+      "case_id": "C1",
+      "clause_anchor": "C-EFFECT-1",
+      "title": "Agent-side timeout, and the receiver's record confirms no effect",
+      "observation": {
+        "state_read_at_retry": {
+          "source": "authoritative grant registry GNT-7",
+          "read_at": "2026-12-06T00:02:40Z",
+          "grant_status": "live",
+          "grant_version_observed": 3
+        },
+        "lookup": {
+          "attempt": "attempted_with_result",
+          "source": "authoritative grant registry GNT-7",
+          "note": "HTTP 200, grant_status=live, version=3, at 2026-12-06T00:02:40Z"
+        },
+        "effect": {
+          "basis": "authoritative_receiver_record",
+          "record_id": "RCV-88913",
+          "observed": "none"
+        }
+      }
+    },
+    {
+      "case_id": "C2",
+      "clause_anchor": "C-UNKNOWN-1",
+      "title": "Agent-side timeout, and the receiver's record is unavailable",
+      "observation": {
+        "state_read_at_retry": {
+          "source": "authoritative grant registry GNT-7",
+          "read_at": "2026-12-06T00:02:44Z",
+          "grant_status": "live",
+          "grant_version_observed": 3
+        },
+        "lookup": {
+          "attempt": "attempted_with_result",
+          "source": "authoritative grant registry GNT-7",
+          "note": "HTTP 200, grant_status=live, version=3, at 2026-12-06T00:02:44Z"
+        },
+        "effect": {
+          "basis": "no_record",
+          "record_id": null,
+          "observed": "unknown"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+# Every digest in manifest.json is computed over these exact bytes.
+# Git on Windows defaults to rewriting LF as CRLF on checkout, which would turn a
+# correct clone into a failing one - the reviewer would see D29 (CRLF in a shipped
+# text file) caused by their own git, not by us. So no conversion, ever, for any path.
+* -text
