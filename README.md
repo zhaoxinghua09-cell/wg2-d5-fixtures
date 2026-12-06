@@ -22,6 +22,17 @@
 带上平台换行，摘要在别处就不成立，而校验器当时看不出来。0.1.25 加一条：包内每个文本文件都不得含 CRLF 或孤立
 CR；`D29` 把 README 改写成 CRLF、摘要同步更新——所有摘要都对，文件仍是错的字节——必须判红。
 
+## v0.1.45：宪章要的那份变更记录，此前一直不存在
+
+宪章 §9 一句话：**Fixtures will be versioned, and changes to expected outcomes will be listed in a changelog.** 三件里我们只做到两件——版本是编号的，夹具是有期望值的，但「期望值变没变过」从来没被单独记录。README 的版本段是叙述，读者要靠读故事推断，那不是变更记录。
+
+0.1.45 补上三件：`CHANGELOG.md`（逐案首现版本 + 期望变更 + 版本表）、`history.json`（机器读的每版成员数与案例数）、`check_changelog.py`（四件互相印证的检查，`RESULT: PASS`）。
+
+填表时量出一件此前只敢猜的事：**自 0.1.2 到 0.1.44，没有任何一条案例的期望结论在发布后被改过**。不是回忆——把每个留存压缩包解开、逐族读 `cases.json`、逐案比 `expect`，变更记录为空。变的只是覆盖面：A1–A7 在 0.1.34 进来，A8–A10 在 0.1.35，A11–A12 在 0.1.36，A13–A16 在 0.1.41，A17–A18 在 0.1.42，A19–A20 在 0.1.43，E9 在 0.1.33。
+
+这条性质对评审者比版本号有用：**一份夹具集如果在发布后反复改期望值，它测的其实是它自己的口味。** 我们的期望值一次没动，所以「新增案例」和「改判」在这份包里是两个不同的动作，前者可以随时做，后者必须单独成行、写依据。
+
+界限：`check_changelog.py` 验的是包内自洽（最新版本一致、索引里每个编号都被点名、不出现不存在的编号），不验历史真伪——旧包不在包里，历史只能由留存工件核。
 ## v0.1.44：重建也不需要第三方包——是 lint 抓到的
 
 0.1.27 之后 README 一直写着「依赖：Python 3.11+，**无第三方包**」。这句话对检查器成立，对造包那一半不成立：`build_vectors.py` 缺 `cryptography` 直接 `exit 5`，而 `manifest.json` 的 entry point 又声明它只依赖标准库。声明与行为不一致，包内四种判定一个都没错，错的是一句承诺。
@@ -236,7 +247,7 @@ WG2 issue #2 的评论点到一处退化：`indeterminate` 既能表示"查过�
 `check_claims.py` recomputes each of these and looks for the sentence verbatim; `manifest files` is the length of the manifest's own list, the same number the validator prints, not one more. If the prose drifts, the
 build fails; a digest can pin the bytes and still let the sentence lie.
 
-manifest files: 39
+manifest files: 42
 21 checks with no third-party packages
 29 entries plus a clean control
 exactly 1 of them must pass
@@ -269,7 +280,7 @@ That is the point - coverage grew, verdicts did not.
 Run `python d5_lint.py .` from the package root; add `--run` to execute every
 declared entry point, `--twice` to require identical exits on both runs.
 
-The first `--run` also caught the README: it still said `manifest files: 39`
+The first `--run` also caught the README: it still said `manifest files: 42`
 and `20 checks` while the package had grown past both, i.e. the sentence-writing
 checker had itself gone out of the loop. A number in prose is a claim like any
 other, and prose does not update itself. Both are corrected here, and `claims`
@@ -329,7 +340,7 @@ still said 23. `check_claims.py` caught it on the anonymous re-run rather than
 here:
 
 ```
-- claim 'files': the README does not contain 'manifest files: 39'; the prose and
+- claim 'files': the README does not contain 'manifest files: 42'; the prose and
   the package disagree
 ```
 

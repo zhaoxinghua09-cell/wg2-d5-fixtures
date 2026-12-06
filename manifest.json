@@ -1,7 +1,7 @@
 {
  "artifact": "uibc-rollover-vectors / WG2 D5 fixture subset",
- "version": "0.1.44",
- "generated_at": "2026-12-06T19:10:00+08:00",
+ "version": "0.1.45",
+ "generated_at": "2026-12-06T20:40:00+08:00",
  "spec_ref": {
   "contribution": "FG-TIDA-WG2-004",
   "contribution_version": "0.5",
@@ -20,9 +20,14 @@
    "sha256": "843ccb20857e9c39be533946348ba6d11e53ca4d427613b143259d1c6198675b"
   },
   {
+   "path": "CHANGELOG.md",
+   "bytes": 5497,
+   "sha256": "8a5a73a8e945f656c1e37df55a6cc7a55e7d1e445013b0fb56464beb0d104f05"
+  },
+  {
    "path": "README.md",
-   "bytes": 42907,
-   "sha256": "aa3f4e037e37a2398a4dceeddbd7a3855d6178d53d4ac910d515f7ab336d3d31"
+   "bytes": 44532,
+   "sha256": "acee09822da9a8c946a0ed236eff823d5d6f462486a424559ea2b6c6b1368c7e"
   },
   {
    "path": "attenuation/README.md",
@@ -80,6 +85,11 @@
    "sha256": "cb77bd2cc8db067403c627279c2e9b4988648d964feb24be4ff429ee42b3235b"
   },
   {
+   "path": "check_changelog.py",
+   "bytes": 2760,
+   "sha256": "661609a7ca69d65cb0403a0b366e8a050486c2e7a16b0634bd1d2ee50cb458ec"
+  },
+  {
    "path": "check_claims.py",
    "bytes": 2669,
    "sha256": "9c079add8fa236402d2d6077c52a62ca2b1af08419e4a51cd0288fab6a6bb19c"
@@ -128,6 +138,11 @@
    "path": "gaps.json",
    "bytes": 2533,
    "sha256": "976e1127332714d830ccf902bdc7041ee501988a1432814b25975506480f0f4e"
+  },
+  {
+   "path": "history.json",
+   "bytes": 3812,
+   "sha256": "781026793667d1504bf067b8c2e8d6050991fdd374bf5a8748b8a78f83e800b5"
   },
   {
    "path": "index.json",
@@ -312,6 +327,13 @@
    "name": "index",
    "command": "python make_index.py --check",
    "requires": "stdlib only; regenerates nothing, re-runs each checker and fails if the citable index and the checker disagree about which cases exist"
+  },
+  {
+   "name": "changelog",
+   "command": "python check_changelog.py",
+   "requires": "stdlib only",
+   "expect_exit": 0,
+   "checks": "changelog, history, index and manifest agree"
   }
  ],
  "external_record": {
