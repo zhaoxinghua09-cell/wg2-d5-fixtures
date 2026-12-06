@@ -186,7 +186,7 @@
   {
    "family": "attenuation",
    "source": "attenuation/cases.json",
-   "sha256": "838a07d5a8a8318b0f6983b0ba64410658e569867720b7227d60366e1e5c6d34",
+   "sha256": "35f343eb31fc1e23f76a4a7b8defed5d5ca7d2d08ddf1b6941181fbe9f5ea914",
    "cases": [
     {
      "id": "A1",
@@ -283,10 +283,22 @@
      "clause": "C-ATT-BRANCH",
      "title": "Two parents agree on read/acct-1 up to 200 and 300; the agent asks for 150 - the one branching case that must be allowed, so the branch cases are not all refusals",
      "expected": "allow"
+    },
+    {
+     "id": "A17",
+     "clause": "C-ATT-BRANCH",
+     "title": "Three parents, only the first grants write; the agent asks for write - folding must be a fold, not a two-way comparison",
+     "expected": "reject"
+    },
+    {
+     "id": "A18",
+     "clause": "C-ATT-CYCLE",
+     "title": "A delegates to B and B delegates back to A; the leaf asks for read within what the loop would permit - there is no root, so no envelope exists",
+     "expected": "reject"
     }
    ]
   }
  ],
- "total": 41,
+ "total": 43,
  "verification": "each family's checker was run; ids compared as sets"
 }

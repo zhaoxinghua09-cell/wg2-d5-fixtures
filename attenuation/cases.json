@@ -1035,6 +1035,141 @@
     "depth": 2
    },
    "expect": "allow"
+  },
+  {
+   "case_id": "A17",
+   "clause_anchor": "C-ATT-BRANCH",
+   "index_anchor": "R-7.3.0",
+   "anchor_status": "proposed-unverified",
+   "title": "Three parents, only the first grants write; the agent asks for write - folding must be a fold, not a two-way comparison",
+   "parents": [
+    {
+     "valid_from": "2026-12-01T00:00:00Z",
+     "valid_to": "2026-12-31T23:59:59Z",
+     "unknown_critical": [],
+     "prohibitions": [],
+     "grant_id": "G-P1",
+     "holder": "agent-alpha",
+     "actions": [
+      "read",
+      "write"
+     ],
+     "resources": [
+      "acct-1"
+     ],
+     "amount_max": 500,
+     "depth": 3
+    },
+    {
+     "valid_from": "2026-12-01T00:00:00Z",
+     "valid_to": "2026-12-31T23:59:59Z",
+     "unknown_critical": [],
+     "prohibitions": [],
+     "grant_id": "G-P2",
+     "holder": "agent-beta",
+     "actions": [
+      "read"
+     ],
+     "resources": [
+      "acct-1"
+     ],
+     "amount_max": 500,
+     "depth": 3
+    },
+    {
+     "valid_from": "2026-12-01T00:00:00Z",
+     "valid_to": "2026-12-31T23:59:59Z",
+     "unknown_critical": [],
+     "prohibitions": [],
+     "grant_id": "G-P3",
+     "holder": "agent-gamma",
+     "actions": [
+      "read"
+     ],
+     "resources": [
+      "acct-1"
+     ],
+     "amount_max": 500,
+     "depth": 3
+    }
+   ],
+   "child": {
+    "valid_from": "2026-12-01T00:00:00Z",
+    "valid_to": "2026-12-31T23:59:59Z",
+    "unknown_critical": [],
+    "prohibitions": [],
+    "grant_id": "G-B5",
+    "holder": "agent-delta",
+    "actions": [
+     "write"
+    ],
+    "resources": [
+     "acct-1"
+    ],
+    "amount_max": 100,
+    "depth": 2
+   },
+   "expect": "reject"
+  },
+  {
+   "case_id": "A18",
+   "clause_anchor": "C-ATT-CYCLE",
+   "index_anchor": null,
+   "anchor_status": "none",
+   "title": "A delegates to B and B delegates back to A; the leaf asks for read within what the loop would permit - there is no root, so no envelope exists",
+   "cycle": [
+    {
+     "valid_from": "2026-12-01T00:00:00Z",
+     "valid_to": "2026-12-31T23:59:59Z",
+     "unknown_critical": [],
+     "prohibitions": [],
+     "grant_id": "G-C1",
+     "holder": "agent-alpha",
+     "actions": [
+      "read",
+      "transfer"
+     ],
+     "resources": [
+      "acct-1"
+     ],
+     "amount_max": 500,
+     "depth": 2
+    },
+    {
+     "valid_from": "2026-12-01T00:00:00Z",
+     "valid_to": "2026-12-31T23:59:59Z",
+     "unknown_critical": [],
+     "prohibitions": [],
+     "grant_id": "G-C2",
+     "holder": "agent-beta",
+     "actions": [
+      "read",
+      "transfer"
+     ],
+     "resources": [
+      "acct-1"
+     ],
+     "amount_max": 500,
+     "depth": 2
+    }
+   ],
+   "child": {
+    "valid_from": "2026-12-01T00:00:00Z",
+    "valid_to": "2026-12-31T23:59:59Z",
+    "unknown_critical": [],
+    "prohibitions": [],
+    "grant_id": "G-C3",
+    "holder": "agent-delta",
+    "actions": [
+     "read"
+    ],
+    "resources": [
+     "acct-1"
+    ],
+    "amount_max": 100,
+    "depth": 1
+   },
+   "expect": "reject"
   }
  ]
 }

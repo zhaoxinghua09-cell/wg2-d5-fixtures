@@ -19,7 +19,8 @@ import subprocess
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-PRIORITY = ["unknown_critical", "depth", "actions", "resources", "amount", "prohibition"]
+PRIORITY = ["acyclic", "unknown_critical", "depth", "actions", "resources", "amount",
+            "prohibition"]
 
 
 def load(name):
@@ -52,12 +53,14 @@ def strictest(envelopes):
 
 
 def verdict(case):
-    ancestors = list(case["parents"]) if "parents" in case else \
-        [case["parent"]] + list(case.get("chain", []))
+    ancestors = list(case["cycle"]) if "cycle" in case else \
+        list(case["parents"]) if "parents" in case else [case["parent"]] + list(case.get("chain", []))
     env = strictest(ancestors)
     leaf = case.get("leaf") or case["child"]
     fails = set()
 
+    if "cycle" in case:
+        return "reject", "acyclic"
     if leaf.get("unknown_critical") or env["unknown_critical"]:
         fails.add("unknown_critical")
     if not isinstance(leaf.get("depth"), int) or leaf["depth"] >= env["depth"] or leaf["depth"] < 0:

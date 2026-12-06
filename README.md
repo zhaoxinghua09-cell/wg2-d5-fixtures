@@ -533,3 +533,28 @@ The second path agrees 16/16, and the aggregate across four families is now
 One attribution that has to stay precise: R1 of `chengkangchu-dotcom/Multi-Level-Delegated-
 Authorization` v1.0 is where "multi-level" comes from, but it does not say how two parallel
 delegations compose. The branching reading is ours, and the family README says so.
+
+## 0.1.42 - three parents, and a loop
+
+Two shapes that a checker passes everything above and still gets wrong.
+
+| case | what it does | rule |
+|---|---|---|
+| A17 | three parents, only the **first** grants `write`; the agent asks for `write` | `actions` |
+| A18 | A delegates to B, B delegates back to A; the leaf asks for `read` inside what the loop allows | `acyclic` |
+
+A17 is there because folding is only a fold if it is written as one. A checker that special-cases
+"when there are two parents, compare against both" passes A13, A14 and A15, then grants A17 without
+ever looking at the third parent.
+
+A18 is mutual re-delegation: no root, therefore no envelope, therefore no way to satisfy the first
+sentence of `C-ATT-ATTENUATION` - so the verifier rejects. `acyclic` refuses before any predicate
+runs. Drop the rule and the checker folds the loop, computes an envelope and grants the leaf; the
+failure is silent, which is the whole point of having a case for it.
+
+Nine rules, and `--self-test` drops each: A18 flips with `acyclic`, A17 with `multi_parent`. The
+second path agrees 18/18; the four-family aggregate is
+`43 cases, 41 agreed, 2 out of reach, 0 disagreed, 0 skipped`.
+
+Neither shape is in R1. The proposal describes a chain; it does not describe three parents or a
+cycle - the family README says so, and `C-ATT-CYCLE` is marked ours with no external source.

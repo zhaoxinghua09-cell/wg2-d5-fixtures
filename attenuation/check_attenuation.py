@@ -12,7 +12,7 @@ import os
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-RULES = ["unknown_critical", "depth", "actions", "resources", "amount", "prohibition",
+RULES = ["acyclic", "unknown_critical", "depth", "actions", "resources", "amount", "prohibition",
          "composition", "multi_parent"]
 
 
@@ -41,6 +41,11 @@ def compose(chain, root):
 
 def envelope_of(case, skip=()):
     """The parent a case is judged against: the root when there is no chain, the composition otherwise."""
+    if "cycle" in case:
+        # No root exists, so this envelope is not a legitimate one. It is computed anyway, so that
+        # dropping the acyclic rule has something to compare against and the self-test can show the
+        # loop would otherwise be granted.
+        return compose(case["cycle"][1:], case["cycle"][0])
     if "parents" in case:
         if "multi_parent" in skip:
             return case["parents"][0]
@@ -71,6 +76,8 @@ def subject_of(case):
 
 def derive(case, skip=()):
     """Return (decision, rule). First failing rule wins; order is part of the answer."""
+    if "cycle" in case and "acyclic" not in skip:
+        return "reject", "acyclic"
     parent = envelope_of(case, skip)
     ch = subject_of(case)
     if "unknown_critical" not in skip and (ch.get("unknown_critical") or parent.get("unknown_critical")):
@@ -117,7 +124,14 @@ def check_structure(cases, clauses, expectations):
             errs.append("%s: clause %s not declared" % (c["case_id"], c["clause_anchor"]))
         if c.get("expect") not in ("allow", "reject"):
             errs.append("%s: expect must be allow or reject" % c["case_id"])
-        envs = list(c["parents"]) if "parents" in c else [c["parent"]] + list(c.get("chain", []))
+        if "cycle" in c:
+            envs = list(c["cycle"]) + [c["child"]]
+            if len(c["cycle"]) < 2:
+                errs.append("%s: a cycle needs at least two nodes" % c["case_id"])
+            if "parents" in c or "chain" in c:
+                errs.append("%s: cycle together with parents or chain" % c["case_id"])
+        else:
+            envs = list(c["parents"]) if "parents" in c else [c["parent"]] + list(c.get("chain", []))
         if "parents" in c:
             if len(c["parents"]) < 2:
                 errs.append("%s: parents needs at least two" % c["case_id"])
@@ -143,6 +157,8 @@ def check_structure(cases, clauses, expectations):
         errs.append("no branching case: multi-parent composition is asserted, not tested")
     if not any("chain" in c for c in cases):
         errs.append("no chained case: the multi-level property is asserted, not tested")
+    if not any("cycle" in c for c in cases):
+        errs.append("no cyclic case: the acyclic rule is asserted, not tested")
     for cid in ids:
         if cid not in expectations:
             errs.append("%s: no expectation entry" % cid)

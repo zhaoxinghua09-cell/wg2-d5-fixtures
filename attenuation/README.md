@@ -111,3 +111,24 @@ Credit, again in the first paragraph and here: "multi-level" comes from R1 of
 `chengkangchu-dotcom/Multi-Level-Delegated-Authorization` v1.0. The branching reading, the rule
 ordering, and the encoding are ours; the proposal does not say how two parallel delegations compose,
 and we should not pretend it does.
+
+## Three parents, and a loop
+
+Two more shapes, both of which a checker can pass the cases above and still get wrong.
+
+| case | what it does | rule that fires |
+|---|---|---|
+| A17 | three parents, only the **first** one grants `write`; the agent asks for `write` | `actions` |
+| A18 | A delegates to B, B delegates back to A; the leaf asks for `read` inside what the loop allows | `acyclic` |
+
+A17 exists because folding is only a fold if it is written as one. A checker that special-cases "when
+there are two parents, compare against both" passes A13, A14, A15 and grants A17 - the third parent
+is simply never looked at.
+
+A18 is the shape nobody writes a case for: mutual re-delegation. There is no root, so there is no
+envelope, so `C-ATT-ATTENUATION`'s first sentence ("a verifier that cannot establish the subset
+relationship rejects") applies and cannot be satisfied. The rule `acyclic` refuses before any
+predicate runs. Drop it and the checker folds the loop, computes an envelope, and grants the leaf -
+which is the failure, and it is silent.
+
+Nine rules now. The self-test drops each one; A17 flips with `multi_parent`, A18 flips with `acyclic`.

@@ -3,39 +3,39 @@
  "version": "0.2.0",
  "coverage": "every file in this directory except manifest.json",
  "text_newlines": "LF only; the parent package's audit checks every file for CR",
- "total_bytes": 50763,
+ "total_bytes": 56683,
  "files": {
   "README.md": {
-   "bytes": 6347,
-   "sha256": "46c3e733be78be1c348a4e805c142449d5e3dd02ab02dcd6f57997dc2adf6a3b"
+   "bytes": 7504,
+   "sha256": "15c3007856a92c5aa4ff450e1cade64d53584e4a509dcf1baa0335dc6b69edf1"
   },
   "cases.json": {
-   "bytes": 21968,
-   "sha256": "838a07d5a8a8318b0f6983b0ba64410658e569867720b7227d60366e1e5c6d34"
+   "bytes": 24934,
+   "sha256": "35f343eb31fc1e23f76a4a7b8defed5d5ca7d2d08ddf1b6941181fbe9f5ea914"
   },
   "check_attenuation.py": {
-   "bytes": 8955,
-   "sha256": "84edc7f314170576a8c8e1af7234773774dc4388fe666f7641c85fba28f3b4a1"
+   "bytes": 9849,
+   "sha256": "396bea293f229245273b80d0af82e20815006a60563f4cb7631e5da03d15fc4f"
   },
   "clauses.json": {
-   "bytes": 2805,
-   "sha256": "941aea8b5f7a3ca023e7d4903b1c4df48b590d86d20d3ce066c4ec2da3dc1b23"
+   "bytes": 3251,
+   "sha256": "b5201bc3ecd47bfd5656bac942051d1cf1b2533f288ebbc4c515c7d87b19d9c3"
   },
   "expectations.json": {
-   "bytes": 1651,
-   "sha256": "0f96ddc078b2599c36d04eb206d327a63d3b8725dae5b14a025435ae471c1917"
+   "bytes": 1846,
+   "sha256": "9c02f1225278b357294baf9dd7ee3ae65f93c1270517f7402e53ab4bb28056da"
   },
   "make_manifest.py": {
    "bytes": 3030,
    "sha256": "6b4288d6396bd357d843acf81c9cf4dce14347bf18206c3adfb799d18f29e3e3"
   },
   "second_opinion_attn.py": {
-   "bytes": 4838,
-   "sha256": "bfc9f649fc62e33d2a2a5274e415d530eb0a90e1d02006096f288a0912889741"
+   "bytes": 4964,
+   "sha256": "5ddfa4b806c0a4e1a60d3a66e98038f066c4efebac33c587074ed5ae718ee792"
   },
   "verdict_fingerprint.txt": {
-   "bytes": 1169,
-   "sha256": "c19229f55299376951fca8d48466c831a5052dd14601e6fc5f6e2c181ea4624d"
+   "bytes": 1305,
+   "sha256": "c2e90ba91a5802b3a433c458001c56c61ebbf9db429547fec93cb9ec2445c541"
   }
  }
 }

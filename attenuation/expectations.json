@@ -80,6 +80,16 @@
    "decision": "allow",
    "rule": "attenuated",
    "clause_anchor": "C-ATT-BRANCH"
+  },
+  "A17": {
+   "decision": "reject",
+   "rule": "actions",
+   "clause_anchor": "C-ATT-BRANCH"
+  },
+  "A18": {
+   "decision": "reject",
+   "rule": "acyclic",
+   "clause_anchor": "C-ATT-CYCLE"
   }
  }
 }

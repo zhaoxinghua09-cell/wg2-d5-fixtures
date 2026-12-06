@@ -44,7 +44,7 @@ the two disagree.
 | `E8` | C-EXT-REMEDIATE | The effect took hold, but nothing durable records the decision that allowed it | remediate / applied |
 | `E9` | C-EXT-LOOKUP | The authority lookup was never attempted: fail closed, and say so, rather than report a check that did not happen | block / none |
 
-## attenuation (16 cases)
+## attenuation (18 cases)
 
 | id | clause | what it asserts | expected |
 |---|---|---|---|
@@ -64,4 +64,6 @@ the two disagree.
 | `A14` | C-ATT-RESOURCES | Two parents, disjoint accounts: acct-1 from one, acct-2 from the other. The agent asks for acct-1 - refused, because the other path never granted it | reject |
 | `A15` | C-ATT-PROHIBITION | One parent grants transfer on acct-1, the other grants it while withholding it. The agent asks for transfer: the withholding survives the branch | reject |
 | `A16` | C-ATT-BRANCH | Two parents agree on read/acct-1 up to 200 and 300; the agent asks for 150 - the one branching case that must be allowed, so the branch cases are not all refusals | allow |
+| `A17` | C-ATT-BRANCH | Three parents, only the first grants write; the agent asks for write - folding must be a fold, not a two-way comparison | reject |
+| `A18` | C-ATT-CYCLE | A delegates to B and B delegates back to A; the leaf asks for read within what the loop would permit - there is no root, so no envelope exists | reject |
 
