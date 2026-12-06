@@ -1,7 +1,7 @@
 {
  "artifact": "uibc-rollover-vectors / WG2 D5 fixture subset",
- "version": "0.1.45",
- "generated_at": "2026-12-06T20:40:00+08:00",
+ "version": "0.1.46",
+ "generated_at": "2026-12-06T21:30:00+08:00",
  "spec_ref": {
   "contribution": "FG-TIDA-WG2-004",
   "contribution_version": "0.5",
@@ -16,33 +16,33 @@
   },
   {
    "path": "CASES.md",
-   "bytes": 6300,
-   "sha256": "843ccb20857e9c39be533946348ba6d11e53ca4d427613b143259d1c6198675b"
+   "bytes": 6510,
+   "sha256": "d7587a4ac348fa9d6686463a7531e5d41221c077016ef048699a57d74ba99012"
   },
   {
    "path": "CHANGELOG.md",
-   "bytes": 5497,
-   "sha256": "8a5a73a8e945f656c1e37df55a6cc7a55e7d1e445013b0fb56464beb0d104f05"
+   "bytes": 5555,
+   "sha256": "d5a7a0a1c6ea88ccb6a11cec64a68034e75a1cad593c8f6b0d8e9c6307f0a5d3"
   },
   {
    "path": "README.md",
-   "bytes": 44532,
-   "sha256": "acee09822da9a8c946a0ed236eff823d5d6f462486a424559ea2b6c6b1368c7e"
+   "bytes": 45600,
+   "sha256": "8b5f928e73076cd43fa54378b577df93e53f1667b113cf4dcb2e6faf2a6877c7"
   },
   {
    "path": "attenuation/README.md",
-   "bytes": 8788,
-   "sha256": "21789557d960eb375e82da097a5e831e2e27a33bb57a9bef52600179350dbeef"
+   "bytes": 10404,
+   "sha256": "f642932e9fa2eba302e63f80fdab5a51dd2558632ce0d33148c25d22a1acb01d"
   },
   {
    "path": "attenuation/cases.json",
-   "bytes": 28001,
-   "sha256": "0a7b9e557e0d0e75c375270360b7a6462cf95bbce918b8be1326f9dc62d168c1"
+   "bytes": 29799,
+   "sha256": "d1c7674da34e15b910de99f88a2fc73869ba3ec08e2d87db6d8b7a0841a71ca3"
   },
   {
    "path": "attenuation/check_attenuation.py",
-   "bytes": 10068,
-   "sha256": "4e5dc926d2eccbb8dbe2bd70091e382100790a7a9bb42d52b1e6787bea930eab"
+   "bytes": 12551,
+   "sha256": "e9462fc2a475120a20514c759155c3ae3a71ac421f59cac0d117c7c5cd46fecf"
   },
   {
    "path": "attenuation/clauses.json",
@@ -51,8 +51,8 @@
   },
   {
    "path": "attenuation/expectations.json",
-   "bytes": 2063,
-   "sha256": "96117c5c6ef9b3362d5a0b4244f35cb1244e870151cc73533d31f3bad7c698e3"
+   "bytes": 2349,
+   "sha256": "2f08a0ace3fc67bbb01ecda17a4948d1d950a309873fee67df165310f05b0f4d"
   },
   {
    "path": "attenuation/make_manifest.py",
@@ -61,18 +61,18 @@
   },
   {
    "path": "attenuation/manifest.json",
-   "bytes": 1262,
-   "sha256": "26553a8e315601af7e43629c6934cdcb0ac64688497d45bd544fd3150c75c178"
+   "bytes": 1263,
+   "sha256": "b59a475cd5e591c93ca74d1cb5ed132338acdb7a71d7821544450011f4cf81b9"
   },
   {
    "path": "attenuation/second_opinion_attn.py",
-   "bytes": 5093,
-   "sha256": "5677990e977ed3fdee5bafe44b3d2a27117f478e8207fec2d273ad3107ba44e6"
+   "bytes": 6065,
+   "sha256": "d2c70ac1847795d89e01b24453cf02e08cdd109b4da56cdb2446f77fa18113a7"
   },
   {
    "path": "attenuation/verdict_fingerprint.txt",
-   "bytes": 1441,
-   "sha256": "f6365266e254b2f1d497b967fc9f36ce2622e89166d68c38ffc9eb15dceabdf7"
+   "bytes": 1509,
+   "sha256": "eca3ac7b7936707e7c0c8e0868fdcfdec509989afadad2f004d3f198e2c91962"
   },
   {
    "path": "audit_defects.py",
@@ -141,13 +141,13 @@
   },
   {
    "path": "history.json",
-   "bytes": 3812,
-   "sha256": "781026793667d1504bf067b8c2e8d6050991fdd374bf5a8748b8a78f83e800b5"
+   "bytes": 3906,
+   "sha256": "d1fdd0b6621e8a7b7e79e4b0468eaf684b469773f9ceb262218c3ab81a33e22b"
   },
   {
    "path": "index.json",
-   "bytes": 10894,
-   "sha256": "d1e12f310fc5aba484531cc3e4d2e1f1b8401be1f188c6607f5eaf50193ace00"
+   "bytes": 11173,
+   "sha256": "bc6328ce4db56eac02e67ca4bf737144f599dd0c34490176be577270e4b4d32c"
   },
   {
    "path": "make_index.py",
@@ -224,109 +224,130 @@
   {
    "name": "lint",
    "command": "python d5_lint.py .",
-   "requires": "stdlib only; inspects all three families and their manifests"
+   "requires": "stdlib only; inspects all three families and their manifests",
+   "checks": ""
   },
   {
    "name": "self-check",
    "command": "python validate_manifest.py",
-   "requires": "stdlib only"
+   "requires": "stdlib only",
+   "checks": ""
   },
   {
    "name": "audit-defects",
    "command": "python audit_defects.py",
-   "requires": "stdlib only; runs check_vectors.py, Ed25519 via ed25519_pure.py"
+   "requires": "stdlib only; runs check_vectors.py, Ed25519 via ed25519_pure.py",
+   "checks": ""
   },
   {
    "name": "separation",
    "command": "python test_separation.py",
-   "requires": "stdlib only; runs check_vectors.py and build_vectors.py, Ed25519 via ed25519_pure.py"
+   "requires": "stdlib only; runs check_vectors.py and build_vectors.py, Ed25519 via ed25519_pure.py",
+   "checks": ""
   },
   {
    "name": "check",
    "command": "python check_vectors.py vectors/rollover_vector_set.json --json out.json",
-   "requires": "stdlib only; Ed25519 via ed25519_pure.py when cryptography is absent"
+   "requires": "stdlib only; Ed25519 via ed25519_pure.py when cryptography is absent",
+   "checks": ""
   },
   {
    "name": "coverage",
    "command": "python coverage_wg2.py out.json wg2_d5_coverage_v0.1.json",
-   "requires": "stdlib only"
+   "requires": "stdlib only",
+   "checks": ""
   },
   {
    "name": "report",
    "command": "python make_report.py",
-   "requires": "stdlib only; needs out.json from check; writes claim_report.json"
+   "requires": "stdlib only; needs out.json from check; writes claim_report.json",
+   "checks": ""
   },
   {
    "name": "coverage-require",
    "command": "python coverage_wg2.py out.json wg2_d5_coverage_v0.1.json --require remediate,escalate",
    "requires": "stdlib only",
    "expect_exit": 3,
-   "why_expected_to_fail": "the main twelve contain no remediate and no escalate case; ext-seven carries both in its own family, so this gate is red by design and stays red until the editor merges the families"
+   "why_expected_to_fail": "the main twelve contain no remediate and no escalate case; ext-seven carries both in its own family, so this gate is red by design and stays red until the editor merges the families",
+   "checks": ""
   },
   {
    "name": "rebuild",
    "command": "python build_vectors.py",
-   "requires": "stdlib only; Ed25519 via ed25519_pure.py when cryptography is absent"
+   "requires": "stdlib only; Ed25519 via ed25519_pure.py when cryptography is absent",
+   "checks": ""
   },
   {
    "name": "claims",
    "command": "python check_claims.py",
-   "requires": "stdlib only"
+   "requires": "stdlib only",
+   "checks": ""
   },
   {
    "name": "second-opinion",
    "command": "python second_opinion.py",
-   "requires": "stdlib only; reads the vector set, does not run the checker"
+   "requires": "stdlib only; reads the vector set, does not run the checker",
+   "checks": ""
   },
   {
    "name": "ed25519-vectors",
    "command": "python test_ed25519.py",
-   "requires": "stdlib only; RFC 8032 7.1 vectors plus mutation and malleability checks"
+   "requires": "stdlib only; RFC 8032 7.1 vectors plus mutation and malleability checks",
+   "checks": ""
   },
   {
    "name": "ext-check",
    "command": "python ext-seven/check_ext.py",
-   "requires": "stdlib only; nine extension cases, their own fingerprint"
+   "requires": "stdlib only; nine extension cases, their own fingerprint",
+   "checks": ""
   },
   {
    "name": "ext-self-test",
    "command": "python ext-seven/check_ext.py --self-test",
-   "requires": "stdlib only; eight seeded defects, each must be caught"
+   "requires": "stdlib only; eight seeded defects, each must be caught",
+   "checks": ""
   },
   {
    "name": "attn-check",
    "command": "python attenuation/check_attenuation.py",
-   "requires": "stdlib only; twelve attenuation cases over seven rules, five of them chained, their own fingerprint"
+   "requires": "stdlib only; 21 attenuation cases over ten rules: chains, branch composition, a nested branch, a cycle; their own fingerprint",
+   "checks": ""
   },
   {
    "name": "attn-self-test",
    "command": "python attenuation/check_attenuation.py --self-test",
-   "requires": "stdlib only; drops one rule at a time including the composition, and fails if any rule can be removed without changing a verdict"
+   "requires": "stdlib only; drops one rule at a time including the composition, and fails if any rule can be removed without changing a verdict",
+   "checks": ""
   },
   {
    "name": "attn-second-opinion",
    "command": "python attenuation/second_opinion_attn.py --compare",
-   "requires": "stdlib only; a second implementation over the twelve attenuation cases, reports agreement in the n/n-agreed form; same author, not a third party"
+   "requires": "stdlib only; a second implementation over the 21 attenuation cases, resolves nested branches independently, reports n/n agreed; same author, not a third party",
+   "checks": ""
   },
   {
    "name": "pair-second-opinion",
    "command": "python pair-revocation/second_opinion_pair.py --compare",
-   "requires": "stdlib only; second implementation over the four paired cases via a signature table; same author, not a third party"
+   "requires": "stdlib only; second implementation over the four paired cases via a signature table; same author, not a third party",
+   "checks": ""
   },
   {
    "name": "ext-second-opinion",
    "command": "python ext-seven/second_opinion_ext.py --compare",
-   "requires": "stdlib only; second implementation over the nine extension cases, priority table instead of a branch chain; same author, not a third party"
+   "requires": "stdlib only; second implementation over the nine extension cases, priority table instead of a branch chain; same author, not a third party",
+   "checks": ""
   },
   {
    "name": "second-paths-all",
    "command": "python second_opinion_all.py",
-   "requires": "stdlib only; runs the four second paths and prints one aggregate line; out-of-reach cases are counted as out of reach"
+   "requires": "stdlib only; runs the four second paths and prints one aggregate line; out-of-reach cases are counted as out of reach",
+   "checks": ""
   },
   {
    "name": "index",
    "command": "python make_index.py --check",
-   "requires": "stdlib only; regenerates nothing, re-runs each checker and fails if the citable index and the checker disagree about which cases exist"
+   "requires": "stdlib only; regenerates nothing, re-runs each checker and fails if the citable index and the checker disagree about which cases exist",
+   "checks": ""
   },
   {
    "name": "changelog",
@@ -363,7 +384,7 @@
   },
   {
    "dir": "attenuation",
-   "case": "delegation attenuation (12 cases over 7 rules; one-, two- and three-hop chains; R1 of the Multi-Level Delegated Authorization proposal)"
+   "case": "delegation attenuation (21 cases over 10 rules; one-, two- and three-hop chains, branch composition, a parent that is itself a branch, one cycle; R1 of the Multi-Level Delegated Authorization proposal)"
   }
  ]
 }

@@ -1,0 +1,139 @@
+d5-fixtures 0.1.46 run log
+recorded 2026-12-06T11:04+0800
+package root: this directory
+manifest.json sha256: a81e7ed140a0ab24fdf55a3f3c2db54830617cbb33783efa6da27d8c2b53ad13
+manifest.json is deliberately not listed in its own files array; this line is its record.
+
+### $ d5_lint.py . --run --twice
+d5_lint  D:\Workbuddy\00-总控台\发布前审查\20261205_ITU_WG2_门禁\_x067\d5-fixtures-0.1.46
+  artifact ./attenuation                              8 declared files verified
+  artifact ./ext-seven                                9 declared files verified
+  artifact ./pair-revocation                          8 declared files verified
+  artifact .                                         42 declared files verified
+  ran ./lint                                                  exits [0, 0]
+  ran ./self-check                                            exits [0, 0]
+  ran ./audit-defects                                         exits [0, 0]
+  ran ./separation                                            exits [0, 0]
+  ran ./check                                                 exits [0, 0]
+  ran ./coverage                                              exits [0, 0]
+  ran ./report                                                exits [0, 0]
+  ran ./coverage-require                                      exits [3, 3]
+  ran ./rebuild                                               exits [0, 0]
+  ran ./claims                                                exits [0, 0]
+  ran ./second-opinion                                        exits [0, 0]
+  ran ./ed25519-vectors                                       exits [0, 0]
+  ran ./ext-check                                             exits [0, 0]
+  ran ./ext-self-test                                         exits [0, 0]
+  ran ./attn-check                                            exits [0, 0]
+  ran ./attn-self-test                                        exits [0, 0]
+  ran ./attn-second-opinion                                   exits [0, 0]
+  ran ./pair-second-opinion                                   exits [0, 0]
+  ran ./ext-second-opinion                                    exits [0, 0]
+  ran ./second-paths-all                                      exits [0, 0]
+  ran ./index                                                 exits [0, 0]
+  ran ./changelog                                             exits [0, 0]
+problems: 0
+RESULT: PASS
+rc=0
+
+### $ validate_manifest.py
+separate artifact verified: attenuation (8 files, own manifest)
+separate artifact verified: ext-seven (9 files, own manifest)
+separate artifact verified: pair-revocation (8 files, own manifest)
+declared outside the package: RUNLOG.txt
+manifest files: 42 | vectors: 12 | mapping entries: 12
+vector-set sha256: b4f33e46f2414e2d96ea7d2b0df380333f75759163925d0a0450701bf99b75dc
+distinct wg2 buckets used: 4 of 6
+anchor distribution: §7.5.2=6, §7.3.4=2, §7.5.1=1, §7.4.2=1, §7.5.3=1, §7.6.1=1
+lookup record: not attempted=0, attempted without result=2, attempted with result=10
+
+RESULT: PASS
+rc=0
+
+### $ check_changelog.py
+RESULT: PASS (changelog, history, index and manifest agree; 46 cases, 8 rows, 45 history entries)
+rc=0
+
+### $ attenuation/check_attenuation.py --self-test
+  A1   allow  rule=attenuated       clause=C-ATT-ATTENUATION hops=1 
+  A2   reject rule=actions          clause=C-ATT-ACTIONS    hops=1 
+  A3   reject rule=amount           clause=C-ATT-AMOUNT     hops=1 
+  A4   reject rule=prohibition      clause=C-ATT-PROHIBITION hops=1 
+  A5   reject rule=unknown_critical clause=C-ATT-CRITICAL   hops=1 
+  A6   reject rule=depth            clause=C-ATT-DEPTH      hops=1 
+  A7   reject rule=resources        clause=C-ATT-RESOURCES  hops=1 
+  A8   allow  rule=attenuated       clause=C-ATT-CHAIN      hops=2 
+  A9   reject rule=amount           clause=C-ATT-CHAIN      hops=2 
+  A10  reject rule=resources        clause=C-ATT-CHAIN      hops=2 
+  A11  reject rule=actions          clause=C-ATT-CHAIN      hops=3 
+  A12  allow  rule=attenuated       clause=C-ATT-CHAIN      hops=3 
+  A13  reject rule=actions          clause=C-ATT-ACTIONS    hops=1 
+  A14  reject rule=resources        clause=C-ATT-RESOURCES  hops=1 
+  A15  reject rule=prohibition      clause=C-ATT-PROHIBITION hops=1 
+  A16  allow  rule=attenuated       clause=C-ATT-BRANCH     hops=1 
+  A17  reject rule=actions          clause=C-ATT-BRANCH     hops=1 
+  A18  reject rule=acyclic          clause=C-ATT-CYCLE      hops=1 
+  A19  reject rule=revoked_ancestor clause=C-ATT-REVOKED    hops=2 
+  A20  reject rule=unknown_critical clause=C-ATT-CRITICAL   hops=3 
+  A21  reject rule=actions          clause=C-ATT-BRANCH     hops=2 
+  fingerprint: d58340ce5a9daf5fec20d8e3b2a66863df07cbcccaa3d21f9b0223fab43e66e2
+  -- rule drop --
+  acyclic          flips 1 case(s)  A18
+  revoked_ancestor flips 1 case(s)  A19
+  unknown_critical flips 2 case(s)  A5,A20
+  depth            flips 1 case(s)  A6
+  actions          flips 5 case(s)  A2,A11,A13,A17,A21
+  resources        flips 3 case(s)  A7,A10,A14
+  amount           flips 2 case(s)  A3,A9
+  prohibition      flips 2 case(s)  A4,A15
+  composition      flips 4 case(s)  A9,A10,A11,A20
+  multi_parent     flips 4 case(s)  A13,A14,A15,A17
+  clean control: all 10 rules load-bearing
+RESULT: PASS (21/21 matched)
+rc=0
+
+### $ attenuation/second_opinion_attn.py --compare
+  A1   allow  attenuated      
+  A2   reject actions         
+  A3   reject amount          
+  A4   reject prohibition     
+  A5   reject unknown_critical
+  A6   reject depth           
+  A7   reject resources       
+  A8   allow  attenuated      
+  A9   reject amount          
+  A10  reject resources       
+  A11  reject actions         
+  A12  allow  attenuated      
+  A13  reject actions         
+  A14  reject resources       
+  A15  reject prohibition     
+  A16  allow  attenuated      
+  A17  reject actions         
+  A18  reject acyclic         
+  A19  reject revoked_ancestor
+  A20  reject unknown_critical
+  A21  reject actions         
+  fingerprint: 178eee4d01b51afb33e98faec385dc0fede505f9660c4ea903c343f528ae92bb
+  compare: 21/21 agreed, 0 skipped
+RESULT: PASS
+rc=0
+
+### $ check_claims.py
+  files      found  manifest files: 42
+  checks     found  21 checks with no third-party packages
+  defects    found  29 entries plus a clean control
+  controls   found  exactly 1 of them must pass
+  vectors    found  12 cases, each a single enforcement-relevant question
+  buckets    found  distinct wg2 buckets used: 4 of 6
+  clauses    found  32 clauses of chapter 7
+  mapping    found  mapping entries: 12
+  anchors    found  anchor distribution: §7.5.2=6, §7.3.4=2, §7.4.2=1, §7.5.1=1, §7.5.3=1, §7.6.1=1
+  vsha       found  vector set b4f33e46f241
+
+RESULT: PASS (10 claims, 10 matched)
+rc=0
+
+Coverage gate is red by design: `coverage_wg2.py ... --require remediate,escalate` exits 3
+because the main twelve carry neither bucket; ext-seven carries both in its own family.
+Declared in manifest.json entry_points as expect_exit 3.

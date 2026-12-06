@@ -39,6 +39,57 @@ def compose(chain, root):
     return env
 
 
+def _norm(node):
+    """A plain envelope: copies the lists so folding never mutates the case."""
+    env = dict(node)
+    env["prohibitions"] = list(node.get("prohibitions", []))
+    env["unknown_critical"] = list(node.get("unknown_critical", []))
+    return env
+
+
+def _fold(env, step):
+    env["actions"] = [a for a in env["actions"] if a in step["actions"]]
+    env["resources"] = [r for r in env["resources"] if r in step["resources"]]
+    env["amount_max"] = min(env["amount_max"], step["amount_max"])
+    env["depth"] = min(env["depth"], step["depth"])
+    env["valid_from"] = max(env["valid_from"], step["valid_from"])
+    env["valid_to"] = min(env["valid_to"], step["valid_to"])
+    for p in step.get("prohibitions", []):
+        if p not in env["prohibitions"]:
+            env["prohibitions"].append(p)
+    env["unknown_critical"] = env.get("unknown_critical", []) + step.get("unknown_critical", [])
+    return env
+
+
+def resolve(node, seen=()):
+    """The envelope a node actually holds - recursing into a parent that is itself a branch.
+
+    This is the whole difference between reading a delegation graph and reading its first layer. A
+    parent that is itself a branch holds only what the fold of *its* parents gave it; its own stated
+    fields are its claim, not its authority. A checker that treats the branch node as an opaque
+    envelope reads the claim as if it were the authority.
+    """
+    gid = node.get("grant_id")
+    if gid and gid in seen:
+        return {"__cycle__": True}
+    seen2 = seen + (gid,) if gid else seen
+    if "parents" in node:
+        parts = [resolve(p, seen2) for p in node["parents"]]
+        if any("__cycle__" in p for p in parts):
+            return {"__cycle__": True}
+        env = dict(parts[0])
+        for p in parts[1:]:
+            env = _fold(env, p)
+        return env
+    if "parent" in node:
+        inner = node["parent"]
+        base = resolve(inner, seen2) if ("parents" in inner or "parent" in inner) else _norm(inner)
+        if "__cycle__" in base:
+            return {"__cycle__": True}
+        return compose([_norm(s) for s in node.get("chain", [])], base)
+    return _norm(node)
+
+
 def envelope_of(case, skip=()):
     """The parent a case is judged against: the root when there is no chain, the composition otherwise."""
     if "cycle" in case:
@@ -49,25 +100,15 @@ def envelope_of(case, skip=()):
     if "parents" in case:
         if "multi_parent" in skip:
             return case["parents"][0]
-        env = dict(case["parents"][0])
-        env["prohibitions"] = list(env.get("prohibitions", []))
+        env = resolve(case["parents"][0])
         for step in case["parents"][1:]:
-            env["actions"] = [a for a in env["actions"] if a in step["actions"]]
-            env["resources"] = [r for r in env["resources"] if r in step["resources"]]
-            env["amount_max"] = min(env["amount_max"], step["amount_max"])
-            env["depth"] = min(env["depth"], step["depth"])
-            env["valid_from"] = max(env["valid_from"], step["valid_from"])
-            env["valid_to"] = min(env["valid_to"], step["valid_to"])
-            for p in step.get("prohibitions", []):
-                if p not in env["prohibitions"]:
-                    env["prohibitions"].append(p)
-            env["unknown_critical"] = env.get("unknown_critical", []) + step.get("unknown_critical", [])
+            env = _fold(env, resolve(step))
         return env
     if "chain" not in case:
-        return case["parent"]
+        return resolve(case["parent"])
     if "composition" in skip:
         return case["parent"]
-    return compose(case["chain"], case["parent"])
+    return compose(case["chain"], resolve(case["parent"]))
 
 
 def subject_of(case):
@@ -83,6 +124,8 @@ def derive(case, skip=()):
             if node.get("revoked"):
                 return "reject", "revoked_ancestor"
     parent = envelope_of(case, skip)
+    if "__cycle__" in parent and "acyclic" not in skip:
+        return "reject", "acyclic"
     ch = subject_of(case)
     if "unknown_critical" not in skip and (ch.get("unknown_critical") or parent.get("unknown_critical")):
         return "reject", "unknown_critical"
@@ -152,6 +195,17 @@ def check_structure(cases, clauses, expectations):
             for k in keys:
                 if k not in e:
                     errs.append("%s: envelope missing %s" % (c["case_id"], k))
+            # A parent that is itself a branch must be well formed too: it is a node, not an envelope.
+            deep = list(e.get("parents", []))
+            if isinstance(e.get("parent"), dict):
+                deep.append(e["parent"])
+            deep += list(e.get("chain", []))
+            for d in deep:
+                for k in keys:
+                    if k not in d:
+                        errs.append("%s: nested node missing %s" % (c["case_id"], k))
+                if d.get("grant_id") and d.get("grant_id") == e.get("grant_id"):
+                    errs.append("%s: nested node reuses its holder's grant id" % c["case_id"])
         blob = json.dumps({k: v for k, v in c.items() if k != "expect"}, ensure_ascii=False)
         if '"expect"' in blob or '"decision"' in blob:
             errs.append("%s: input carries its own answer" % c["case_id"])
@@ -163,6 +217,8 @@ def check_structure(cases, clauses, expectations):
         errs.append("no chained case: the multi-level property is asserted, not tested")
     if not any("cycle" in c for c in cases):
         errs.append("no cyclic case: the acyclic rule is asserted, not tested")
+    if not any(isinstance(c.get("parent"), dict) and "parents" in c["parent"] for c in cases):
+        errs.append("no nested-branch case: reading only the first layer is asserted against, not tested")
     for cid in ids:
         if cid not in expectations:
             errs.append("%s: no expectation entry" % cid)
@@ -195,6 +251,8 @@ def main():
         ok = d == e["decision"] and r == e["rule"]
         bad += 0 if ok else 1
         hops = 1 + len(c.get("chain", []))
+        if isinstance(c.get("parent"), dict) and "parents" in c["parent"]:
+            hops += 1
         print("  %-4s %-6s rule=%-16s clause=%-16s hops=%d %s" %
               (c["case_id"], d, r, c["clause_anchor"], hops,
                "" if ok else "MISMATCH wants %s/%s" % (e["decision"], e["rule"])))

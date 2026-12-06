@@ -52,14 +52,44 @@ def strictest(envelopes):
             "unknown_critical": crit}
 
 
+def collect(node, out=None, stack=()):
+    """Every ancestor, walking through a parent that is itself a branch.
+
+    Returns (envelopes, cyclic). A repeated grant_id along one path is a cycle: the graph has no root,
+    so no envelope exists and the answer is not "narrow" but "undefined".
+    """
+    out = [] if out is None else out
+    gid = node.get("grant_id")
+    if gid and gid in stack:
+        return out, True
+    stack = stack + (gid,) if gid else stack
+    out.append(node)
+    cyclic = False
+    for p in node.get("parents", []) or []:
+        _, cyc = collect(p, out, stack)
+        cyclic = cyclic or cyc
+    if "parent" in node:
+        _, cyc = collect(node["parent"], out, stack)
+        cyclic = cyclic or cyc
+    for s in node.get("chain", []) or []:
+        out.append(s)
+    return out, cyclic
+
+
 def verdict(case):
-    ancestors = list(case["cycle"]) if "cycle" in case else \
-        list(case["parents"]) if "parents" in case else [case["parent"]] + list(case.get("chain", []))
-    env = strictest(ancestors)
+    roots = list(case["cycle"]) if "cycle" in case else \
+        list(case["parents"]) if "parents" in case else [case["parent"]]
+    envelopes, cyclic = [], "cycle" in case
+    for r in roots:
+        part, cyc = collect(r)
+        envelopes += part
+        cyclic = cyclic or cyc
+    envelopes += list(case.get("chain", []))
+    env = strictest(envelopes)
     leaf = case.get("leaf") or case["child"]
     fails = set()
 
-    if "cycle" in case:
+    if cyclic:
         return "reject", "acyclic"
     if any(n.get("revoked") for n in (case.get("chain") or [])):
         return "reject", "revoked_ancestor"

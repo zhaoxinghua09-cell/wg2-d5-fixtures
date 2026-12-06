@@ -153,3 +153,30 @@ Ten rules. `revoked_ancestor` is load-bearing on A19 alone; `unknown_critical` n
 
 Attribution: R1 gives the subset sentence, and the revocation half is read from R2 (identity and
 lifecycle) of the same proposal - our reading, not a quoted requirement. A19 as a fixture is ours.
+
+## A parent that is itself a branch
+
+| case | what it does | rule that fires |
+|---|---|---|
+| A21 | the parent is a branch: it states `write` for itself, but its own two parents fold to read/transfer | `actions` |
+
+A21 is the one shape the family did not have. The leaf asks for `write`; the branch node's stated action
+list contains `write`; both of its parents do not. What the branch node holds is the intersection of the two
+paths that reach it, so `write` is not in its authority, and the leaf's request is outside it.
+
+The trap is measurable, not asserted: run the 0.1.45 checker on this case and it answers
+`allow / attenuated`, because it stops at the first layer and reads the branch node's own claim as if it
+were its authority. The 0.1.46 checker recurses and answers `reject / actions`. Same file, one case,
+opposite answer.
+
+Both code paths had to change, not just one. `envelope_of()` now resolves a parent recursively;
+`second_opinion_attn.py` walks the whole ancestor set and its cycle detection is a repeated `grant_id`
+along one path. If only one had been changed, the two paths would have disagreed, which is what the
+`--compare` line is for. After the change: 21/21 agreed, 0 skipped.
+
+The structure checker gained two things: nested nodes must be as well formed as top-level ones, and the
+package now fails if no nested-branch case exists - the same assertion style already used for branching,
+chained and cyclic cases.
+
+What this still does not cover: more than one nested level, more than one cycle, and a cycle that runs
+*through* a branch. Those remain listed as gaps rather than claimed.

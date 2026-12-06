@@ -100,6 +100,11 @@
    "decision": "reject",
    "rule": "unknown_critical",
    "clause_anchor": "C-ATT-CRITICAL"
+  },
+  "A21": {
+   "decision": "reject",
+   "rule": "actions",
+   "why": "the branch node's own action list is a claim; what it holds is the intersection of its two parents, which excludes write. A checker that stops at the first layer reads the claim as authority and grants the leaf"
   }
  }
 }

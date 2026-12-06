@@ -22,6 +22,17 @@
 带上平台换行，摘要在别处就不成立，而校验器当时看不出来。0.1.25 加一条：包内每个文本文件都不得含 CRLF 或孤立
 CR；`D29` 把 README 改写成 CRLF、摘要同步更新——所有摘要都对，文件仍是错的字节——必须判红。
 
+## v0.1.46：父节点本身也是分支——浅读一层会放行的那种
+
+0.1.46 补的是本族最后一个结构形态：**父节点自己就是分支**。叶子的 `write` 在分支节点自述的动作里，在它两个父节点里只有一个有；它真正持有的是两条路径的交集，`write` 不在其中。
+
+这个陷阱是量出来的，不是说的：把 A21 交给 0.1.45 的检查器，它答 `allow / attenuated`；交给 0.1.46，答 `reject / actions`。同一个案子，两种读法，相反的结论。
+
+两条实现路径都改了——`envelope_of()` 递归解析父节点，第二实现改为遍历整个祖先集合、并用「同一路径上 `grant_id` 重复」判环。只改一条，两条路径就会打架，`--compare` 正是为这个存在的；改完 21/21 agreed。结构检查也加了两条断言：嵌套节点必须与顶层同样完整；包里若没有嵌套分支的案子，直接失败。
+
+仍未覆盖：多于一层嵌套、多个环、以及穿过分支的环。这些继续列在缺口里，不算已覆盖。
+
+
 ## v0.1.45：宪章要的那份变更记录，此前一直不存在
 
 宪章 §9 一句话：**Fixtures will be versioned, and changes to expected outcomes will be listed in a changelog.** 三件里我们只做到两件——版本是编号的，夹具是有期望值的，但「期望值变没变过」从来没被单独记录。README 的版本段是叙述，读者要靠读故事推断，那不是变更记录。
@@ -597,8 +608,8 @@ that reads the first envelope cannot miss it. A20 puts it in the middle of a thr
 has to carry it upward, and a checker that validates only the envelopes it touches first never sees it.
 
 Ten rules, all ten load-bearing. `unknown_critical` now flips A5 and A20; `composition` flips four
-cases including A20. The second path agrees 20/20; the aggregate is
-`45 cases, 43 agreed, 2 out of reach, 0 disagreed, 0 skipped`.
+cases including A20. The second path agrees 21/21; the aggregate is
+`46 cases, 44 agreed, 2 out of reach, 0 disagreed, 0 skipped`.
 
 Attribution: R1 gives the subset sentence; the revocation half is read from R2 of the same proposal
 (identity and lifecycle), and that reading is ours. A19 as a fixture is ours.

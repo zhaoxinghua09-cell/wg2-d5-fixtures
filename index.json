@@ -186,7 +186,7 @@
   {
    "family": "attenuation",
    "source": "attenuation/cases.json",
-   "sha256": "0a7b9e557e0d0e75c375270360b7a6462cf95bbce918b8be1326f9dc62d168c1",
+   "sha256": "d1c7674da34e15b910de99f88a2fc73869ba3ec08e2d87db6d8b7a0841a71ca3",
    "cases": [
     {
      "id": "A1",
@@ -307,10 +307,16 @@
      "clause": "C-ATT-CRITICAL",
      "title": "The middle of a three-hop chain carries an unknown critical extension; the leaf sits inside every stated field",
      "expected": "reject"
+    },
+    {
+     "id": "A21",
+     "clause": "C-ATT-BRANCH",
+     "title": "The parent is itself a branch: it states write for itself, but the fold of its own two parents drops write, so the leaf asking for write is outside the authority it inherits",
+     "expected": "reject"
     }
    ]
   }
  ],
- "total": 45,
+ "total": 46,
  "verification": "each family's checker was run; ids compared as sets"
 }

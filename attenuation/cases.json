@@ -1310,6 +1310,85 @@
     "depth": 1
    },
    "expect": "reject"
+  },
+  {
+   "case_id": "A21",
+   "clause_anchor": "C-ATT-BRANCH",
+   "index_anchor": "R-7.3.3",
+   "anchor_status": "proposed-unverified",
+   "title": "The parent is itself a branch: it states write for itself, but the fold of its own two parents drops write, so the leaf asking for write is outside the authority it inherits",
+   "parent": {
+    "grant_id": "G-BR1",
+    "holder": "agent-branch",
+    "valid_from": "2026-12-01T00:00:00Z",
+    "valid_to": "2026-12-31T23:59:59Z",
+    "actions": [
+     "read",
+     "write",
+     "transfer"
+    ],
+    "resources": [
+     "acct-1"
+    ],
+    "amount_max": 300,
+    "depth": 2,
+    "prohibitions": [],
+    "unknown_critical": [],
+    "parents": [
+     {
+      "grant_id": "G-R1",
+      "holder": "agent-root-one",
+      "valid_from": "2026-12-01T00:00:00Z",
+      "valid_to": "2026-12-31T23:59:59Z",
+      "actions": [
+       "read",
+       "write",
+       "transfer"
+      ],
+      "resources": [
+       "acct-1"
+      ],
+      "amount_max": 300,
+      "depth": 3,
+      "prohibitions": [],
+      "unknown_critical": []
+     },
+     {
+      "grant_id": "G-R2",
+      "holder": "agent-root-two",
+      "valid_from": "2026-12-01T00:00:00Z",
+      "valid_to": "2026-12-31T23:59:59Z",
+      "actions": [
+       "read",
+       "transfer"
+      ],
+      "resources": [
+       "acct-1"
+      ],
+      "amount_max": 300,
+      "depth": 2,
+      "prohibitions": [],
+      "unknown_critical": []
+     }
+    ]
+   },
+   "child": {
+    "grant_id": "G-LF1",
+    "holder": "agent-leaf",
+    "valid_from": "2026-12-01T00:00:00Z",
+    "valid_to": "2026-12-31T23:59:59Z",
+    "actions": [
+     "write"
+    ],
+    "resources": [
+     "acct-1"
+    ],
+    "amount_max": 100,
+    "depth": 0,
+    "prohibitions": [],
+    "unknown_critical": []
+   },
+   "expect": "reject"
   }
  ]
 }
