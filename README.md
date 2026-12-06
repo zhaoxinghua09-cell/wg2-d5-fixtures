@@ -226,7 +226,7 @@ WG2 issue #2 的评论点到一处退化：`indeterminate` 既能表示"查过�
 `check_claims.py` recomputes each of these and looks for the sentence verbatim; `manifest files` is the length of the manifest's own list, the same number the validator prints, not one more. If the prose drifts, the
 build fails; a digest can pin the bytes and still let the sentence lie.
 
-manifest files: 23
+manifest files: 24
 21 checks with no third-party packages
 29 entries plus a clean control
 exactly 1 of them must pass
@@ -311,3 +311,24 @@ No end-of-line conversion for any path, on any platform. The file is declared in
 the manifest like every other file, so it is pinned too. Verified by cloning a
 local repository and running the self-check inside the clone, not by trusting the
 setting.
+
+## 0.1.32 - the count, again
+
+0.1.31 made the package 24 declared files by adding `.gitattributes`; the README
+still said 23. `check_claims.py` caught it on the anonymous re-run rather than
+here:
+
+```
+- claim 'files': the README does not contain 'manifest files: 24'; the prose and
+  the package disagree
+```
+
+Third drift in one day, all in the same direction: the artifact moved, the
+sentence did not. The fix is ordering rather than care - the counting checker now
+runs before the archive is built:
+
+```
+python d5_lint.py . --run --twice
+python pack.py ../d5-fixtures-0.1.32.zip
+python d5_lint.py ../unpacked --run --twice
+```

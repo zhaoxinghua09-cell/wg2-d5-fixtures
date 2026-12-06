@@ -1,7 +1,7 @@
 {
  "artifact": "uibc-rollover-vectors / WG2 D5 fixture subset",
- "version": "0.1.31",
- "generated_at": "2026-12-06T14:30:00+08:00",
+ "version": "0.1.32",
+ "generated_at": "2026-12-06T15:10:00+08:00",
  "spec_ref": {
   "contribution": "FG-TIDA-WG2-004",
   "contribution_version": "0.5",
@@ -16,8 +16,8 @@
   },
   {
    "path": "README.md",
-   "bytes": 25886,
-   "sha256": "a953e8830b6b856acfa742eeb54a0d981d76e2e1cecf34f32336c129e0098b58"
+   "bytes": 26516,
+   "sha256": "e7cd63fd3ab5b02f83f0bb1466a04ba73c6098d5cf098b55a8f9dd792af48759"
   },
   {
    "path": "audit_defects.py",
