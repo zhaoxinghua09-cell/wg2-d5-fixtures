@@ -10,4 +10,8 @@ A1   allow  rule=attenuated       clause=C-ATT-ATTENUATION hops=1
   A10  reject rule=resources        clause=C-ATT-CHAIN      hops=2 
   A11  reject rule=actions          clause=C-ATT-CHAIN      hops=3 
   A12  allow  rule=attenuated       clause=C-ATT-CHAIN      hops=3 
-  fingerprint: 2278ff7ef8d394dfa42affdb546c6212b1a27c71040992e4031f51d451accb44
+  A13  reject rule=actions          clause=C-ATT-ACTIONS    hops=1 
+  A14  reject rule=resources        clause=C-ATT-RESOURCES  hops=1 
+  A15  reject rule=prohibition      clause=C-ATT-PROHIBITION hops=1 
+  A16  allow  rule=attenuated       clause=C-ATT-BRANCH     hops=1 
+  fingerprint: 772ab25021db417b22aff6cb88a2de82a6480389c50ce9a3c42656d8dfa14aed

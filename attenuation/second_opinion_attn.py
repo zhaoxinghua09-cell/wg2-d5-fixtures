@@ -52,7 +52,8 @@ def strictest(envelopes):
 
 
 def verdict(case):
-    ancestors = [case["parent"]] + list(case.get("chain", []))
+    ancestors = list(case["parents"]) if "parents" in case else \
+        [case["parent"]] + list(case.get("chain", []))
     env = strictest(ancestors)
     leaf = case.get("leaf") or case["child"]
     fails = set()

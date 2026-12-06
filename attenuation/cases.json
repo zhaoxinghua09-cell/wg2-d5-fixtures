@@ -797,6 +797,244 @@
     "unknown_critical": []
    },
    "expect": "allow"
+  },
+  {
+   "case_id": "A13",
+   "clause_anchor": "C-ATT-ACTIONS",
+   "index_anchor": "R-7.3.1",
+   "anchor_status": "proposed-unverified",
+   "title": "Two parents reach the same agent; only one of them grants write. The agent asks for write: a checker holding just the last delegation says allow",
+   "parents": [
+    {
+     "valid_from": "2026-12-01T00:00:00Z",
+     "valid_to": "2026-12-31T23:59:59Z",
+     "unknown_critical": [],
+     "prohibitions": [],
+     "grant_id": "G-PL",
+     "holder": "agent-alpha",
+     "actions": [
+      "read",
+      "write"
+     ],
+     "resources": [
+      "acct-1"
+     ],
+     "amount_max": 400,
+     "depth": 3
+    },
+    {
+     "valid_from": "2026-12-01T00:00:00Z",
+     "valid_to": "2026-12-31T23:59:59Z",
+     "unknown_critical": [],
+     "prohibitions": [],
+     "grant_id": "G-PR",
+     "holder": "agent-beta",
+     "actions": [
+      "read"
+     ],
+     "resources": [
+      "acct-1"
+     ],
+     "amount_max": 400,
+     "depth": 3
+    }
+   ],
+   "child": {
+    "valid_from": "2026-12-02T00:00:00Z",
+    "valid_to": "2026-12-20T00:00:00Z",
+    "unknown_critical": [],
+    "prohibitions": [],
+    "grant_id": "G-B1",
+    "holder": "agent-delta",
+    "actions": [
+     "write"
+    ],
+    "resources": [
+     "acct-1"
+    ],
+    "amount_max": 100,
+    "depth": 2
+   },
+   "expect": "reject"
+  },
+  {
+   "case_id": "A14",
+   "clause_anchor": "C-ATT-RESOURCES",
+   "index_anchor": "R-7.3.3",
+   "anchor_status": "proposed-unverified",
+   "title": "Two parents, disjoint accounts: acct-1 from one, acct-2 from the other. The agent asks for acct-1 - refused, because the other path never granted it",
+   "parents": [
+    {
+     "valid_from": "2026-12-01T00:00:00Z",
+     "valid_to": "2026-12-31T23:59:59Z",
+     "unknown_critical": [],
+     "prohibitions": [],
+     "grant_id": "G-PL",
+     "holder": "agent-alpha",
+     "actions": [
+      "read"
+     ],
+     "resources": [
+      "acct-1"
+     ],
+     "amount_max": 400,
+     "depth": 3
+    },
+    {
+     "valid_from": "2026-12-01T00:00:00Z",
+     "valid_to": "2026-12-31T23:59:59Z",
+     "unknown_critical": [],
+     "prohibitions": [],
+     "grant_id": "G-PR",
+     "holder": "agent-beta",
+     "actions": [
+      "read"
+     ],
+     "resources": [
+      "acct-2"
+     ],
+     "amount_max": 400,
+     "depth": 3
+    }
+   ],
+   "child": {
+    "valid_from": "2026-12-02T00:00:00Z",
+    "valid_to": "2026-12-20T00:00:00Z",
+    "unknown_critical": [],
+    "prohibitions": [],
+    "grant_id": "G-B2",
+    "holder": "agent-delta",
+    "actions": [
+     "read"
+    ],
+    "resources": [
+     "acct-1"
+    ],
+    "amount_max": 100,
+    "depth": 2
+   },
+   "expect": "reject"
+  },
+  {
+   "case_id": "A15",
+   "clause_anchor": "C-ATT-PROHIBITION",
+   "index_anchor": "R-7.3.4",
+   "anchor_status": "proposed-unverified",
+   "title": "One parent grants transfer on acct-1, the other grants it while withholding it. The agent asks for transfer: the withholding survives the branch",
+   "parents": [
+    {
+     "valid_from": "2026-12-01T00:00:00Z",
+     "valid_to": "2026-12-31T23:59:59Z",
+     "unknown_critical": [],
+     "prohibitions": [],
+     "grant_id": "G-PL",
+     "holder": "agent-alpha",
+     "actions": [
+      "transfer"
+     ],
+     "resources": [
+      "acct-1"
+     ],
+     "amount_max": 400,
+     "depth": 3
+    },
+    {
+     "valid_from": "2026-12-01T00:00:00Z",
+     "valid_to": "2026-12-31T23:59:59Z",
+     "unknown_critical": [],
+     "prohibitions": [
+      {
+       "action": "transfer",
+       "resource": "acct-1"
+      }
+     ],
+     "grant_id": "G-PR",
+     "holder": "agent-beta",
+     "actions": [
+      "transfer"
+     ],
+     "resources": [
+      "acct-1"
+     ],
+     "amount_max": 400,
+     "depth": 3
+    }
+   ],
+   "child": {
+    "valid_from": "2026-12-02T00:00:00Z",
+    "valid_to": "2026-12-20T00:00:00Z",
+    "unknown_critical": [],
+    "prohibitions": [],
+    "grant_id": "G-B3",
+    "holder": "agent-delta",
+    "actions": [
+     "transfer"
+    ],
+    "resources": [
+     "acct-1"
+    ],
+    "amount_max": 100,
+    "depth": 2
+   },
+   "expect": "reject"
+  },
+  {
+   "case_id": "A16",
+   "clause_anchor": "C-ATT-BRANCH",
+   "index_anchor": "R-7.3.0",
+   "anchor_status": "proposed-unverified",
+   "title": "Two parents agree on read/acct-1 up to 200 and 300; the agent asks for 150 - the one branching case that must be allowed, so the branch cases are not all refusals",
+   "parents": [
+    {
+     "valid_from": "2026-12-01T00:00:00Z",
+     "valid_to": "2026-12-31T23:59:59Z",
+     "unknown_critical": [],
+     "prohibitions": [],
+     "grant_id": "G-PL",
+     "holder": "agent-alpha",
+     "actions": [
+      "read"
+     ],
+     "resources": [
+      "acct-1"
+     ],
+     "amount_max": 300,
+     "depth": 3
+    },
+    {
+     "valid_from": "2026-12-01T00:00:00Z",
+     "valid_to": "2026-12-31T23:59:59Z",
+     "unknown_critical": [],
+     "prohibitions": [],
+     "grant_id": "G-PR",
+     "holder": "agent-beta",
+     "actions": [
+      "read"
+     ],
+     "resources": [
+      "acct-1"
+     ],
+     "amount_max": 200,
+     "depth": 3
+    }
+   ],
+   "child": {
+    "valid_from": "2026-12-02T00:00:00Z",
+    "valid_to": "2026-12-20T00:00:00Z",
+    "unknown_critical": [],
+    "prohibitions": [],
+    "grant_id": "G-B4",
+    "holder": "agent-delta",
+    "actions": [
+     "read"
+    ],
+    "resources": [
+     "acct-1"
+    ],
+    "amount_max": 150,
+    "depth": 2
+   },
+   "expect": "allow"
   }
  ]
 }

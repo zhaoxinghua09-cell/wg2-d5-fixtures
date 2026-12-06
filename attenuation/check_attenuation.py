@@ -12,7 +12,8 @@ import os
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-RULES = ["unknown_critical", "depth", "actions", "resources", "amount", "prohibition", "composition"]
+RULES = ["unknown_critical", "depth", "actions", "resources", "amount", "prohibition",
+         "composition", "multi_parent"]
 
 
 def load(name):
@@ -40,6 +41,23 @@ def compose(chain, root):
 
 def envelope_of(case, skip=()):
     """The parent a case is judged against: the root when there is no chain, the composition otherwise."""
+    if "parents" in case:
+        if "multi_parent" in skip:
+            return case["parents"][0]
+        env = dict(case["parents"][0])
+        env["prohibitions"] = list(env.get("prohibitions", []))
+        for step in case["parents"][1:]:
+            env["actions"] = [a for a in env["actions"] if a in step["actions"]]
+            env["resources"] = [r for r in env["resources"] if r in step["resources"]]
+            env["amount_max"] = min(env["amount_max"], step["amount_max"])
+            env["depth"] = min(env["depth"], step["depth"])
+            env["valid_from"] = max(env["valid_from"], step["valid_from"])
+            env["valid_to"] = min(env["valid_to"], step["valid_to"])
+            for p in step.get("prohibitions", []):
+                if p not in env["prohibitions"]:
+                    env["prohibitions"].append(p)
+            env["unknown_critical"] = env.get("unknown_critical", []) + step.get("unknown_critical", [])
+        return env
     if "chain" not in case:
         return case["parent"]
     if "composition" in skip:
@@ -99,8 +117,14 @@ def check_structure(cases, clauses, expectations):
             errs.append("%s: clause %s not declared" % (c["case_id"], c["clause_anchor"]))
         if c.get("expect") not in ("allow", "reject"):
             errs.append("%s: expect must be allow or reject" % c["case_id"])
-        envs = [c["parent"]] + list(c.get("chain", []))
-        if "chain" in c:
+        envs = list(c["parents"]) if "parents" in c else [c["parent"]] + list(c.get("chain", []))
+        if "parents" in c:
+            if len(c["parents"]) < 2:
+                errs.append("%s: parents needs at least two" % c["case_id"])
+            if "leaf" in c:
+                errs.append("%s: branch case with a leaf" % c["case_id"])
+            envs.append(c["child"])
+        elif "chain" in c:
             envs.append(c["leaf"])
         elif "leaf" in c:
             errs.append("%s: leaf without a chain" % c["case_id"])
@@ -115,6 +139,8 @@ def check_structure(cases, clauses, expectations):
             errs.append("%s: input carries its own answer" % c["case_id"])
     if len({c["clause_anchor"] for c in cases}) < 4:
         errs.append("fewer than four distinct clause anchors: rules cannot be separated")
+    if not any("parents" in c for c in cases):
+        errs.append("no branching case: multi-parent composition is asserted, not tested")
     if not any("chain" in c for c in cases):
         errs.append("no chained case: the multi-level property is asserted, not tested")
     for cid in ids:

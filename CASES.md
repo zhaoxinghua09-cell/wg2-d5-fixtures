@@ -44,7 +44,7 @@ the two disagree.
 | `E8` | C-EXT-REMEDIATE | The effect took hold, but nothing durable records the decision that allowed it | remediate / applied |
 | `E9` | C-EXT-LOOKUP | The authority lookup was never attempted: fail closed, and say so, rather than report a check that did not happen | block / none |
 
-## attenuation (12 cases)
+## attenuation (16 cases)
 
 | id | clause | what it asserts | expected |
 |---|---|---|---|
@@ -60,4 +60,8 @@ the two disagree.
 | `A10` | C-ATT-CHAIN | The grandchild reaches acct-2, which its parent withheld while the root still covers it - again invisible to a single-step check | reject |
 | `A11` | C-ATT-CHAIN | The middle grant restores an action its own parent dropped; the grandchild inherits that restoration and must still be refused | reject |
 | `A12` | C-ATT-CHAIN | Three honest hops, each narrowing, depth 3 to 0: allowed, and the composition is what allows it | allow |
+| `A13` | C-ATT-ACTIONS | Two parents reach the same agent; only one of them grants write. The agent asks for write: a checker holding just the last delegation says allow | reject |
+| `A14` | C-ATT-RESOURCES | Two parents, disjoint accounts: acct-1 from one, acct-2 from the other. The agent asks for acct-1 - refused, because the other path never granted it | reject |
+| `A15` | C-ATT-PROHIBITION | One parent grants transfer on acct-1, the other grants it while withholding it. The agent asks for transfer: the withholding survives the branch | reject |
+| `A16` | C-ATT-BRANCH | Two parents agree on read/acct-1 up to 200 and 300; the agent asks for 150 - the one branching case that must be allowed, so the branch cases are not all refusals | allow |
 

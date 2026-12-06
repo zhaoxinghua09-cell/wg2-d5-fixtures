@@ -84,3 +84,30 @@ A11 is the case that separates composition from per-hop checking. Verified hop b
 immediate parent, the middle grant is invalid but the leaf is fine - so a checker that trusts each
 hop passes the leaf. Composed against all ancestors, the leaf is refused. If a reader wants one case
 to demonstrate why the composition rule exists, it is this one, not A9.
+
+## Branches: two delegations, one agent
+
+Everything above is a line. Delegation in practice is not a line: an agent routinely holds grants
+from two upstream parties at once, and then the question is no longer "is this within its parent" but
+"is this within *every* parent". The answer is the intersection of what each allows and the union of
+what each withholds. A checker that folds chains perfectly can still be wrong here, and wrong
+silently, because it is the last delegation it was shown that it happens to compare against.
+
+| case | what it does | rule that fires |
+|---|---|---|
+| A13 | two parents reach the agent, only one grants `write`; it asks for `write` | `actions` |
+| A14 | `acct-1` from one parent, `acct-2` from the other; it asks for `acct-1` | `resources` |
+| A15 | one parent grants `transfer` on `acct-1`, the other grants it while withholding it | `prohibition` |
+| A16 | both parents grant `read` on `acct-1` up to 200 / 300; it asks for 150 | `attenuated` (allow) |
+
+A16 exists so the branch set is not four refusals: a rule that only ever says no is not discriminating,
+it is a default.
+
+The self-test drops `multi_parent` - falling back to the first parent only, which is what a
+single-parent checker does - and A13, A14, A15 flip to allow. That is the whole argument for the rule
+in one line: without it, three cases that should be refused are granted.
+
+Credit, again in the first paragraph and here: "multi-level" comes from R1 of
+`chengkangchu-dotcom/Multi-Level-Delegated-Authorization` v1.0. The branching reading, the rule
+ordering, and the encoding are ours; the proposal does not say how two parallel delegations compose,
+and we should not pretend it does.

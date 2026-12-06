@@ -60,6 +60,26 @@
    "decision": "allow",
    "rule": "attenuated",
    "clause_anchor": "C-ATT-CHAIN"
+  },
+  "A13": {
+   "decision": "reject",
+   "rule": "actions",
+   "clause_anchor": "C-ATT-ACTIONS"
+  },
+  "A14": {
+   "decision": "reject",
+   "rule": "resources",
+   "clause_anchor": "C-ATT-RESOURCES"
+  },
+  "A15": {
+   "decision": "reject",
+   "rule": "prohibition",
+   "clause_anchor": "C-ATT-PROHIBITION"
+  },
+  "A16": {
+   "decision": "allow",
+   "rule": "attenuated",
+   "clause_anchor": "C-ATT-BRANCH"
   }
  }
 }

@@ -32,6 +32,10 @@
   "C-ATT-CHAIN": {
    "text": "Across more than one hop the parent for a comparison is the composed envelope of all ancestors, not the root. Otherwise authority that an intermediate grant witheld is recovered by reaching further down the chain. A grant that restores what an ancestor withheld is itself invalid; a descendant that inherits the restoration is refused on the composed envelope.",
    "owner": "derived from the same R1; the composition rule is our reading, stated for argument"
+  },
+  "C-ATT-BRANCH": {
+   "text": "Two or more delegations that reach the same downstream agent compose before the agent acts: what it may do is bounded by the intersection of what each parent grants, and forbidden by the union of what each parent withholds. A verifier that evaluates only the delegation it received last is not checking multi-level delegation, it is checking one level twice.",
+   "owner": "Extension of R1 of chengkangchu-dotcom/Multi-Level-Delegated-Authorization v1.0; the branching reading and the rule encoding here are ours, not the proposal's."
   }
  }
 }

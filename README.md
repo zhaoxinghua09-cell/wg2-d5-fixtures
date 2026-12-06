@@ -505,3 +505,31 @@ three families keep real anchors, and those were checked against `clause_index.j
 Within an hour of existing, the index caught two errors in itself - a placeholder anchor here, and a
 verifier that matched nothing because of a two-space assumption before it. Both were found by running
 the thing rather than reading it.
+
+## 0.1.41 - branches, not just chains
+
+Fourteen of the sixteen attenuation cases were a line: root -> child -> grandchild. A line is the easy
+shape. An agent that holds grants from two upstream parties at once is the normal shape, and there the
+constraint changes from "inside its parent" to "inside every parent": intersection of what each
+allows, union of what each withholds.
+
+| case | what it does | rule |
+|---|---|---|
+| A13 | two parents, only one grants `write`; the agent asks for `write` | `actions` |
+| A14 | `acct-1` from one parent, `acct-2` from the other; it asks for `acct-1` | `resources` |
+| A15 | one parent grants `transfer` on `acct-1`, the other grants it and withholds it | `prohibition` |
+| A16 | both grant `read` on `acct-1` to 200 and 300; it asks for 150 | allow |
+
+The rule `multi_parent` folds the parents before any predicate runs. `--self-test` drops it, which
+means falling back to the first parent only - precisely what a single-parent checker does - and A13,
+A14 and A15 flip to allow. Eight rules now, all eight load-bearing.
+
+A16 is there so the branch set is not all refusals. A rule that only ever says no is not
+discriminating.
+
+The second path agrees 16/16, and the aggregate across four families is now
+`41 cases, 39 agreed, 2 out of reach, 0 disagreed, 0 skipped`.
+
+One attribution that has to stay precise: R1 of `chengkangchu-dotcom/Multi-Level-Delegated-
+Authorization` v1.0 is where "multi-level" comes from, but it does not say how two parallel
+delegations compose. The branching reading is ours, and the family README says so.
