@@ -44,7 +44,8 @@ def main_rows():
     rows = []
     for x in s["vectors"]:
         vid = x["vector_id"]
-        rows.append({"id": vid, "clause": x.get("clause_anchor") or "C-MAIN-VECTOR",
+        rows.append({"id": vid, "clause": x.get("clause_anchor") or None,
+                     "anchor_note": None if x.get("clause_anchor") else "main set is anchored by vector id and by the statement it names; no clause anchor exists",
                      "title": x.get("title", ""),
                      "expected": x.get("expected_verdict", "")})
     return rows
@@ -106,7 +107,7 @@ def main(argv):
         md += ["## %s (%d cases)" % (name, len(rows)), "",
                "| id | clause | what it asserts | expected |", "|---|---|---|---|"]
         for r in rows:
-            md.append("| `%s` | %s | %s | %s |" % (r["id"], r["clause"],
+            md.append("| `%s` | %s | %s | %s |" % (r["id"], r["clause"] or "— (none)",
                                                    r["title"].replace("|", "\\|"), r["expected"]))
         md.append("")
         got, _out = emitted(name)

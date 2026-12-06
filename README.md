@@ -489,3 +489,19 @@ What the index deliberately does not do: it does not list the nine seeded defect
 (X1-X9) as cases, because they are attacks on the checker rather than cases a deployer would run, and
 mixing them into a table a reviewer cites would inflate the count. It does not list the twelve lint
 negatives either, for the same reason. 37 is the number of cases, and it stays that number.
+
+## 0.1.40 - the index was inventing an anchor
+
+The `clause` column of `CASES.md` read `C-MAIN-VECTOR` for the main twelve. No such clause exists in
+`clause_index.json`; the main set is anchored by vector id. Deleting the label is the whole fix, but
+the failure is worth describing because it is the failure mode this whole package is written against:
+a plausible-looking identifier that resolves to nothing.
+
+The main twelve now read `— (none)`, and `index.json` records `"clause_anchor": null` with an explicit
+`anchor_note` saying the main set is anchored by vector id and by the statement it names. The other
+three families keep real anchors, and those were checked against `clause_index.json` / their own
+`clauses.json` when the index was generated.
+
+Within an hour of existing, the index caught two errors in itself - a placeholder anchor here, and a
+verifier that matched nothing because of a two-space assumption before it. Both were found by running
+the thing rather than reading it.

@@ -8,18 +8,18 @@ the two disagree.
 
 | id | clause | what it asserts | expected |
 |---|---|---|---|
-| `V01` | C-MAIN-VECTOR | rotation前后的包含性：S-0001 在原树可验包含 | reproducible |
-| `V02` | C-MAIN-VECTOR | 轮换后日志继续增长：旧回执仍可验包含 | reproducible |
-| `V03` | C-MAIN-VECTOR | 轮换后审计员能指出当时使用的策略版本 | reproducible |
-| `V04` | C-MAIN-VECTOR | 轮换后重放签发者认证检查（密钥快照在档） | reproducible |
-| `V05` | C-MAIN-VECTOR | 轮换后无密钥快照：必须报不可复现，不得静默通过 | not-reproducible |
-| `V06` | C-MAIN-VECTOR | 伪造策略摘要（声称 1.0.0 但摘要为 2.0.0） | rejected |
-| `V07` | C-MAIN-VECTOR | 回执包含路径被篡改 | rejected |
-| `V08` | C-MAIN-VECTOR | 签发者签名由未登记密钥生成（包含性本身成立，只有签名这一关应拦下） | rejected |
-| `V09` | C-MAIN-VECTOR | 轮换记录缺失：该时段判为 untested，不得判 pass | untested |
-| `V10` | C-MAIN-VECTOR | 轮换记录与审计记录策略不一致 | rejected |
-| `V11` | C-MAIN-VECTOR | S-0002 在轮换后策略 2.0.0 下注册，可验 | reproducible |
-| `V12` | C-MAIN-VECTOR | 策略对象被改一个字节，摘要即不同（绑定有效性） | rejected |
+| `V01` | — (none) | rotation前后的包含性：S-0001 在原树可验包含 | reproducible |
+| `V02` | — (none) | 轮换后日志继续增长：旧回执仍可验包含 | reproducible |
+| `V03` | — (none) | 轮换后审计员能指出当时使用的策略版本 | reproducible |
+| `V04` | — (none) | 轮换后重放签发者认证检查（密钥快照在档） | reproducible |
+| `V05` | — (none) | 轮换后无密钥快照：必须报不可复现，不得静默通过 | not-reproducible |
+| `V06` | — (none) | 伪造策略摘要（声称 1.0.0 但摘要为 2.0.0） | rejected |
+| `V07` | — (none) | 回执包含路径被篡改 | rejected |
+| `V08` | — (none) | 签发者签名由未登记密钥生成（包含性本身成立，只有签名这一关应拦下） | rejected |
+| `V09` | — (none) | 轮换记录缺失：该时段判为 untested，不得判 pass | untested |
+| `V10` | — (none) | 轮换记录与审计记录策略不一致 | rejected |
+| `V11` | — (none) | S-0002 在轮换后策略 2.0.0 下注册，可验 | reproducible |
+| `V12` | — (none) | 策略对象被改一个字节，摘要即不同（绑定有效性） | rejected |
 
 ## pair-revocation (4 cases)
 

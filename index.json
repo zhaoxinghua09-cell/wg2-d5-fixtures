@@ -7,73 +7,85 @@
    "cases": [
     {
      "id": "V01",
-     "clause": "C-MAIN-VECTOR",
+     "clause": null,
+     "anchor_note": "main set is anchored by vector id and by the statement it names; no clause anchor exists",
      "title": "rotation前后的包含性：S-0001 在原树可验包含",
      "expected": "reproducible"
     },
     {
      "id": "V02",
-     "clause": "C-MAIN-VECTOR",
+     "clause": null,
+     "anchor_note": "main set is anchored by vector id and by the statement it names; no clause anchor exists",
      "title": "轮换后日志继续增长：旧回执仍可验包含",
      "expected": "reproducible"
     },
     {
      "id": "V03",
-     "clause": "C-MAIN-VECTOR",
+     "clause": null,
+     "anchor_note": "main set is anchored by vector id and by the statement it names; no clause anchor exists",
      "title": "轮换后审计员能指出当时使用的策略版本",
      "expected": "reproducible"
     },
     {
      "id": "V04",
-     "clause": "C-MAIN-VECTOR",
+     "clause": null,
+     "anchor_note": "main set is anchored by vector id and by the statement it names; no clause anchor exists",
      "title": "轮换后重放签发者认证检查（密钥快照在档）",
      "expected": "reproducible"
     },
     {
      "id": "V05",
-     "clause": "C-MAIN-VECTOR",
+     "clause": null,
+     "anchor_note": "main set is anchored by vector id and by the statement it names; no clause anchor exists",
      "title": "轮换后无密钥快照：必须报不可复现，不得静默通过",
      "expected": "not-reproducible"
     },
     {
      "id": "V06",
-     "clause": "C-MAIN-VECTOR",
+     "clause": null,
+     "anchor_note": "main set is anchored by vector id and by the statement it names; no clause anchor exists",
      "title": "伪造策略摘要（声称 1.0.0 但摘要为 2.0.0）",
      "expected": "rejected"
     },
     {
      "id": "V07",
-     "clause": "C-MAIN-VECTOR",
+     "clause": null,
+     "anchor_note": "main set is anchored by vector id and by the statement it names; no clause anchor exists",
      "title": "回执包含路径被篡改",
      "expected": "rejected"
     },
     {
      "id": "V08",
-     "clause": "C-MAIN-VECTOR",
+     "clause": null,
+     "anchor_note": "main set is anchored by vector id and by the statement it names; no clause anchor exists",
      "title": "签发者签名由未登记密钥生成（包含性本身成立，只有签名这一关应拦下）",
      "expected": "rejected"
     },
     {
      "id": "V09",
-     "clause": "C-MAIN-VECTOR",
+     "clause": null,
+     "anchor_note": "main set is anchored by vector id and by the statement it names; no clause anchor exists",
      "title": "轮换记录缺失：该时段判为 untested，不得判 pass",
      "expected": "untested"
     },
     {
      "id": "V10",
-     "clause": "C-MAIN-VECTOR",
+     "clause": null,
+     "anchor_note": "main set is anchored by vector id and by the statement it names; no clause anchor exists",
      "title": "轮换记录与审计记录策略不一致",
      "expected": "rejected"
     },
     {
      "id": "V11",
-     "clause": "C-MAIN-VECTOR",
+     "clause": null,
+     "anchor_note": "main set is anchored by vector id and by the statement it names; no clause anchor exists",
      "title": "S-0002 在轮换后策略 2.0.0 下注册，可验",
      "expected": "reproducible"
     },
     {
      "id": "V12",
-     "clause": "C-MAIN-VECTOR",
+     "clause": null,
+     "anchor_note": "main set is anchored by vector id and by the statement it names; no clause anchor exists",
      "title": "策略对象被改一个字节，摘要即不同（绑定有效性）",
      "expected": "rejected"
     }
