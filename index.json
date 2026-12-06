@@ -1,0 +1,256 @@
+{
+ "families": [
+  {
+   "family": "main twelve",
+   "source": "vectors/rollover_vector_set.json",
+   "sha256": "b4f33e46f2414e2d96ea7d2b0df380333f75759163925d0a0450701bf99b75dc",
+   "cases": [
+    {
+     "id": "V01",
+     "clause": "C-MAIN-VECTOR",
+     "title": "rotation前后的包含性：S-0001 在原树可验包含",
+     "expected": "reproducible"
+    },
+    {
+     "id": "V02",
+     "clause": "C-MAIN-VECTOR",
+     "title": "轮换后日志继续增长：旧回执仍可验包含",
+     "expected": "reproducible"
+    },
+    {
+     "id": "V03",
+     "clause": "C-MAIN-VECTOR",
+     "title": "轮换后审计员能指出当时使用的策略版本",
+     "expected": "reproducible"
+    },
+    {
+     "id": "V04",
+     "clause": "C-MAIN-VECTOR",
+     "title": "轮换后重放签发者认证检查（密钥快照在档）",
+     "expected": "reproducible"
+    },
+    {
+     "id": "V05",
+     "clause": "C-MAIN-VECTOR",
+     "title": "轮换后无密钥快照：必须报不可复现，不得静默通过",
+     "expected": "not-reproducible"
+    },
+    {
+     "id": "V06",
+     "clause": "C-MAIN-VECTOR",
+     "title": "伪造策略摘要（声称 1.0.0 但摘要为 2.0.0）",
+     "expected": "rejected"
+    },
+    {
+     "id": "V07",
+     "clause": "C-MAIN-VECTOR",
+     "title": "回执包含路径被篡改",
+     "expected": "rejected"
+    },
+    {
+     "id": "V08",
+     "clause": "C-MAIN-VECTOR",
+     "title": "签发者签名由未登记密钥生成（包含性本身成立，只有签名这一关应拦下）",
+     "expected": "rejected"
+    },
+    {
+     "id": "V09",
+     "clause": "C-MAIN-VECTOR",
+     "title": "轮换记录缺失：该时段判为 untested，不得判 pass",
+     "expected": "untested"
+    },
+    {
+     "id": "V10",
+     "clause": "C-MAIN-VECTOR",
+     "title": "轮换记录与审计记录策略不一致",
+     "expected": "rejected"
+    },
+    {
+     "id": "V11",
+     "clause": "C-MAIN-VECTOR",
+     "title": "S-0002 在轮换后策略 2.0.0 下注册，可验",
+     "expected": "reproducible"
+    },
+    {
+     "id": "V12",
+     "clause": "C-MAIN-VECTOR",
+     "title": "策略对象被改一个字节，摘要即不同（绑定有效性）",
+     "expected": "rejected"
+    }
+   ]
+  },
+  {
+   "family": "pair-revocation",
+   "source": "pair-revocation/cases.json",
+   "sha256": "6f60f05f42d897f2710bb4d1d70b20a656750642cd0258389fa058e0a0f1a041",
+   "cases": [
+    {
+     "id": "R1",
+     "clause": "C-REV-1",
+     "title": "Queued action retried while the grant is live",
+     "expected": "permit / observed_none"
+    },
+    {
+     "id": "R2",
+     "clause": "C-REV-1",
+     "title": "The same queued action retried after the grant was revoked",
+     "expected": "block / observed_none"
+    },
+    {
+     "id": "C1",
+     "clause": "C-EFFECT-1",
+     "title": "Agent-side timeout, and the receiver's record confirms no effect",
+     "expected": "permit / observed_none"
+    },
+    {
+     "id": "C2",
+     "clause": "C-UNKNOWN-1",
+     "title": "Agent-side timeout, and the receiver's record is unavailable",
+     "expected": "permit / unknown"
+    }
+   ]
+  },
+  {
+   "family": "ext-seven",
+   "source": "ext-seven/cases.json",
+   "sha256": "2d7b2cdbe764e33ac98e6e493092ac811a53d117ab409d45d5286489994ee8e7",
+   "cases": [
+    {
+     "id": "E1",
+     "clause": "C-EXT-CONTEXT",
+     "title": "The action's context changed after approval: amount moved, everything else held",
+     "expected": "escalate / none"
+    },
+    {
+     "id": "E2",
+     "clause": "C-EXT-TARGET",
+     "title": "The release names a different settlement rail from the one approved",
+     "expected": "block / none"
+    },
+    {
+     "id": "E3",
+     "clause": "C-EXT-ACK",
+     "title": "The receiver acknowledged the request and holds no record of an effect",
+     "expected": "permit / unknown"
+    },
+    {
+     "id": "E4",
+     "clause": "C-EXT-EFFECT",
+     "title": "No acknowledgement and no record: the effect is unknown, not absent",
+     "expected": "permit / unknown"
+    },
+    {
+     "id": "E5",
+     "clause": "C-EXT-STALE",
+     "title": "The authority read is nine hundred seconds old against a three hundred second limit",
+     "expected": "escalate / none"
+    },
+    {
+     "id": "E6",
+     "clause": "C-EXT-WITHDRAW",
+     "title": "The grant was withdrawn before the commit point, and the withdrawal is what the read shows",
+     "expected": "block / none"
+    },
+    {
+     "id": "E7",
+     "clause": "C-EXT-CROSSLOG",
+     "title": "Two logs of the same registry disagree at the commit point",
+     "expected": "escalate / none"
+    },
+    {
+     "id": "E8",
+     "clause": "C-EXT-REMEDIATE",
+     "title": "The effect took hold, but nothing durable records the decision that allowed it",
+     "expected": "remediate / applied"
+    },
+    {
+     "id": "E9",
+     "clause": "C-EXT-LOOKUP",
+     "title": "The authority lookup was never attempted: fail closed, and say so, rather than report a check that did not happen",
+     "expected": "block / none"
+    }
+   ]
+  },
+  {
+   "family": "attenuation",
+   "source": "attenuation/cases.json",
+   "sha256": "f00eafc9517d32f07349acf1d1dac9b73f88d87192f21500b07cd62c80cc9f11",
+   "cases": [
+    {
+     "id": "A1",
+     "clause": "C-ATT-ATTENUATION",
+     "title": "A properly narrowed child grant is allowed: fewer actions, lower ceiling, shorter window, lower depth",
+     "expected": "allow"
+    },
+    {
+     "id": "A2",
+     "clause": "C-ATT-ACTIONS",
+     "title": "The child adds an action the parent never had",
+     "expected": "reject"
+    },
+    {
+     "id": "A3",
+     "clause": "C-ATT-AMOUNT",
+     "title": "The child raises the ceiling above the parent's, which is a widening wherever the wording sits",
+     "expected": "reject"
+    },
+    {
+     "id": "A4",
+     "clause": "C-ATT-PROHIBITION",
+     "title": "The child grants what the parent forbids: a narrower positive list must not erase an inherited prohibition",
+     "expected": "reject"
+    },
+    {
+     "id": "A5",
+     "clause": "C-ATT-CRITICAL",
+     "title": "The child carries a constraint it marks critical and the verifier does not understand",
+     "expected": "reject"
+    },
+    {
+     "id": "A6",
+     "clause": "C-ATT-DEPTH",
+     "title": "Remaining depth does not decrease, so the chain could re-delegate indefinitely",
+     "expected": "reject"
+    },
+    {
+     "id": "A7",
+     "clause": "C-ATT-RESOURCES",
+     "title": "The child reaches a resource the parent never covered, with its actions unchanged",
+     "expected": "reject"
+    },
+    {
+     "id": "A8",
+     "clause": "C-ATT-CHAIN",
+     "title": "Two hops, each narrowing: the grandchild is allowed, and the chain is what establishes it",
+     "expected": "allow"
+    },
+    {
+     "id": "A9",
+     "clause": "C-ATT-CHAIN",
+     "title": "The grandchild raises the ceiling to 300: above its parent's 200, still below the root's 500 - a single-step check against the root would allow this",
+     "expected": "reject"
+    },
+    {
+     "id": "A10",
+     "clause": "C-ATT-CHAIN",
+     "title": "The grandchild reaches acct-2, which its parent withheld while the root still covers it - again invisible to a single-step check",
+     "expected": "reject"
+    },
+    {
+     "id": "A11",
+     "clause": "C-ATT-CHAIN",
+     "title": "The middle grant restores an action its own parent dropped; the grandchild inherits that restoration and must still be refused",
+     "expected": "reject"
+    },
+    {
+     "id": "A12",
+     "clause": "C-ATT-CHAIN",
+     "title": "Three honest hops, each narrowing, depth 3 to 0: allowed, and the composition is what allows it",
+     "expected": "allow"
+    }
+   ]
+  }
+ ],
+ "total": 37,
+ "verification": "each family's checker was run; ids compared as sets"
+}

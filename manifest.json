@@ -1,7 +1,7 @@
 {
  "artifact": "uibc-rollover-vectors / WG2 D5 fixture subset",
- "version": "0.1.38",
- "generated_at": "2026-12-06T21:10:00+08:00",
+ "version": "0.1.39",
+ "generated_at": "2026-12-06T22:30:00+08:00",
  "spec_ref": {
   "contribution": "FG-TIDA-WG2-004",
   "contribution_version": "0.5",
@@ -15,9 +15,14 @@
    "sha256": "0ffb0ce4a811788afa4ab91e4985630763a6ce632f1110e4603bef1a5959f642"
   },
   {
+   "path": "CASES.md",
+   "bytes": 4930,
+   "sha256": "c2f81a3d30290341e07dc157c80235711f29c28927cb6d39aa2cce0595ad6e74"
+  },
+  {
    "path": "README.md",
-   "bytes": 34825,
-   "sha256": "ae1fea7a8795a8f8bb2fba5ec0ae632772b98a1ad0108d4647165471006f64c1"
+   "bytes": 36160,
+   "sha256": "45d4643f1ca97f0a95be4cc140ad948c02590e05e728d5fef741ce73b86f2eea"
   },
   {
    "path": "attenuation/README.md",
@@ -123,6 +128,16 @@
    "path": "gaps.json",
    "bytes": 2533,
    "sha256": "976e1127332714d830ccf902bdc7041ee501988a1432814b25975506480f0f4e"
+  },
+  {
+   "path": "index.json",
+   "bytes": 7724,
+   "sha256": "8f1f160f058e82314b5fc05a2c9bdaef196899d2cb3bb21e4956307d834d00e2"
+  },
+  {
+   "path": "make_index.py",
+   "bytes": 5649,
+   "sha256": "d46bfeaebbf160bf323bb7bc1f5ba52ebc99c4349008e19867c0cfc0178409e7"
   },
   {
    "path": "make_report.py",
@@ -292,6 +307,11 @@
    "name": "second-paths-all",
    "command": "python second_opinion_all.py",
    "requires": "stdlib only; runs the four second paths and prints one aggregate line; out-of-reach cases are counted as out of reach"
+  },
+  {
+   "name": "index",
+   "command": "python make_index.py --check",
+   "requires": "stdlib only; regenerates nothing, re-runs each checker and fails if the citable index and the checker disagree about which cases exist"
   }
  ],
  "external_record": {
