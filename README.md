@@ -22,6 +22,20 @@
 带上平台换行，摘要在别处就不成立，而校验器当时看不出来。0.1.25 加一条：包内每个文本文件都不得含 CRLF 或孤立
 CR；`D29` 把 README 改写成 CRLF、摘要同步更新——所有摘要都对，文件仍是错的字节——必须判红。
 
+## v0.1.48：两层嵌套、两个环、更长的环
+
+0.1.47 之后，缺口只剩"把已有形状各放大一步"：嵌套再深一层、环再多一个、环再长一截。0.1.48 三样各做一案。
+
+A24：叶子的父是分支、父的父也是分支；路径上每个节点都自述 `write`，而两个根的求交里没有。
+
+A25：两个互不相连的环同时到达叶子；只解开一个就报告"包络干净"的检查器会放行，另一个环还在。
+
+A26：环有三个分支长（P1→P2→P3→P1）；逐对比较相邻节点看不出问题，只有沿路径携带 `grant_id` 集合才闭合。
+
+三案来自同一个提问：把我已有的案子放大一步，检查器还对不对？结构检查现在缺任一项就拒绝：两层嵌套、两环、长度大于二分支的环。
+
+仍未覆盖：多于五个父节点；环回到非分支节点；两条分支之间的非环交叉引用。
+
 ## v0.1.47：四个父节点，以及穿过分支的环
 
 0.1.46 补了「父节点本身是分支」，0.1.47 补掉同一段里剩下的两格：**四父**与**穿过分支的环**。
@@ -620,8 +634,8 @@ that reads the first envelope cannot miss it. A20 puts it in the middle of a thr
 has to carry it upward, and a checker that validates only the envelopes it touches first never sees it.
 
 Ten rules, all ten load-bearing. `unknown_critical` now flips A5 and A20; `composition` flips four
-cases including A20. The second path agrees 23/23; the aggregate is
-`48 cases, 46 agreed, 2 out of reach, 0 disagreed, 0 skipped`.
+cases including A20. The second path agrees 26/26; the aggregate is
+`51 cases, 49 agreed, 2 out of reach, 0 disagreed, 0 skipped`.
 
 Attribution: R1 gives the subset sentence; the revocation half is read from R2 of the same proposal
 (identity and lifecycle), and that reading is ours. A19 as a fixture is ours.

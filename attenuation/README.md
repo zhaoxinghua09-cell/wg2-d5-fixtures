@@ -202,3 +202,28 @@ flipping five cases including A22. Ten rules, all load-bearing.
 
 What is still not covered: more than one nested level, a loop that passes through more than one branch,
 and more than four parents.
+
+## Deeper nesting, two loops, and a longer loop
+
+| case | what it does | rule that fires |
+|---|---|---|
+| A24 | two levels: the leaf's parent is a branch whose own parent is a branch; every node on the way says `write` | `actions` |
+| A25 | two disjoint loops reach the same leaf; resolving one is not enough | `acyclic` |
+| A26 | the loop is three branches long: P1 → P2 → P3 → P1 | `acyclic` |
+
+A24 is the depth question. One level of recursion answers "is the parent a branch"; two levels answer "is the
+parent of the parent a branch". Both have to be resolved before the envelope means anything, and the leaf's
+`write` sits in the stated list of every node on the path while being in neither root's intersection.
+
+A25 is the breadth question. Two loops, separate from each other, both reach the leaf. A checker that walks
+one path, resolves it and stops reports a clean envelope and grants; the second loop is still there.
+
+A26 is the length question. With three branches, comparing adjacent nodes pairwise finds nothing wrong -
+each pair looks consistent - and only carrying the set of grant ids along the path closes the loop.
+
+All three were found by asking the same question of the previous version: what does the checker do when the
+shape gets one step bigger than the case I already have? The structure checker now refuses the package if it
+lacks a case at two levels, a case with two loops, and a loop longer than two branches.
+
+What is still not covered: more than five parents, a loop that returns to a node that is not a branch, and
+cross-links between two branches that are not loops.

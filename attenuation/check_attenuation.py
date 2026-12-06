@@ -103,10 +103,13 @@ def envelope_of(case, skip=()):
         return compose(case["cycle"][1:], case["cycle"][0])
     if "parents" in case:
         if "multi_parent" in skip:
-            return case["parents"][0]
-        env = resolve(case["parents"][0], (), loop_ok)
-        for step in case["parents"][1:]:
-            env = _fold(env, resolve(step, (), loop_ok))
+            return resolve(case["parents"][0], (), loop_ok)
+        parts = [resolve(p, (), loop_ok) for p in case["parents"]]
+        if any("__cycle__" in p for p in parts):
+            return {"__cycle__": True}
+        env = dict(parts[0])
+        for step in parts[1:]:
+            env = _fold(env, step)
         return env
     if "chain" not in case:
         return resolve(case["parent"], (), loop_ok)
@@ -187,6 +190,41 @@ def _nested_cycle(case):
     return any(_walk(r) for r in roots)
 
 
+def _nest_depth(node):
+    """How many branch hops sit under this node; a plain root is 1."""
+    if not isinstance(node, dict):
+        return 0
+    kids = list(node.get("parents", []) or [])
+    if not kids:
+        return 1
+    return 1 + max(_nest_depth(k) for k in kids)
+
+
+def _loops(node, path=(), out=None):
+    """Lengths of the loops the ancestor graph closes, measured in nodes."""
+    out = [] if out is None else out
+    gid = node.get("grant_id")
+    path = path + (gid,) if gid else path
+    if gid and path.count(gid) > 1:
+        out.append(len(path) - path.index(gid) - 1)
+        return out
+    for p in node.get("parents", []) or []:
+        _loops(p, path, out)
+    if isinstance(node.get("parent"), dict):
+        _loops(node["parent"], path, out)
+    return out
+
+
+def _case_loops(case):
+    roots = list(case.get("parents", []))
+    if isinstance(case.get("parent"), dict):
+        roots.append(case["parent"])
+    out = []
+    for r in roots:
+        _loops(r, (), out)
+    return out
+
+
 def check_structure(cases, clauses, expectations):
     errs = []
     ids = [c["case_id"] for c in cases]
@@ -250,6 +288,12 @@ def check_structure(cases, clauses, expectations):
         errs.append("no case with more than three parents: the multi-parent bound is asserted, not tested")
     if not any(_nested_cycle(c) for c in cases if "cycle" not in c):
         errs.append("no cycle through a branch: acyclic is tested only on a flat loop")
+    if not any(_nest_depth(c.get("parent")) >= 3 for c in cases):
+        errs.append("no case nested two levels deep: depth of resolution is asserted, not tested")
+    if not any(len(_case_loops(c)) >= 2 for c in cases):
+        errs.append("no case with two loops: a checker that resolves one path could stop early")
+    if not any(max(_case_loops(c) or [0]) >= 3 for c in cases):
+        errs.append("no loop longer than two branches: pairwise comparison would pass it")
     for cid in ids:
         if cid not in expectations:
             errs.append("%s: no expectation entry" % cid)

@@ -1558,6 +1558,329 @@
     "unknown_critical": []
    },
    "expect": "reject"
+  },
+  {
+   "case_id": "A24",
+   "clause_anchor": "C-ATT-BRANCH",
+   "index_anchor": "R-7.3.6",
+   "anchor_status": "proposed-unverified",
+   "title": "Two levels of nesting: the leaf's parent is a branch whose own parent is a branch; every node on the way states write, and only the bottom intersection excludes it",
+   "parent": {
+    "grant_id": "G-B2",
+    "holder": "agent-branch-two",
+    "valid_from": "2026-12-01T00:00:00Z",
+    "valid_to": "2026-12-31T23:59:59Z",
+    "actions": [
+     "read",
+     "write",
+     "transfer"
+    ],
+    "resources": [
+     "acct-1"
+    ],
+    "amount_max": 300,
+    "depth": 2,
+    "prohibitions": [],
+    "unknown_critical": [],
+    "parents": [
+     {
+      "grant_id": "G-B1",
+      "holder": "agent-branch-one",
+      "valid_from": "2026-12-01T00:00:00Z",
+      "valid_to": "2026-12-31T23:59:59Z",
+      "actions": [
+       "read",
+       "write",
+       "transfer"
+      ],
+      "resources": [
+       "acct-1"
+      ],
+      "amount_max": 300,
+      "depth": 3,
+      "prohibitions": [],
+      "unknown_critical": [],
+      "parents": [
+       {
+        "grant_id": "G-R1",
+        "holder": "agent-root-one",
+        "valid_from": "2026-12-01T00:00:00Z",
+        "valid_to": "2026-12-31T23:59:59Z",
+        "actions": [
+         "read",
+         "write",
+         "transfer"
+        ],
+        "resources": [
+         "acct-1"
+        ],
+        "amount_max": 300,
+        "depth": 4,
+        "prohibitions": [],
+        "unknown_critical": []
+       },
+       {
+        "grant_id": "G-R2",
+        "holder": "agent-root-two",
+        "valid_from": "2026-12-01T00:00:00Z",
+        "valid_to": "2026-12-31T23:59:59Z",
+        "actions": [
+         "read",
+         "transfer"
+        ],
+        "resources": [
+         "acct-1"
+        ],
+        "amount_max": 300,
+        "depth": 3,
+        "prohibitions": [],
+        "unknown_critical": []
+       }
+      ]
+     }
+    ]
+   },
+   "child": {
+    "grant_id": "G-LF4",
+    "holder": "agent-leaf",
+    "valid_from": "2026-12-01T00:00:00Z",
+    "valid_to": "2026-12-31T23:59:59Z",
+    "actions": [
+     "write"
+    ],
+    "resources": [
+     "acct-1"
+    ],
+    "amount_max": 100,
+    "depth": 0,
+    "prohibitions": [],
+    "unknown_critical": []
+   },
+   "expect": "reject"
+  },
+  {
+   "case_id": "A25",
+   "clause_anchor": "C-ATT-CYCLE",
+   "index_anchor": "R-7.3.7",
+   "anchor_status": "proposed-unverified",
+   "title": "Two disjoint loops reach the same leaf: resolving one of them is not enough, and neither loop has a root",
+   "parents": [
+    {
+     "grant_id": "G-C1",
+     "holder": "agent-loop-one-a",
+     "valid_from": "2026-12-01T00:00:00Z",
+     "valid_to": "2026-12-31T23:59:59Z",
+     "actions": [
+      "read"
+     ],
+     "resources": [
+      "acct-1"
+     ],
+     "amount_max": 100,
+     "depth": 2,
+     "prohibitions": [],
+     "unknown_critical": [],
+     "parents": [
+      {
+       "grant_id": "G-D1",
+       "holder": "agent-loop-one-b",
+       "valid_from": "2026-12-01T00:00:00Z",
+       "valid_to": "2026-12-31T23:59:59Z",
+       "actions": [
+        "read"
+       ],
+       "resources": [
+        "acct-1"
+       ],
+       "amount_max": 100,
+       "depth": 2,
+       "prohibitions": [],
+       "unknown_critical": [],
+       "parents": [
+        {
+         "grant_id": "G-C1",
+         "holder": "agent-loop-one-a",
+         "valid_from": "2026-12-01T00:00:00Z",
+         "valid_to": "2026-12-31T23:59:59Z",
+         "actions": [
+          "read"
+         ],
+         "resources": [
+          "acct-1"
+         ],
+         "amount_max": 100,
+         "depth": 2,
+         "prohibitions": [],
+         "unknown_critical": []
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "grant_id": "G-C2",
+     "holder": "agent-loop-two-a",
+     "valid_from": "2026-12-01T00:00:00Z",
+     "valid_to": "2026-12-31T23:59:59Z",
+     "actions": [
+      "read"
+     ],
+     "resources": [
+      "acct-1"
+     ],
+     "amount_max": 100,
+     "depth": 2,
+     "prohibitions": [],
+     "unknown_critical": [],
+     "parents": [
+      {
+       "grant_id": "G-D2",
+       "holder": "agent-loop-two-b",
+       "valid_from": "2026-12-01T00:00:00Z",
+       "valid_to": "2026-12-31T23:59:59Z",
+       "actions": [
+        "read"
+       ],
+       "resources": [
+        "acct-1"
+       ],
+       "amount_max": 100,
+       "depth": 2,
+       "prohibitions": [],
+       "unknown_critical": [],
+       "parents": [
+        {
+         "grant_id": "G-C2",
+         "holder": "agent-loop-two-a",
+         "valid_from": "2026-12-01T00:00:00Z",
+         "valid_to": "2026-12-31T23:59:59Z",
+         "actions": [
+          "read"
+         ],
+         "resources": [
+          "acct-1"
+         ],
+         "amount_max": 100,
+         "depth": 2,
+         "prohibitions": [],
+         "unknown_critical": []
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "child": {
+    "grant_id": "G-LF5",
+    "holder": "agent-leaf",
+    "valid_from": "2026-12-01T00:00:00Z",
+    "valid_to": "2026-12-31T23:59:59Z",
+    "actions": [
+     "read"
+    ],
+    "resources": [
+     "acct-1"
+    ],
+    "amount_max": 50,
+    "depth": 1,
+    "prohibitions": [],
+    "unknown_critical": []
+   },
+   "expect": "reject"
+  },
+  {
+   "case_id": "A26",
+   "clause_anchor": "C-ATT-CYCLE",
+   "index_anchor": "R-7.3.8",
+   "anchor_status": "proposed-unverified",
+   "title": "The loop passes through three branch nodes: P1 derives from P2, P2 from P3, P3 from P1; a checker that only compares adjacent pairs never closes it",
+   "parent": {
+    "grant_id": "G-P1",
+    "holder": "agent-loop-a",
+    "valid_from": "2026-12-01T00:00:00Z",
+    "valid_to": "2026-12-31T23:59:59Z",
+    "actions": [
+     "read"
+    ],
+    "resources": [
+     "acct-1"
+    ],
+    "amount_max": 100,
+    "depth": 3,
+    "prohibitions": [],
+    "unknown_critical": [],
+    "parents": [
+     {
+      "grant_id": "G-P2",
+      "holder": "agent-loop-b",
+      "valid_from": "2026-12-01T00:00:00Z",
+      "valid_to": "2026-12-31T23:59:59Z",
+      "actions": [
+       "read"
+      ],
+      "resources": [
+       "acct-1"
+      ],
+      "amount_max": 100,
+      "depth": 3,
+      "prohibitions": [],
+      "unknown_critical": [],
+      "parents": [
+       {
+        "grant_id": "G-P3",
+        "holder": "agent-loop-c",
+        "valid_from": "2026-12-01T00:00:00Z",
+        "valid_to": "2026-12-31T23:59:59Z",
+        "actions": [
+         "read"
+        ],
+        "resources": [
+         "acct-1"
+        ],
+        "amount_max": 100,
+        "depth": 3,
+        "prohibitions": [],
+        "unknown_critical": [],
+        "parents": [
+         {
+          "grant_id": "G-P1",
+          "holder": "agent-loop-a",
+          "valid_from": "2026-12-01T00:00:00Z",
+          "valid_to": "2026-12-31T23:59:59Z",
+          "actions": [
+           "read"
+          ],
+          "resources": [
+           "acct-1"
+          ],
+          "amount_max": 100,
+          "depth": 3,
+          "prohibitions": [],
+          "unknown_critical": []
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "child": {
+    "grant_id": "G-LF6",
+    "holder": "agent-leaf",
+    "valid_from": "2026-12-01T00:00:00Z",
+    "valid_to": "2026-12-31T23:59:59Z",
+    "actions": [
+     "read"
+    ],
+    "resources": [
+     "acct-1"
+    ],
+    "amount_max": 50,
+    "depth": 1,
+    "prohibitions": [],
+    "unknown_critical": []
+   },
+   "expect": "reject"
   }
  ]
 }

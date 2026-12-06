@@ -115,6 +115,21 @@
    "decision": "reject",
    "rule": "acyclic",
    "why": "the delegation graph has no root: P1 derives from P2 and P2 from P1. The leaf's fields happen to sit inside both, so a field-by-field checker grants it; the grant itself is undefined"
+  },
+  "A24": {
+   "decision": "reject",
+   "rule": "actions",
+   "why": "two levels of nesting: B2 holds only what B1 gave it, and B1 holds only the fold of R1 and R2. The leaf's write is in every node's stated list and in neither root's intersection"
+  },
+  "A25": {
+   "decision": "reject",
+   "rule": "acyclic",
+   "why": "two separate loops reach the leaf. Resolving either one alone leaves the other unresolved, and no root exists for either; a checker that walks one path and stops reports a clean envelope"
+  },
+  "A26": {
+   "decision": "reject",
+   "rule": "acyclic",
+   "why": "the loop is three branches long. Pairwise comparison of adjacent nodes finds nothing wrong; only carrying the set of grant ids along the path closes it"
   }
  }
 }

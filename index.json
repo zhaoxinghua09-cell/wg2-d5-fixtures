@@ -186,7 +186,7 @@
   {
    "family": "attenuation",
    "source": "attenuation/cases.json",
-   "sha256": "54970f5bc6de4a0835f02679ec7038a154bfff3b3bd8e4d29e1ea14170759fd0",
+   "sha256": "15485fd251030e527fe0ca5648ea747c9e269dd8973bb1d2bd3dd82fb2ec8ae2",
    "cases": [
     {
      "id": "A1",
@@ -325,10 +325,28 @@
      "clause": "C-ATT-CYCLE",
      "title": "The loop closes through a branch: P1's parent is P2 and P2's parent is P1, so no root exists and the leaf's fields being inside both nodes proves nothing",
      "expected": "reject"
+    },
+    {
+     "id": "A24",
+     "clause": "C-ATT-BRANCH",
+     "title": "Two levels of nesting: the leaf's parent is a branch whose own parent is a branch; every node on the way states write, and only the bottom intersection excludes it",
+     "expected": "reject"
+    },
+    {
+     "id": "A25",
+     "clause": "C-ATT-CYCLE",
+     "title": "Two disjoint loops reach the same leaf: resolving one of them is not enough, and neither loop has a root",
+     "expected": "reject"
+    },
+    {
+     "id": "A26",
+     "clause": "C-ATT-CYCLE",
+     "title": "The loop passes through three branch nodes: P1 derives from P2, P2 from P3, P3 from P1; a checker that only compares adjacent pairs never closes it",
+     "expected": "reject"
     }
    ]
   }
  ],
- "total": 48,
+ "total": 51,
  "verification": "each family's checker was run; ids compared as sets"
 }

@@ -44,7 +44,7 @@ the two disagree.
 | `E8` | C-EXT-REMEDIATE | The effect took hold, but nothing durable records the decision that allowed it | remediate / applied |
 | `E9` | C-EXT-LOOKUP | The authority lookup was never attempted: fail closed, and say so, rather than report a check that did not happen | block / none |
 
-## attenuation (23 cases)
+## attenuation (26 cases)
 
 | id | clause | what it asserts | expected |
 |---|---|---|---|
@@ -71,4 +71,7 @@ the two disagree.
 | `A21` | C-ATT-BRANCH | The parent is itself a branch: it states write for itself, but the fold of its own two parents drops write, so the leaf asking for write is outside the authority it inherits | reject |
 | `A22` | C-ATT-BRANCH | Four parents, only the first grants write: the intersection of all four is read-only, and a checker that takes the first parent as the envelope grants the leaf | reject |
 | `A23` | C-ATT-CYCLE | The loop closes through a branch: P1's parent is P2 and P2's parent is P1, so no root exists and the leaf's fields being inside both nodes proves nothing | reject |
+| `A24` | C-ATT-BRANCH | Two levels of nesting: the leaf's parent is a branch whose own parent is a branch; every node on the way states write, and only the bottom intersection excludes it | reject |
+| `A25` | C-ATT-CYCLE | Two disjoint loops reach the same leaf: resolving one of them is not enough, and neither loop has a root | reject |
+| `A26` | C-ATT-CYCLE | The loop passes through three branch nodes: P1 derives from P2, P2 from P3, P3 from P1; a checker that only compares adjacent pairs never closes it | reject |
 
