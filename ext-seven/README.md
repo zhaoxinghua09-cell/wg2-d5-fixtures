@@ -58,3 +58,21 @@ E7 是跨日志一致性的实例；对应缺陷进 `defects.json` 的 `X4_cross
 - 八例的输入是我按 WG2 讨论里出现过的失效模式写的，不是从真实系统抓的；它们证明「判定可从观测推出」，不证明「真实系统会这样失效」。
 - `remediate` 的边界是这一族自己定的，尚未经 WG2 确认。
 - `self-test` 是自攻，不是独立复核：同一作者写的检查器与缺陷，只能证明「按设计会失败」，不能证明「别人也会这么判」。
+
+## E9 - the lookup that was never attempted
+
+Added after WG2 issue #13 (Lars Kroehl, MolTrust) separated two situations this set had
+collapsed into one: a status lookup that was **never attempted**, and one that was
+**attempted with nothing back**. Their owners differ - a missing deployment step versus the
+status service or the path to it - and draft-kroehl-agentic-trust-aae-03 section 5.2 requires
+the first to fail closed "rather than reporting a check it did not perform".
+
+The twelve main vectors record 10 `attempted with result`, 2 `attempted without result` and
+**0 never attempted**. The third case was absent, which is why it is here rather than in a
+note: an absence that is only described tends to stay absent.
+
+- E9 derives `block`, effect `none` from the receiver's record, clause `C-EXT-LOOKUP`.
+- X9 records the same case as if the lookup had been attempted and come back empty. It is
+  caught as `derived unknown, expected block` - which is exactly the collapse #13 names.
+
+The family is still called `ext-seven` after its first release; it holds nine cases.

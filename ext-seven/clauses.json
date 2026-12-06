@@ -1,6 +1,6 @@
 {
  "set_id": "wg2-d5-ext-seven",
- "version": "0.1.0",
+ "version": "0.1.2",
  "generated_for": "FG-TIDA WG2, item 5 (shared evaluation fixtures), answering the seven gaps in Muse order _335 item 1",
  "note": "Seven cases beyond the original twelve. The original twelve-verdict set and its fingerprint are untouched: this is an extension set with its own fingerprint, so that 0.1.x keeps the property 'one line compares the same twelve verdicts' while the seven new ones can move on their own.",
  "anchor_policy": "Each case names a local clause id and, separately, the closest requirement in the shipped clause index. index_anchor is marked proposed-unverified: the requirement text for those sections is not in the local corpus, so the pointer is a hypothesis to be confirmed against the working group's own text, not a citation.",
@@ -36,6 +36,10 @@
   "C-EXT-REMEDIATE": {
    "text": "An effect that took hold without a durable record of the decision that permitted it is remediated, not silently permitted: repair the record, then re-decide. The condition is narrow on purpose — effect established from the receiver's record as applied, no acknowledgement, authority otherwise clean.",
    "owner": "WG2 charter, deliverable 5 (proposed; local wording)"
+  },
+  "C-EXT-LOOKUP": {
+   "text": "A relying party that never performed the authority lookup fails closed: the action is blocked, and the record states that the lookup was not attempted - not that it was attempted and returned nothing. The two have different owners: a missing deployment step, versus the status service or the path to it.",
+   "owner": "WG2 issue #13 (Lars Kroehl, MolTrust); draft-kroehl-agentic-trust-aae-03 section 5.2 (fail closed rather than report a check not performed) - proposed, local wording"
   }
  }
 }

@@ -332,3 +332,21 @@ python d5_lint.py . --run --twice
 python pack.py ../d5-fixtures-0.1.32.zip
 python d5_lint.py ../unpacked --run --twice
 ```
+
+## 0.1.33 - the ninth case
+
+Issue #13 (Lars Kroehl, MolTrust) separates "the lookup was never attempted" from
+"the lookup was attempted and nothing came back". Both were being written down as
+indeterminate; the owners differ - a deployment gap versus the status service - and
+draft-kroehl-agentic-trust-aae-03 5.2 wants the first to fail closed rather than
+report a check that did not happen.
+
+Our own record showed the hole plainly: 10 attempted with result, 2 attempted
+without result, **0 never attempted**. So the twelfth-and-a-half case became the
+ninth extension case, E9, with its own clause (`C-EXT-LOOKUP`) and a ninth seeded
+defect, X9, which records the never-attempted lookup as an attempted one. X9 is
+caught as `derived unknown, expected block`.
+
+The extension fingerprint moves with it - `fe634659...` replaces `bf4878dd...`,
+because the set changed. The main twelve and the pair family are untouched, which
+is the whole reason the families keep separate fingerprints.

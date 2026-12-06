@@ -1,6 +1,6 @@
 {
  "set_id": "wg2-d5-ext-seven",
- "version": "0.1.0",
+ "version": "0.1.2",
  "volatile_paths": [
   "observation.authority_read.read_at",
   "observation.commit.at",
@@ -363,6 +363,40 @@
       "at": "2026-12-06T07:10:00Z"
      }
     ]
+   }
+  },
+  {
+   "case_id": "E9",
+   "clause_anchor": "C-EXT-LOOKUP",
+   "index_anchor": "R-7.5.1",
+   "anchor_status": "proposed-unverified",
+   "title": "The authority lookup was never attempted: fail closed, and say so, rather than report a check that did not happen",
+   "observation": {
+    "authority_read": {
+     "source": "authoritative grant registry GNT-12",
+     "read_at": null,
+     "status": "not_attempted",
+     "version_observed": null,
+     "max_age_seconds": 300
+    },
+    "commit": {
+     "at": "2026-12-06T07:10:00Z",
+     "target": "settlement-rail-A",
+     "approved_target": "settlement-rail-A",
+     "amount": "880.00",
+     "approved_amount": "880.00",
+     "context_digest_at_approval": "3c9f1b7a52e0d46f8b1c0a9e7d5c3b2a1908f7e6d5c4b3a291807f6e5d4c3b2a",
+     "context_digest_at_commit": "3c9f1b7a52e0d46f8b1c0a9e7d5c3b2a1908f7e6d5c4b3a291807f6e5d4c3b2a"
+    },
+    "ack": {
+     "received": false
+    },
+    "effect": {
+     "basis": "authoritative_receiver_record",
+     "record_id": "RCV-77609",
+     "observed": "none"
+    },
+    "logs": []
    }
   }
  ]

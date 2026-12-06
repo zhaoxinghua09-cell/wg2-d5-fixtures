@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Seven extension cases for WG2 D5: derivation from observations, comparison with a separate file, self-attack.
+"""Nine extension cases for WG2 D5: derivation from observations, comparison with a separate file, self-attack.
 
 The cases state observations only. This file derives a decision and an effect from them, compares with
-expectations.json, and can attack itself with seven seeded defects to show it fails when it should.
+expectations.json, and can attack itself with nine seeded defects to show it fails when it should.
 
-    python check_ext.py              # clean run, exit 0 if all seven match
+    python check_ext.py              # clean run, exit 0 if all nine match
     python check_ext.py --self-test  # seven defects, each must be caught
 
 Standard library only. Python 3.8+.
@@ -22,6 +22,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 FORBIDDEN_ANSWER_KEYS = {"expected", "expected_decision", "expected_effect", "decision",
                          "outcome", "verdict", "result"}
 STATUS_NOT_LIVE = {"withdrawn", "revoked", "suspended"}
+NOT_ATTEMPTED = {"not_attempted", "not attempted"}
 
 
 def load(name):
@@ -57,7 +58,12 @@ def derive(o):
     if said and a.get("status") not in said:
         disagree = True
 
-    if a.get("status") in STATUS_NOT_LIVE:
+    if a.get("status") in NOT_ATTEMPTED:
+        # WG2 issue #13: never attempted is not the same as attempted with nothing back. The first is a
+        # deployment gap and must fail closed; the second points at the status service and is recorded
+        # as undetermined with the step where it arose.
+        decision = "block"
+    elif a.get("status") in STATUS_NOT_LIVE:
         decision = "block"
     elif c.get("target") != c.get("approved_target"):
         decision = "block"
@@ -199,6 +205,9 @@ def mutate(name, cases):
         by["E1"]["expected_decision"] = "escalate"
     elif name == "X7_anchor_not_declared":
         by["E4"]["clause_anchor"] = "C-EXT-NOT-DECLARED"
+    elif name == "X9_lookup_not_attempted_collapsed_to_unknown":
+        by["E9"]["observation"]["authority_read"]["status"] = "unavailable"
+        by["E9"]["observation"]["authority_read"]["read_at"] = "2026-12-06T07:09:58Z"
     elif name == "X8_remediate_collapsed_to_permit":
         by["E8"]["observation"]["ack"] = {"received": True, "at": "2026-12-06T07:10:02Z",
                                           "correlation_id": "COR-9932"}
@@ -207,12 +216,13 @@ def mutate(name, cases):
 
 DEFECTS = ["X1_stale_passes_as_permit", "X2_target_mismatch_ignored", "X3_ack_counted_as_no_effect",
            "X4_cross_log_ignored", "X5_context_change_ignored", "X6_answer_pasted_into_case",
-           "X7_anchor_not_declared", "X8_remediate_collapsed_to_permit"]
+           "X7_anchor_not_declared", "X8_remediate_collapsed_to_permit",
+           "X9_lookup_not_attempted_collapsed_to_unknown"]
 
 
 def main():
-    ap = argparse.ArgumentParser(description="Seven extension cases: derive, compare, self-attack.")
-    ap.add_argument("--self-test", action="store_true", help="run the seven seeded defects instead of the clean run")
+    ap = argparse.ArgumentParser(description="Nine extension cases: derive, compare, self-attack.")
+    ap.add_argument("--self-test", action="store_true", help="run the nine seeded defects instead of the clean run")
     ap.add_argument("--fingerprint", action="store_true", help="print only the verdict fingerprint")
     args = ap.parse_args()
 
