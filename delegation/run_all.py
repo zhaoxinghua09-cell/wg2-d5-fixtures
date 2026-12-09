@@ -124,7 +124,13 @@ def main():
         print("%-4s %-16s %-9s %-9s %-22s %-9s %s" % r)
     extra = sorted(set(actual) - set(index))
     if extra:
+        # An id the checker emits but cases.json no longer lists means a case was deleted rather than
+        # dropped on purpose: it must not pass quietly.
         print("\nUNEXPECTED case ids emitted by checkers: %s" % ", ".join(extra))
+        drift += len(extra)
+    if cases.get("total") not in (None, len(index)):
+        print("PROBLEM: cases.json declares total %s but lists %d" % (cases.get("total"), len(index)))
+        problems.append("declared total %s != listed %d" % (cases.get("total"), len(index)))
 
     body = "\n".join("%s|%s|%s" % (r[0], r[3], r[4]) for r in rows)
     fp = hashlib.sha256(body.encode()).hexdigest()
