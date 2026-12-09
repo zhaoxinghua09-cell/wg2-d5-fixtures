@@ -1,0 +1,272 @@
+{
+ "set_id": "axis",
+ "version": "1",
+ "as_of": "2026-12-09",
+ "note": "Six cases over the same two grant sets, evaluated under a declared aggregation policy. Two policies, two answers, one source of truth: the declaration.",
+ "cases": [
+  {
+   "case_id": "X1",
+   "clause_anchor": "C-AXES-CONJ",
+   "index_anchor": "R-8.1.1",
+   "anchor_status": "proposed-unverified",
+   "policy": "conjunctive",
+   "title": "Two grants, only the first covers acct-1; under a conjunctive policy the meet does not, so the request is refused even though one chain would permit it",
+   "parents": [
+    {
+     "grant_id": "G-P1",
+     "holder": "agent-a",
+     "actions": [
+      "read",
+      "write"
+     ],
+     "resources": [
+      "acct-1"
+     ],
+     "amount_max": 200,
+     "prohibitions": []
+    },
+    {
+     "grant_id": "G-P2",
+     "holder": "agent-b",
+     "actions": [
+      "read",
+      "write"
+     ],
+     "resources": [],
+     "amount_max": 300,
+     "prohibitions": []
+    }
+   ],
+   "request": {
+    "actions": [
+     "write"
+    ],
+    "resources": [
+     "acct-1"
+    ],
+    "amount_max": 150
+   }
+  },
+  {
+   "case_id": "X2",
+   "clause_anchor": "C-AXES-DISJ",
+   "index_anchor": "R-8.1.2",
+   "anchor_status": "proposed-unverified",
+   "policy": "disjunctive",
+   "title": "The same two grants under a disjunctive policy: presenting the chain that permits is enough, and the other grant is not consulted",
+   "parents": [
+    {
+     "grant_id": "G-P1",
+     "holder": "agent-a",
+     "actions": [
+      "read",
+      "write"
+     ],
+     "resources": [
+      "acct-1"
+     ],
+     "amount_max": 200,
+     "prohibitions": []
+    },
+    {
+     "grant_id": "G-P2",
+     "holder": "agent-b",
+     "actions": [
+      "read",
+      "write"
+     ],
+     "resources": [],
+     "amount_max": 300,
+     "prohibitions": []
+    }
+   ],
+   "request": {
+    "actions": [
+     "write"
+    ],
+    "resources": [
+     "acct-1"
+    ],
+    "amount_max": 150
+   }
+  },
+  {
+   "case_id": "X3",
+   "clause_anchor": "C-AXES-DECL",
+   "index_anchor": "R-8.1.3",
+   "anchor_status": "proposed-unverified",
+   "policy": "undeclared",
+   "title": "No policy declared: a verifier that picks a default has decided the question itself, so the answer is refusal, not a guess",
+   "parents": [
+    {
+     "grant_id": "G-P1",
+     "holder": "agent-a",
+     "actions": [
+      "read",
+      "write"
+     ],
+     "resources": [
+      "acct-1"
+     ],
+     "amount_max": 200,
+     "prohibitions": []
+    },
+    {
+     "grant_id": "G-P2",
+     "holder": "agent-b",
+     "actions": [
+      "read",
+      "write"
+     ],
+     "resources": [],
+     "amount_max": 300,
+     "prohibitions": []
+    }
+   ],
+   "request": {
+    "actions": [
+     "write"
+    ],
+    "resources": [
+     "acct-1"
+    ],
+    "amount_max": 150
+   }
+  },
+  {
+   "case_id": "X4",
+   "clause_anchor": "C-AXES-CONJ",
+   "index_anchor": "R-8.2.1",
+   "anchor_status": "proposed-unverified",
+   "policy": "conjunctive",
+   "title": "Both grants cover acct-1 but with ceilings 200 and 300; the meet is 200, so a request for 250 is refused",
+   "parents": [
+    {
+     "grant_id": "G-P1",
+     "holder": "agent-a",
+     "actions": [
+      "read",
+      "write"
+     ],
+     "resources": [
+      "acct-1"
+     ],
+     "amount_max": 200,
+     "prohibitions": []
+    },
+    {
+     "grant_id": "G-P2b",
+     "holder": "agent-b",
+     "actions": [
+      "read",
+      "write"
+     ],
+     "resources": [
+      "acct-1"
+     ],
+     "amount_max": 300,
+     "prohibitions": []
+    }
+   ],
+   "request": {
+    "actions": [
+     "write"
+    ],
+    "resources": [
+     "acct-1"
+    ],
+    "amount_max": 250
+   }
+  },
+  {
+   "case_id": "X5",
+   "clause_anchor": "C-AXES-DISJ",
+   "index_anchor": "R-8.2.2",
+   "anchor_status": "proposed-unverified",
+   "policy": "disjunctive",
+   "title": "The same ceilings under a disjunctive policy: a request for 250 is permitted by presenting the 300 chain, so the effective ceiling is the larger one and a second grant raised it",
+   "parents": [
+    {
+     "grant_id": "G-P1",
+     "holder": "agent-a",
+     "actions": [
+      "read",
+      "write"
+     ],
+     "resources": [
+      "acct-1"
+     ],
+     "amount_max": 200,
+     "prohibitions": []
+    },
+    {
+     "grant_id": "G-P2b",
+     "holder": "agent-b",
+     "actions": [
+      "read",
+      "write"
+     ],
+     "resources": [
+      "acct-1"
+     ],
+     "amount_max": 300,
+     "prohibitions": []
+    }
+   ],
+   "request": {
+    "actions": [
+     "write"
+    ],
+    "resources": [
+     "acct-1"
+    ],
+    "amount_max": 250
+   }
+  },
+  {
+   "case_id": "X6",
+   "clause_anchor": "C-AXES-DECL",
+   "index_anchor": "R-8.2.3",
+   "anchor_status": "proposed-unverified",
+   "policy": "undeclared",
+   "title": "The ceiling case with no declared policy: the two policies give opposite answers, and silence is not permission",
+   "parents": [
+    {
+     "grant_id": "G-P1",
+     "holder": "agent-a",
+     "actions": [
+      "read",
+      "write"
+     ],
+     "resources": [
+      "acct-1"
+     ],
+     "amount_max": 200,
+     "prohibitions": []
+    },
+    {
+     "grant_id": "G-P2b",
+     "holder": "agent-b",
+     "actions": [
+      "read",
+      "write"
+     ],
+     "resources": [
+      "acct-1"
+     ],
+     "amount_max": 300,
+     "prohibitions": []
+    }
+   ],
+   "request": {
+    "actions": [
+     "write"
+    ],
+    "resources": [
+     "acct-1"
+    ],
+    "amount_max": 250
+   }
+  }
+ ]
+}
