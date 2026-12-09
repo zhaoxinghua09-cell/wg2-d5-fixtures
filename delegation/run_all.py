@@ -28,12 +28,14 @@ FAMILIES = {
     "attenuation": ("attenuation", "check_attenuation.py"),
     "ext-seven": ("ext-seven", "check_ext.py"),
     "pair-revocation": ("pair-revocation", "check_pair.py"),
+    "axis": ("axis", "check_axis.py"),
 }
 # 参考实现每行输出的形状，逐个家族一个正则：抓住 case id、判定、理由码、效果观察值
 PATTERNS = {
     "attenuation": re.compile(r"^\s{0,3}(A\d+)\s+(allow|reject)\s+rule=(\S+)"),
     "ext-seven": re.compile(r"^\s{0,3}(E\d+)\s+(permit|block|escalate|remediate)\s+effect=(\S+)\s+basis=(\S+)"),
     "pair-revocation": re.compile(r"^\s{0,3}(R\d+|C\d+)\s+(permit|block)\s+(\S+)\s+clause=(\S+)"),
+    "axis": re.compile(r"^\s{0,3}(X\d+)\s+(allow|reject)\s+rule=(\S+)"),
 }
 PAIR_CODES = {"C-REV-1": None, "C-EFFECT-1": "EFFECT_ABSENT", "C-UNKNOWN-1": "EFFECT_UNKNOWN"}
 
@@ -73,6 +75,8 @@ def parse(fam, lines):
             out[g[0]] = {"actual": g[1], "reason": "ATT_" + g[2].upper(), "observed": None}
         elif fam == "ext-seven":
             out[g[0]] = {"actual": g[1], "reason": "EXT_" + g[3].upper(), "observed": g[2]}
+        elif fam == "axis":
+            out[g[0]] = {"actual": g[1], "reason": "AXIS_" + g[2].upper(), "observed": None}
         else:
             cid, actual, observed, clause = g
             if clause == "C-REV-1":
