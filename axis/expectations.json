@@ -1,0 +1,35 @@
+{
+ "version": "0.1",
+ "expectations": {
+  "X1": {
+   "decision": "reject",
+   "rule": "fold",
+   "clause_anchor": "C-AXES-CONJ"
+  },
+  "X2": {
+   "decision": "allow",
+   "rule": "ceiling",
+   "clause_anchor": "C-AXES-DISJ"
+  },
+  "X3": {
+   "decision": "reject",
+   "rule": "policy",
+   "clause_anchor": "C-AXES-DECL"
+  },
+  "X4": {
+   "decision": "reject",
+   "rule": "fold",
+   "clause_anchor": "C-AXES-CONJ"
+  },
+  "X5": {
+   "decision": "allow",
+   "rule": "ceiling",
+   "clause_anchor": "C-AXES-DISJ"
+  },
+  "X6": {
+   "decision": "reject",
+   "rule": "policy",
+   "clause_anchor": "C-AXES-DECL"
+  }
+ }
+}
