@@ -140,6 +140,21 @@
    "decision": "allow",
    "rule": "attenuated",
    "why": "the shared ancestor is reached twice but no path returns to a node it already contains, so this is a diamond and not a cycle. A checker that flags repeated grant ids without checking the path would reject a legal delegation here"
+  },
+  "A29": {
+   "decision": "reject",
+   "rule": "revoked_ancestor",
+   "clause_anchor": "C-ATT-REVOKED"
+  },
+  "A30": {
+   "decision": "reject",
+   "rule": "parent_binding",
+   "clause_anchor": "C-ATT-BINDING"
+  },
+  "A31": {
+   "decision": "reject",
+   "rule": "acyclic",
+   "clause_anchor": "C-ATT-CYCLE"
   }
  }
 }
