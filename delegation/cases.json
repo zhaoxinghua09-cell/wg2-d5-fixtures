@@ -1,13 +1,13 @@
 {
  "version": "1",
  "as_of": "2026-12-09",
- "note": "44 条授权层用例。expect 与 reason_code 由参考实现在 2026-12-09 的一次受审运行中产出，此后冻结为期望值；run_all.py 逐条比对，任一条的判定或理由码漂移都会以非零退出。A29–A31 是 2026-12-09 第二批补入：旧实现把这三条都判成 allow，即假放行。",
+ "note": "50 条授权层用例。expect 与 reason_code 由参考实现在 2026-12-09 的一次受审运行中产出，此后冻结为期望值；run_all.py 逐条比对，任一条的判定或理由码漂移都会以非零退出。A29–A31 是 2026-12-09 第二批补入：旧实现把这三条都判成 allow，即假放行。",
  "stages": {
   "fold": "父与子的收窄判定",
-  "decision": "决定与效果的判定",
+  "decision": "决定与效果的判定（含聚合政策：合取/析取）",
   "effect": "效果与撤销的判定"
  },
- "total": 44,
+ "total": 50,
  "cases": [
   {
    "case_id": "A1",
@@ -492,6 +492,72 @@
    "clause": "C-ATT-CYCLE",
    "observed": null,
    "hops": 2
+  },
+  {
+   "case_id": "X1",
+   "family": "axis",
+   "title": "Two grants, only the first covers acct-1; under a conjunctive policy the meet does not",
+   "expect": "reject",
+   "reason_code": "AXIS_FOLD",
+   "stage": "decision",
+   "clause": "C-AXES-CONJ",
+   "observed": null,
+   "hops": 1
+  },
+  {
+   "case_id": "X2",
+   "family": "axis",
+   "title": "The same grants under a disjunctive policy: presenting the chain that permits is enough",
+   "expect": "allow",
+   "reason_code": "AXIS_CEILING",
+   "stage": "decision",
+   "clause": "C-AXES-DISJ",
+   "observed": null,
+   "hops": 1
+  },
+  {
+   "case_id": "X3",
+   "family": "axis",
+   "title": "No policy declared: a verifier that picks a default has decided the question itself",
+   "expect": "reject",
+   "reason_code": "AXIS_POLICY",
+   "stage": "decision",
+   "clause": "C-AXES-DECL",
+   "observed": null,
+   "hops": 1
+  },
+  {
+   "case_id": "X4",
+   "family": "axis",
+   "title": "Ceilings 200 and 300, request 250: the meet is 200, so the request is refused",
+   "expect": "reject",
+   "reason_code": "AXIS_FOLD",
+   "stage": "decision",
+   "clause": "C-AXES-CONJ",
+   "observed": null,
+   "hops": 1
+  },
+  {
+   "case_id": "X5",
+   "family": "axis",
+   "title": "Same ceilings, disjunctive: presenting the 300 chain permits 250, so a second grant raised the ceiling",
+   "expect": "allow",
+   "reason_code": "AXIS_CEILING",
+   "stage": "decision",
+   "clause": "C-AXES-DISJ",
+   "observed": null,
+   "hops": 1
+  },
+  {
+   "case_id": "X6",
+   "family": "axis",
+   "title": "The ceiling case with no declared policy: the two policies give opposite answers",
+   "expect": "reject",
+   "reason_code": "AXIS_POLICY",
+   "stage": "decision",
+   "clause": "C-AXES-DECL",
+   "observed": null,
+   "hops": 1
   }
  ]
 }
