@@ -12,8 +12,8 @@ import os
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-RULES = ["acyclic", "revoked_ancestor", "unknown_critical", "depth", "actions", "resources", "amount", "prohibition",
-         "composition", "multi_parent"]
+RULES = ["acyclic", "revoked_ancestor", "parent_binding", "unknown_critical", "depth", "actions", "resources",
+         "amount", "prohibition", "composition", "multi_parent"]
 
 
 def load(name):
@@ -59,6 +59,69 @@ def _fold(env, step):
             env["prohibitions"].append(p)
     env["unknown_critical"] = env.get("unknown_critical", []) + step.get("unknown_critical", [])
     return env
+
+
+def _ancestor_nodes(node, out=None):
+    """Every node reachable up the ancestor edges, including branch nodes above a chain."""
+    out = [] if out is None else out
+    for p in node.get("parents", []) or []:
+        out.append(p)
+        _ancestor_nodes(p, out)
+    if isinstance(node.get("parent"), dict):
+        out.append(node["parent"])
+        _ancestor_nodes(node["parent"], out)
+    return out
+
+
+def _graph_nodes(case):
+    roots = list(case.get("parents", [])) + [case.get("parent")]
+    out = []
+    for r in roots:
+        if isinstance(r, dict):
+            out.append(r)
+            _ancestor_nodes(r, out)
+    out += [s for s in case.get("chain", []) if isinstance(s, dict)]
+    return out
+
+
+def _digest(node):
+    """The parent document as an identifier: canonical JSON of its own fields, binding excluded."""
+    body = {k: v for k, v in node.items() if k not in ("parent_ref", "parents", "parent")}
+    return hashlib.sha256(json.dumps(body, sort_keys=True, ensure_ascii=False)
+                          .encode("utf-8")).hexdigest()
+
+
+def _binding_broken(node, out=None):
+    """A node that states parent_ref but whose referenced parent is not the document it names."""
+    out = [] if out is None else out
+    ref = node.get("parent_ref")
+    if isinstance(ref, dict) and ref.get("sha256"):
+        kids = list(node.get("parents", []) or [])
+        if isinstance(node.get("parent"), dict):
+            kids.append(node["parent"])
+        named = [k for k in kids if k.get("grant_id") == ref.get("grant_id")]
+        if not named:
+            out.append(node.get("grant_id"))
+        elif not any(_digest(k) == ref["sha256"] for k in named):
+            out.append(node.get("grant_id"))
+    for k in list(node.get("parents", []) or []) + ([node["parent"]] if isinstance(node.get("parent"), dict) else []):
+        _binding_broken(k, out)
+    return out
+
+
+def _spliced_chain(case):
+    """An id that recurs along one path though the repeat sits in the chain, not in the parents."""
+    root = case.get("parent") if isinstance(case.get("parent"), dict) else {}
+    up = {n.get("grant_id") for n in [root] + _ancestor_nodes({"parent": root}) if n.get("grant_id")}
+    seen = set()
+    for step in case.get("chain", []) or []:
+        gid = step.get("grant_id")
+        if not gid:
+            continue
+        if gid in up or gid in seen:
+            return True
+        seen.add(gid)
+    return False
 
 
 def resolve(node, seen=(), allow_cycle=False):
@@ -126,10 +189,19 @@ def derive(case, skip=()):
     """Return (decision, rule). First failing rule wins; order is part of the answer."""
     if "cycle" in case and "acyclic" not in skip:
         return "reject", "acyclic"
+    if "acyclic" not in skip and _spliced_chain(case):
+        return "reject", "acyclic"
     if "revoked_ancestor" not in skip:
-        for node in (case.get("chain", []) if "chain" in case else []):
+        for node in _graph_nodes(case):
             if node.get("revoked"):
                 return "reject", "revoked_ancestor"
+    if "parent_binding" not in skip:
+        _src = {"parents": [x for x in (case.get("child"), case.get("leaf"), case.get("subject"))
+                            if isinstance(x, dict)] + list(case.get("parents", []))}
+        if isinstance(case.get("parent"), dict):
+            _src["parent"] = case["parent"]
+        if _binding_broken(_src):
+            return "reject", "parent_binding"
     parent = envelope_of(case, skip)
     if "__cycle__" in parent and "acyclic" not in skip:
         return "reject", "acyclic"
