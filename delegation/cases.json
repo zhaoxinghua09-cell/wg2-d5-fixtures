@@ -1,13 +1,13 @@
 {
  "version": "1",
  "as_of": "2026-12-09",
- "note": "41 条授权层用例。expect 与 reason_code 由参考实现在 2026-12-09 的一次受审运行中产出，此后冻结为期望值；run_all.py 逐条比对，任一条的判定或理由码漂移都会以非零退出。",
+ "note": "44 条授权层用例。expect 与 reason_code 由参考实现在 2026-12-09 的一次受审运行中产出，此后冻结为期望值；run_all.py 逐条比对，任一条的判定或理由码漂移都会以非零退出。A29–A31 是 2026-12-09 第二批补入：旧实现把这三条都判成 allow，即假放行。",
  "stages": {
   "fold": "父与子的收窄判定",
   "decision": "决定与效果的判定",
   "effect": "效果与撤销的判定"
  },
- "total": 41,
+ "total": 44,
  "cases": [
   {
    "case_id": "A1",
@@ -459,6 +459,39 @@
    "clause": "C-UNKNOWN-1",
    "observed": "unknown",
    "hops": null
+  },
+  {
+   "case_id": "A29",
+   "family": "attenuation",
+   "title": "One of the two parents is revoked, and it is a branch parent rather than a chain hop: a checker that reads revocation only along the chain grants it",
+   "expect": "reject",
+   "reason_code": "ATT_REVOKED_ANCESTOR",
+   "stage": "fold",
+   "clause": "C-ATT-REVOKED",
+   "observed": null,
+   "hops": 1
+  },
+  {
+   "case_id": "A30",
+   "family": "attenuation",
+   "title": "The parent document has been altered and still carries the digest of the original: only the binding says the parent is not the one named",
+   "expect": "reject",
+   "reason_code": "ATT_PARENT_BINDING",
+   "stage": "fold",
+   "clause": "C-ATT-BINDING",
+   "observed": null,
+   "hops": 1
+  },
+  {
+   "case_id": "A31",
+   "family": "attenuation",
+   "title": "The loop closes through the chain rather than the parents: a middle hop re-uses the root grant id, so resolving the parents finds no cycle",
+   "expect": "reject",
+   "reason_code": "ATT_ACYCLIC",
+   "stage": "fold",
+   "clause": "C-ATT-CYCLE",
+   "observed": null,
+   "hops": 2
   }
  ]
 }
