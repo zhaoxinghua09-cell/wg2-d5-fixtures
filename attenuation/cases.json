@@ -2084,6 +2084,189 @@
     "unknown_critical": []
    },
    "expect": "allow"
+  },
+  {
+   "case_id": "A29",
+   "clause_anchor": "C-ATT-REVOKED",
+   "index_anchor": "R-7.3.10",
+   "anchor_status": "proposed-unverified",
+   "title": "One of the two parents is revoked, and it is a branch parent rather than a chain hop: every field of the child still sits inside the fold, so a checker that reads revocation only along the chain grants it",
+   "parents": [
+    {
+     "grant_id": "G-BR1",
+     "holder": "agent-root-one",
+     "valid_from": "2026-12-01T00:00:00Z",
+     "valid_to": "2026-12-31T23:59:59Z",
+     "actions": [
+      "read",
+      "write"
+     ],
+     "resources": [
+      "acct-1"
+     ],
+     "amount_max": 300,
+     "depth": 3,
+     "prohibitions": [],
+     "unknown_critical": []
+    },
+    {
+     "grant_id": "G-BR2",
+     "holder": "agent-root-two",
+     "valid_from": "2026-12-01T00:00:00Z",
+     "valid_to": "2026-12-31T23:59:59Z",
+     "actions": [
+      "read"
+     ],
+     "resources": [
+      "acct-1"
+     ],
+     "amount_max": 200,
+     "depth": 2,
+     "prohibitions": [],
+     "unknown_critical": [],
+     "revoked": true
+    }
+   ],
+   "child": {
+    "grant_id": "G-LF8",
+    "holder": "agent-leaf",
+    "valid_from": "2026-12-01T00:00:00Z",
+    "valid_to": "2026-12-31T23:59:59Z",
+    "actions": [
+     "read"
+    ],
+    "resources": [
+     "acct-1"
+    ],
+    "amount_max": 100,
+    "depth": 0,
+    "prohibitions": [],
+    "unknown_critical": []
+   },
+   "expect": "reject"
+  },
+  {
+   "case_id": "A30",
+   "clause_anchor": "C-ATT-BINDING",
+   "index_anchor": "R-7.3.11",
+   "anchor_status": "proposed-unverified",
+   "title": "The parent document has been altered and still carries the digest of the original: the fields look generous rather than wrong, and only the binding says the parent is not the one named",
+   "parents": [
+    {
+     "grant_id": "G-BR1",
+     "holder": "agent-root-one",
+     "valid_from": "2026-12-01T00:00:00Z",
+     "valid_to": "2026-12-31T23:59:59Z",
+     "actions": [
+      "read",
+      "write"
+     ],
+     "resources": [
+      "acct-1"
+     ],
+     "amount_max": 9000,
+     "depth": 3,
+     "prohibitions": [],
+     "unknown_critical": [],
+     "parent_ref": {
+      "grant_id": "G-BR1",
+      "sha256": "6f9056574aab5bb468c0196534ac04b467d96f4b1ccdd481c4ac95aec11bb366"
+     }
+    },
+    {
+     "grant_id": "G-BR2",
+     "holder": "agent-root-two",
+     "valid_from": "2026-12-01T00:00:00Z",
+     "valid_to": "2026-12-31T23:59:59Z",
+     "actions": [
+      "read"
+     ],
+     "resources": [
+      "acct-1"
+     ],
+     "amount_max": 200,
+     "depth": 2,
+     "prohibitions": [],
+     "unknown_critical": []
+    }
+   ],
+   "child": {
+    "grant_id": "G-LF9",
+    "holder": "agent-leaf",
+    "valid_from": "2026-12-01T00:00:00Z",
+    "valid_to": "2026-12-31T23:59:59Z",
+    "actions": [
+     "read"
+    ],
+    "resources": [
+     "acct-1"
+    ],
+    "amount_max": 100,
+    "depth": 0,
+    "prohibitions": [],
+    "unknown_critical": []
+   },
+   "expect": "reject"
+  },
+  {
+   "case_id": "A31",
+   "clause_anchor": "C-ATT-CYCLE",
+   "index_anchor": "R-7.3.12",
+   "anchor_status": "proposed-unverified",
+   "title": "The loop closes through the chain rather than the parents: a middle hop re-uses the root grant id, so resolving the parents finds no cycle and the splice reads as ordinary narrowing",
+   "parent": {
+    "grant_id": "G-BR1",
+    "holder": "agent-root-one",
+    "valid_from": "2026-12-01T00:00:00Z",
+    "valid_to": "2026-12-31T23:59:59Z",
+    "actions": [
+     "read",
+     "write"
+    ],
+    "resources": [
+     "acct-1"
+    ],
+    "amount_max": 300,
+    "depth": 3,
+    "prohibitions": [],
+    "unknown_critical": []
+   },
+   "chain": [
+    {
+     "grant_id": "G-BR1",
+     "holder": "agent-root-one",
+     "valid_from": "2026-12-01T00:00:00Z",
+     "valid_to": "2026-12-31T23:59:59Z",
+     "actions": [
+      "read",
+      "write"
+     ],
+     "resources": [
+      "acct-1"
+     ],
+     "amount_max": 300,
+     "depth": 2,
+     "prohibitions": [],
+     "unknown_critical": []
+    }
+   ],
+   "leaf": {
+    "grant_id": "G-LF10",
+    "holder": "agent-leaf",
+    "valid_from": "2026-12-01T00:00:00Z",
+    "valid_to": "2026-12-31T23:59:59Z",
+    "actions": [
+     "read"
+    ],
+    "resources": [
+     "acct-1"
+    ],
+    "amount_max": 100,
+    "depth": 1,
+    "prohibitions": [],
+    "unknown_critical": []
+   },
+   "expect": "reject"
   }
  ]
 }
