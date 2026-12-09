@@ -43,6 +43,15 @@ def load(path):
         return json.loads(f.read().decode("utf-8"))
 
 
+def pick_root(root):
+    """root 里找不到三个家族目录时，退到上一级（checkers 在仓根，运行器在 delegation/）。"""
+    cands = [root, os.path.dirname(os.path.abspath(root))]
+    for c in cands:
+        if sum(1 for sub, _ in FAMILIES.values() if os.path.isdir(os.path.join(c, sub))) >= 2:
+            return c
+    return root
+
+
 def run_family(root, fam):
     sub, script = FAMILIES[fam]
     path = os.path.abspath(os.path.join(root, sub, script))
@@ -83,6 +92,7 @@ def main():
 
     cases = load(a.cases)
     index = {c["case_id"]: c for c in cases["cases"]}
+    a.root = pick_root(a.root)
     print("delegation-authority cases · %d expected · root %s\n" % (len(index), a.root))
 
     actual, problems = {}, []
