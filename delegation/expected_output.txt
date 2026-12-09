@@ -1,0 +1,45 @@
+delegation-authority cases · 41 expected · root dl
+
+A1   attenuation      allow     allow     ATT_ATTENUATED         fold      MATCH
+A2   attenuation      reject    reject    ATT_ACTIONS            fold      MATCH
+A3   attenuation      reject    reject    ATT_AMOUNT             fold      MATCH
+A4   attenuation      reject    reject    ATT_PROHIBITION        fold      MATCH
+A5   attenuation      reject    reject    ATT_UNKNOWN_CRITICAL   fold      MATCH
+A6   attenuation      reject    reject    ATT_DEPTH              fold      MATCH
+A7   attenuation      reject    reject    ATT_RESOURCES          fold      MATCH
+A8   attenuation      allow     allow     ATT_ATTENUATED         fold      MATCH
+A9   attenuation      reject    reject    ATT_AMOUNT             fold      MATCH
+A10  attenuation      reject    reject    ATT_RESOURCES          fold      MATCH
+A11  attenuation      reject    reject    ATT_ACTIONS            fold      MATCH
+A12  attenuation      allow     allow     ATT_ATTENUATED         fold      MATCH
+A13  attenuation      reject    reject    ATT_ACTIONS            fold      MATCH
+A14  attenuation      reject    reject    ATT_RESOURCES          fold      MATCH
+A15  attenuation      reject    reject    ATT_PROHIBITION        fold      MATCH
+A16  attenuation      allow     allow     ATT_ATTENUATED         fold      MATCH
+A17  attenuation      reject    reject    ATT_ACTIONS            fold      MATCH
+A18  attenuation      reject    reject    ATT_ACYCLIC            fold      MATCH
+A19  attenuation      reject    reject    ATT_REVOKED_ANCESTOR   fold      MATCH
+A20  attenuation      reject    reject    ATT_UNKNOWN_CRITICAL   fold      MATCH
+A21  attenuation      reject    reject    ATT_ACTIONS            fold      MATCH
+A22  attenuation      reject    reject    ATT_ACTIONS            fold      MATCH
+A23  attenuation      reject    reject    ATT_ACYCLIC            fold      MATCH
+A24  attenuation      reject    reject    ATT_ACTIONS            fold      MATCH
+A25  attenuation      reject    reject    ATT_ACYCLIC            fold      MATCH
+A26  attenuation      reject    reject    ATT_ACYCLIC            fold      MATCH
+A27  attenuation      reject    reject    ATT_ACTIONS            fold      MATCH
+A28  attenuation      allow     allow     ATT_ATTENUATED         fold      MATCH
+E1   ext-seven        escalate  escalate  EXT_RECEIVER_RECORD    decision  MATCH
+E2   ext-seven        block     block     EXT_RECEIVER_RECORD    decision  MATCH
+E3   ext-seven        permit    permit    EXT_ACK_ONLY           decision  MATCH
+E4   ext-seven        permit    permit    EXT_NOTHING            decision  MATCH
+E5   ext-seven        escalate  escalate  EXT_RECEIVER_RECORD    decision  MATCH
+E6   ext-seven        block     block     EXT_RECEIVER_RECORD    decision  MATCH
+E7   ext-seven        escalate  escalate  EXT_RECEIVER_RECORD    decision  MATCH
+E8   ext-seven        remediate remediate EXT_RECEIVER_RECORD    decision  MATCH
+E9   ext-seven        block     block     EXT_RECEIVER_RECORD    decision  MATCH
+R1   pair-revocation  permit    permit    GRANT_LIVE             effect    MATCH
+C1   pair-revocation  permit    permit    EFFECT_ABSENT          effect    MATCH
+R2   pair-revocation  block     block     GRANT_REVOKED          effect    MATCH
+C2   pair-revocation  permit    permit    EFFECT_UNKNOWN         effect    MATCH
+
+cases 41 · matched 41 · drifted/missing 0 · fingerprint 9dea99ea04715bb1b1e3748711804c0a93e1b451e8f0b15f52ac396ee9cae896
