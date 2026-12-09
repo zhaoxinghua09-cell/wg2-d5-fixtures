@@ -1,0 +1,8 @@
+{
+ "version": "0.1",
+ "clauses": {
+  "C-AXES-CONJ": "Under a conjunctive policy the effective authority is the meet of every grant the holder presents; a request must sit inside all of them.",
+  "C-AXES-DISJ": "Under a disjunctive policy one valid chain that permits the request suffices; the other grants are not consulted.",
+  "C-AXES-DECL": "The aggregation policy is declared by the profile in force; a verifier MUST NOT choose one, and an undeclared policy is a refusal."
+ }
+}
